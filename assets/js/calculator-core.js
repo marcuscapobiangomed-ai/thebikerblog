@@ -68,5 +68,51 @@
     return { cadence, circumferenceMm, ratios, highest: ratios[0], lowest: ratios[ratios.length - 1] }
   }
 
-  root.TheBikerBlogCalculators = { estimateRoadSize, calculateGears, parseTeethList }
+  const TIRE_TERRAIN_FACTORS = {
+    'road-smooth': { factor: 1.0, label: 'Asfalto liso' },
+    'road-rough': { factor: 0.93, label: 'Asfalto irregular ou remendado' },
+    gravel: { factor: 0.95, label: 'Cascalho e terra compactada' },
+    trail: { factor: 1.0, label: 'Trilha e MTB' },
+  }
+  const TIRE_SETUP_FACTORS = {
+    tubeless: { factor: 0.92, label: 'Tubeless' },
+    tpu: { factor: 0.97, label: 'Câmara de TPU' },
+    tube: { factor: 1.0, label: 'Câmara de butil' },
+  }
+  const PSI_PER_BAR = 14.5038
+  const FRONT_LOAD_SHARE = 0.45
+
+  // Estimativa de referência: pressão proporcional à carga por roda e inversamente
+  // proporcional a largura^1,5 (pneus mais largos aceitam menos pressão para a mesma
+  // deformação). Calibrada para 28 mm, 83 kg de sistema, asfalto liso e câmara.
+  // Não substitui o limite impresso no pneu e no aro.
+  function calculateTirePressure({ riderKg, bikeKg, tireWidth, terrain, setup, wet }) {
+    riderKg = Number(riderKg)
+    bikeKg = Number(bikeKg)
+    tireWidth = Number(tireWidth)
+    if (!Number.isFinite(riderKg) || riderKg < 35 || riderKg > 160) throw new Error('Informe o peso do ciclista entre 35 e 160 kg.')
+    if (!Number.isFinite(bikeKg) || bikeKg < 5 || bikeKg > 35) throw new Error('Informe o peso da bike com equipamento entre 5 e 35 kg.')
+    if (!Number.isFinite(tireWidth) || tireWidth < 23 || tireWidth > 70) throw new Error('Informe a largura real do pneu entre 23 e 70 mm.')
+    const terrainEntry = TIRE_TERRAIN_FACTORS[terrain]
+    const setupEntry = TIRE_SETUP_FACTORS[setup]
+    if (!terrainEntry) throw new Error('Selecione um tipo de terreno válido.')
+    if (!setupEntry) throw new Error('Selecione o tipo de câmara ou tubeless.')
+
+    const systemKg = riderKg + bikeKg
+    const wetFactor = wet ? 0.95 : 1
+    const perWheel = (loadKg) => {
+      const psi = 204 * loadKg / Math.pow(tireWidth, 1.5) * terrainEntry.factor * setupEntry.factor * wetFactor
+      const clamped = Math.max(12, psi)
+      return { psi: Math.round(clamped), bar: Math.round(clamped / PSI_PER_BAR * 10) / 10 }
+    }
+    return {
+      systemKg,
+      front: perWheel(systemKg * FRONT_LOAD_SHARE),
+      rear: perWheel(systemKg * (1 - FRONT_LOAD_SHARE)),
+      terrainLabel: terrainEntry.label,
+      setupLabel: setupEntry.label,
+    }
+  }
+
+  root.TheBikerBlogCalculators = { estimateRoadSize, calculateGears, calculateTirePressure, parseTeethList }
 })(typeof window !== 'undefined' ? window : globalThis)

@@ -24,6 +24,7 @@ Sobre a equipe: {{ site.url }}{{ site.baseurl }}/sobre/
 - [Hub de Ciclismo no Rio de Janeiro]({{ site.url }}{{ site.baseurl }}/rio-de-janeiro/): Rotas, subidas (Vista Chinesa, Paineiras, Serra Fluminense, Volta Redonda/Penedo), relação de marchas e suporte técnico TheBiker no RJ.
 - [Calculadora de Tamanho de Road Bike]({{ site.url }}{{ site.baseurl }}/calculadoras/tamanho-road-bike/): Estimativa de quadro por altura, cavalo, flexibilidade e tabela de Stack/Reach.
 - [Calculadora de Relação de Marchas]({{ site.url }}{{ site.baseurl }}/calculadoras/relacao-marchas/): Cálculo de desenvolvimento, velocidade por cadência e recomendações para subidas do RJ e Brasil.
+- [Calculadora de Pressão de Pneus]({{ site.url }}{{ site.baseurl }}/calculadoras/pressao-pneus/): Pressão estimada de dianteira e traseira em PSI e bar por peso, largura, terreno e tubeless.
 - [Comparador de Bicicletas]({{ site.url }}{{ site.baseurl }}/comparar/): Comparação lado a lado de geometria, peso e grupos de bikes verificadas.
 - [Catálogo de Produtos Verificados]({{ site.url }}{{ site.baseurl }}/bikes/): Fichas técnicas documentais de bikes de estrada e MTB no Brasil.
 - [Artigos por Categoria]({{ site.url }}{{ site.baseurl }}/categorias/): Índice completo de guias técnicos, reviews e comparativos.

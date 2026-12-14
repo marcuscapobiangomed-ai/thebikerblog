@@ -1,0 +1,110 @@
+---
+layout: default
+title: "Calculadora de Pressão de Pneus de Bike: Estrada, Gravel e MTB"
+description: "Calcule a pressão dos pneus da bike em PSI e bar por peso, largura, terreno e tubeless. Referências para estrada, gravel e MTB no Brasil e no Rio de Janeiro."
+permalink: /calculadoras/pressao-pneus/
+---
+
+<section class="page-header">
+  <div class="container">
+    <h1>Calculadora de Pressão de Pneus de Bike</h1>
+    <p class="page-subtitle">Estime a pressão da roda dianteira e da traseira para estrada, gravel e MTB a partir do seu peso, da largura do pneu e do terreno</p>
+  </div>
+</section>
+
+<section class="calculator-section">
+  <div class="container calculator-layout">
+    <div class="calculator-form">
+      <h2>Dados do ciclista e do pneu</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="tire-rider">Peso do ciclista (kg)</label>
+          <input type="number" id="tire-rider" value="75" min="35" max="160" step="1" inputmode="decimal" aria-describedby="tire-error">
+        </div>
+        <div class="form-group">
+          <label for="tire-bike">Bike com equipamento (kg)</label>
+          <input type="number" id="tire-bike" value="9" min="5" max="35" step="0.5" inputmode="decimal" aria-describedby="tire-bike-help tire-error">
+          <small id="tire-bike-help">Inclua bike, garrafas, mochila e ferramentas.</small>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="tire-width">Largura real do pneu (mm)</label>
+        <input type="number" id="tire-width" value="28" min="23" max="70" step="1" inputmode="numeric" aria-describedby="tire-width-help tire-error">
+        <small id="tire-width-help">Estrada: 25 a 32 mm. Gravel: 35 a 47 mm. MTB: 2,1 pol = 53 mm, 2,25 pol = 57 mm, 2,4 pol = 61 mm.</small>
+      </div>
+      <div class="form-group">
+        <label for="tire-terrain">Terreno</label>
+        <select id="tire-terrain">
+          <option value="road-smooth" selected>Asfalto liso</option>
+          <option value="road-rough">Asfalto irregular ou remendado</option>
+          <option value="gravel">Cascalho e terra compactada</option>
+          <option value="trail">Trilha e MTB</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="tire-setup">Montagem</label>
+        <select id="tire-setup">
+          <option value="tubeless" selected>Tubeless</option>
+          <option value="tpu">Câmara de TPU</option>
+          <option value="tube">Câmara de butil</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="tire-wet"> Piso molhado</label>
+      </div>
+      <p id="tire-error" class="calculator-error" role="alert" hidden></p>
+      <button id="calc-tire-btn" class="btn btn-primary" type="button">Calcular pressão</button>
+    </div>
+
+    <div id="calc-tire-result" class="calculator-result" tabindex="-1" aria-live="polite">
+      <h2>Pressão sugerida</h2>
+      <div id="tire-results" class="calculator-empty-state">
+        <strong>Informe seus dados</strong>
+        <p>O resultado mostra a pressão inicial da dianteira e da traseira em PSI e bar.</p>
+      </div>
+      <div class="calculator-disclaimer">
+        <p><strong>Aviso importante:</strong> o resultado é uma estimativa de partida. Respeite sempre a pressão máxima impressa no pneu e no aro, e ajuste em passos de 2 a 3 PSI conforme a sensação de aderência e conforto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" style="max-width:900px;padding-bottom:64px;">
+  <div class="product-section">
+    <h2>Como a calculadora estima a pressão</h2>
+    <p>O cálculo divide o peso total (ciclista mais bike) entre as rodas, com 45% na dianteira e 55% na traseira, e reduz a pressão conforme a largura do pneu aumenta. Depois aplica fatores de terreno, de montagem e de piso molhado. A pressão mínima retornada é de 12 PSI.</p>
+    <div class="table-scroll" role="region" aria-label="Fatores usados no cálculo" tabindex="0">
+      <table class="specs-table">
+        <thead><tr><th>Condição</th><th>Efeito na pressão</th></tr></thead>
+        <tbody>
+          <tr><td>Tubeless</td><td>8% menor que câmara de butil</td></tr>
+          <tr><td>Câmara de TPU</td><td>3% menor que câmara de butil</td></tr>
+          <tr><td>Asfalto irregular</td><td>7% menor que asfalto liso</td></tr>
+          <tr><td>Cascalho</td><td>5% menor que asfalto liso</td></tr>
+          <tr><td>Piso molhado</td><td>5% menor</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Pressão de pneus para o asfalto do Rio de Janeiro</h2>
+    <p>Trechos remendados, paralelepípedo e juntas de concreto são comuns em ciclovias e estradas do estado. Nessas condições, selecione asfalto irregular e considere um pneu de 30 a 32 mm: a pressão menor melhora o conforto e a aderência sem perder rolagem. Em descidas longas de serra, como Paineiras e Petrópolis, confira também o <a href="{{ site.baseurl }}/2026/08/alinhamento-pinca-rotores/">alinhamento de pinça e rotor</a>.</p>
+
+    <h2>Quando ajustar a pressão sugerida</h2>
+    <ul>
+      <li>Se a roda dianteira escorrega em curvas, reduza 2 PSI por vez.</li>
+      <li>Se sentir a janta batendo em buracos ou o pneu deformando em curvas, aumente 2 PSI.</li>
+      <li>Depois de 24 horas, verifique a pressão: câmaras de látex e TPU perdem ar mais rápido.</li>
+    </ul>
+
+    <h2>Ferramentas e guias relacionados</h2>
+    <ul>
+      <li><a href="{{ site.baseurl }}/calculadoras/tamanho-road-bike/">Calculadora de tamanho de road bike</a></li>
+      <li><a href="{{ site.baseurl }}/calculadoras/relacao-marchas/">Calculadora de relação de marchas</a></li>
+      <li><a href="{{ site.baseurl }}/rio-de-janeiro/">Ciclismo no Rio de Janeiro: rotas e equipamento</a></li>
+      <li><a href="https://thebikershop.com.br/" target="_blank" rel="noopener">Ver pneus, rodas e bicicletas na TheBiker Shop →</a></li>
+    </ul>
+  </div>
+</section>
+
+<script src="{{ site.baseurl }}/assets/js/calculator-core.js"></script>
+<script src="{{ site.baseurl }}/assets/js/tire-calculator.js"></script>

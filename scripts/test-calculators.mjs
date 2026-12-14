@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import '../assets/js/calculator-core.js'
 
-const { estimateRoadSize, calculateGears, parseTeethList } = globalThis.TheBikerBlogCalculators
+const { estimateRoadSize, calculateGears, calculateTirePressure, parseTeethList } = globalThis.TheBikerBlogCalculators
 
 const size = estimateRoadSize({
   height: 175,
@@ -34,5 +34,24 @@ assert.equal(gears.lowest.cog, 34)
 assert.equal(gears.lowest.speed.toFixed(1), '10.2')
 assert.throws(() => calculateGears({ chainrings: '50', cassette: '8', wheelDiameter: 622, tireWidth: 28, cadence: 90 }), /entre 9 e 60/)
 assert.throws(() => calculateGears({ chainrings: '50', cassette: '11', wheelDiameter: 622, tireWidth: 28, cadence: 200 }), /30 e 180/)
+
+const road = calculateTirePressure({ riderKg: 75, bikeKg: 8, tireWidth: 28, terrain: 'road-smooth', setup: 'tubeless' })
+assert.equal(road.front.psi, 47)
+assert.equal(road.rear.psi, 58)
+assert.ok(road.rear.psi > road.front.psi, 'traseira recebe mais carga')
+assert.equal(road.rear.bar, 4)
+const roadTube = calculateTirePressure({ riderKg: 75, bikeKg: 8, tireWidth: 28, terrain: 'road-smooth', setup: 'tube' })
+assert.ok(roadTube.rear.psi > road.rear.psi, 'tubeless usa pressão menor que câmara')
+const wide = calculateTirePressure({ riderKg: 75, bikeKg: 8, tireWidth: 32, terrain: 'road-smooth', setup: 'tubeless' })
+assert.ok(wide.rear.psi < road.rear.psi, 'pneu mais largo usa pressão menor')
+const heavy = calculateTirePressure({ riderKg: 95, bikeKg: 8, tireWidth: 28, terrain: 'road-smooth', setup: 'tubeless' })
+assert.ok(heavy.rear.psi > road.rear.psi, 'ciclista mais pesado usa pressão maior')
+const wet = calculateTirePressure({ riderKg: 75, bikeKg: 8, tireWidth: 28, terrain: 'road-smooth', setup: 'tubeless', wet: true })
+assert.ok(wet.rear.psi < road.rear.psi, 'piso molhado reduz a pressão')
+const trail = calculateTirePressure({ riderKg: 60, bikeKg: 12, tireWidth: 60, terrain: 'trail', setup: 'tubeless' })
+assert.ok(trail.front.psi >= 12, 'pressão mínima de segurança')
+assert.throws(() => calculateTirePressure({ riderKg: 20, bikeKg: 8, tireWidth: 28, terrain: 'road-smooth', setup: 'tube' }), /peso do ciclista/)
+assert.throws(() => calculateTirePressure({ riderKg: 75, bikeKg: 8, tireWidth: 10, terrain: 'road-smooth', setup: 'tube' }), /largura/)
+assert.throws(() => calculateTirePressure({ riderKg: 75, bikeKg: 8, tireWidth: 28, terrain: 'lua', setup: 'tube' }), /terreno/)
 
 console.log('✅ Calculator math tests passed')
