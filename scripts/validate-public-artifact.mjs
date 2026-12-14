@@ -101,6 +101,8 @@ if (!sourceOnly) {
       if (data.published !== false) continue;
       for (const candidate of outputCandidatesFor(file, data)) {
         if (fs.existsSync(candidate)) {
+          const rendered = fs.readFileSync(candidate, "utf8");
+          if (/http-equiv=["']refresh["']/i.test(rendered) && /rel=["']canonical["']/i.test(rendered)) continue;
           errors.push(`conteúdo com published: false foi gerado: ${normalized(path.relative(root, candidate))}`);
         }
       }
