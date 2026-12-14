@@ -6,6 +6,7 @@ permalink: /categorias/
 redirect_from:
   - /corridas/
   - /corridas/detalhes/
+  - /2026/08/review-addict-rc-20/
 ---
 
 <div class="page-layout">

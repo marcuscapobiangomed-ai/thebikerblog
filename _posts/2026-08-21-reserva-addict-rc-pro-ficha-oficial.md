@@ -3,11 +3,9 @@ editorial_format: "full-article-v1"
 image_subject_id: "bicicleta-scott-addict-rc-pro-di2-2026-pre-venda"
 layout: post
 published: true
-title: "Scott Addict RC Pro 2026: Ficha, Peso e Preço no Brasil"
+title: "Scott Addict RC Pro 2026: ficha técnica, montagem e preço no Brasil"
 slug: "reserva-addict-rc-pro-ficha-oficial"
 date: 2026-08-21
-redirect_from:
-  - /2026/08/review-addict-rc-20/
 last_modified_at: 2026-08-21
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
