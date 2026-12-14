@@ -106,3 +106,5 @@ jobs:
           done
           echo "Deploy concluido, mas o health check publico falhou: $SITE_URL" >&2
           exit 1
+      - name: Notificar IndexNow (Bing, ChatGPT Search e Copilot)
+        run: node scripts/notify-indexnow.mjs || true
