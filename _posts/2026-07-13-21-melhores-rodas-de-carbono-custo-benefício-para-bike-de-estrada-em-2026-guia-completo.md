@@ -1,6 +1,9 @@
 ---
 layout: post
-published: true
+published: false
+status: "draft"
+editorial_status: "draft"
+editorial_hold_reason: "Consolidado em /guias/melhores-rodas-de-carbono/ para eliminar canibalização de palavras-chave"
 title: "Melhores Rodas de Carbono Custo-Benefício para Bike de Estrada em 2026: Guia Completo"
 slug: "melhores-rodas-carbono-2026"
 description: "Descubra as melhores rodas de carbono custo-benefício para bike de estrada em 2026: preços, pesos e modelos reais para pedalar mais rápido e leve."
@@ -59,7 +62,6 @@ faq:
   - question: "Como escolher entre profundidade de aro?"
     answer: "A profundidade ideal depende do seu estilo de pedal e das condições em que você pedala. Aros mais profundos são melhores para velocidade em estrada, enquanto aros mais rasos são mais eficientes em subidas."
 affiliate_links: false
-editorial_status: "published"
 thumbnail: "/assets/img/posts/melhores-rodas-carbono-2026/card-640.webp"
 ---
 > **Este artigo foi atualizado em 19/07/2026 com modelos reais disponíveis no Brasil.

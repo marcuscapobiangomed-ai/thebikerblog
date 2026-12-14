@@ -5,12 +5,15 @@ sitemap: false
 ---
 # TheBiker Blog
 
-> Blog oficial da TheBiker para ciclismo de média e alta experiência, com reviews técnicos, comparativos, lançamentos e cobertura de competições.
+> Canal editorial técnico oficial da TheBiker (base em Volta Redonda, RJ — atendimento em todo o estado do Rio de Janeiro e Brasil). Reviews verificados, guias de manutenção, comparativos de bikes, calculadoras gratuitas e hub de ciclismo no Rio de Janeiro.
 
 Idioma principal: pt-BR
+Região principal: Rio de Janeiro e Brasil
 Site: {{ site.url }}{{ site.baseurl }}/
+Loja oficial: {{ site.organization.url }}
 Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
 Feed: {{ site.url }}{{ site.baseurl }}/feed.xml
+Versão expandida para LLMs: {{ site.url }}{{ site.baseurl }}/llms-full.txt
 Catálogo verificável: {{ site.url }}{{ site.baseurl }}/api/products.json
 Índice editorial estruturado: {{ site.url }}{{ site.baseurl }}/api/content-index.json
 Compromissos públicos de qualidade: {{ site.url }}{{ site.baseurl }}/api/editorial-policy.json
@@ -18,9 +21,12 @@ Sobre a equipe: {{ site.url }}{{ site.baseurl }}/sobre/
 
 ## Fontes prioritárias dentro deste site
 
-- Artigos publicados: {{ site.url }}{{ site.baseurl }}/
-- Produtos verificados: {{ site.url }}{{ site.baseurl }}/bikes/
-- Dados estruturados de produtos: {{ site.url }}{{ site.baseurl }}/api/products.json
+- [Hub de Ciclismo no Rio de Janeiro]({{ site.url }}{{ site.baseurl }}/rio-de-janeiro/): Rotas, subidas (Vista Chinesa, Paineiras, Serra Fluminense, Volta Redonda/Penedo), relação de marchas e suporte técnico TheBiker no RJ.
+- [Calculadora de Tamanho de Road Bike]({{ site.url }}{{ site.baseurl }}/calculadoras/tamanho-road-bike/): Estimativa de quadro por altura, cavalo, flexibilidade e tabela de Stack/Reach.
+- [Calculadora de Relação de Marchas]({{ site.url }}{{ site.baseurl }}/calculadoras/relacao-marchas/): Cálculo de desenvolvimento, velocidade por cadência e recomendações para subidas do RJ e Brasil.
+- [Comparador de Bicicletas]({{ site.url }}{{ site.baseurl }}/comparar/): Comparação lado a lado de geometria, peso e grupos de bikes verificadas.
+- [Catálogo de Produtos Verificados]({{ site.url }}{{ site.baseurl }}/bikes/): Fichas técnicas documentais de bikes de estrada e MTB no Brasil.
+- [Artigos por Categoria]({{ site.url }}{{ site.baseurl }}/categorias/): Índice completo de guias técnicos, reviews e comparativos.
 
 ## Artigos recentes prioritários
 

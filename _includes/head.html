@@ -2,7 +2,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="{{ page.author | default: site.author }}">
 <meta name="robots" content="{{ page.robots | default: 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' }}">
-<meta name="google-site-verification" content="PH6awpzMumf5C4a2Bu4Oe7QKmzyOJ0FZc09Mjk3_NKQ">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +13,18 @@
 <link rel="preload" href="{{ site.baseurl }}/assets/css/style.css?v=11" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css?v=11"></noscript>
 <link rel="icon" href="{{ site.baseurl }}{{ site.logo }}" type="image/svg+xml">
-<link rel="preload" href="{{ site.baseurl }}{{ site.logo }}" as="image">
+{% if page.url == "/" %}
+<link rel="preload" as="image" href="{{ site.baseurl }}/assets/img/brand/hero-road-culture-1600x900.webp" media="(min-width: 721px)" fetchpriority="high">
+<link rel="preload" as="image" href="{{ site.baseurl }}/assets/img/brand/hero-road-culture-800x450.webp" media="(max-width: 720px)" fetchpriority="high">
+{% elsif page.layout == "post" and page.image and page.image != site.logo %}
+<link rel="preload" as="image" href="{{ site.baseurl }}{{ page.image }}" fetchpriority="high">
+{% endif %}
 
 {% if page.layout == "post" %}
   {% assign post_canonical = page.url | absolute_url %}
   {% assign post_image = page.image | default: site.logo | absolute_url %}
-  <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+  {% if site.webmaster_verifications.google %}<meta name="google-site-verification" content="{{ site.webmaster_verifications.google }}">{% endif %}
+  <title>{{ page.title | escape }} | TheBiker</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ post_canonical }}">
   <meta property="og:type" content="article">

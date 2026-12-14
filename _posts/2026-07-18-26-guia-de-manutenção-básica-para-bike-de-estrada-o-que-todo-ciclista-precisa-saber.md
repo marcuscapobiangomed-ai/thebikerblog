@@ -8,6 +8,7 @@ direct_answer: "A manutenção básica combina inspeção antes de cada pedal, l
 date: 2026-07-18
 redirect_from:
   - /2026/07/guia-de-manutencao-basica-para-bike-de-estrada-o-que-todo-ciclista-precisa-saber/
+  - /2026/07/26-guia-de-manutenção-básica-para-bike-de-estrada-o-que-todo-ciclista-precisa-saber/
 last_modified_at: 2026-07-19
 author: "Equipe The Biker Blog"
 reviewed_by: "Equipe The Biker Blog"

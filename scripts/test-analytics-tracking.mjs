@@ -55,7 +55,7 @@ expect(!/TheBikerBlog\.track\([\s\S]{0,300}(email:|name:)/.test(newsletter), 'Ne
 expect(newsletter.includes('data-clarity-mask="true"'), 'Formulário sensível sem máscara explícita do Clarity')
 expect(search.includes("'search_results'"), 'Busca interna sem evento agregado')
 expect(!search.includes('search_term:'), 'Termo digitado não deve ser enviado ao analytics')
-expect(consent.includes("page_location: window.location.origin + window.location.pathname"), 'GA4 pode receber parâmetros sensíveis da URL')
+expect(consent.includes('page_location: safePageLocation()') && consent.includes("'utm_source'"), 'GA4 deve preservar UTMs permitidas sem vazar parâmetros sensíveis da URL')
 expect(consent.includes('(admin|search|login|conta)'), 'Clarity não exclui páginas sensíveis')
 for (const eventName of ['content_view', 'scroll_depth', 'qualified_read', 'view_item', 'comparison_complete', 'store_click', 'internal_link_click', 'external_link_click', 'button_click', 'race_calendar_view', 'race_detail_open', 'race_outbound_click']) {
   expect(events.includes(`'${eventName}'`), `Evento obrigatório ausente: ${eventName}`)

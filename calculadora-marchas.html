@@ -1,6 +1,7 @@
 ---
 layout: default
-title: Calculadora de Relação de Marchas
+title: "Calculadora e Tabela de Relação de Marchas de Bicicleta"
+description: "Calcule relação de marchas, desenvolvimento em metros e velocidade por cadência (rpm). Compare 50/34, 52/36 e 1x para subidas no Brasil e Rio de Janeiro."
 permalink: /calculadoras/relacao-marchas/
 ---
 
@@ -14,7 +15,7 @@ permalink: /calculadoras/relacao-marchas/
 <section class="calculator-section">
   <div class="container calculator-layout">
     <div class="calculator-form">
-      <h3>Configuração da transmissão</h3>
+      <h2>Configuração da transmissão</h2>
       <div class="form-row">
         <div class="form-group">
           <label for="gear-chainring1">Coroas</label>
@@ -47,7 +48,7 @@ permalink: /calculadoras/relacao-marchas/
     </div>
 
     <div id="calc-gear-result" class="calculator-result" tabindex="-1" aria-live="polite">
-      <h3>Resultados</h3>
+      <h2>Resultados</h2>
       <div id="gear-results" class="calculator-empty-state">
         <strong>Configure sua transmissão</strong>
         <p>O resultado mostrará relações, desenvolvimento e velocidade estimada.</p>
@@ -57,6 +58,37 @@ permalink: /calculadoras/relacao-marchas/
         <p><strong>Aviso:</strong> Os valores são aproximados. A velocidade real depende da circunferência medida do pneu, pressão, carga e condições de rodagem.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="container" style="max-width:900px;padding-bottom:64px;">
+  <div class="product-section">
+    <h2>Como interpretar relação de marchas e desenvolvimento</h2>
+    <p>A <strong>relação de marchas</strong> é a divisão entre o número de dentes da coroa dianteira e o pinhão traseiro (ex.: <code>34 ÷ 34 = 1,00</code>). Já o <strong>desenvolvimento</strong> (em metros) indica exatamente quantos metros a bicicleta avança a cada volta completa do pedivela, levando em conta o diâmetro da roda e a largura do pneu.</p>
+    <p>Quanto menor a razão (próxima ou abaixo de 1,00 na estrada, ou 0,60 no MTB 1x), mais leve é a pedalada em subidas longas — preservando cadência saudável (75–90 rpm) e poupando joelhos e musculatura.</p>
+
+    <h2>Qual relação escolher para subidas no Rio de Janeiro e no Brasil</h2>
+    <div class="table-scroll" role="region" aria-label="Recomendações de relação de marchas por terreno" tabindex="0">
+      <table class="specs-table">
+        <thead>
+          <tr><th>Perfil de pedal / subida</th><th>Inclinação típica</th><th>Coroas (Road)</th><th>Cassete sugerido</th><th>Razão mais leve</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Plano e rolagem rápida (Aterro / Orla)</td><td>0% – 3%</td><td>52/36 ou 50/34</td><td>11-30</td><td>1,13 – 1,20</td></tr>
+          <tr><td>Serras longas (Teresópolis, Petrópolis, Penedo)</td><td>5% – 9%</td><td>50/34</td><td>11-34</td><td>1,00</td></tr>
+          <tr><td>Rampas duras (Vista Chinesa, Paineiras, Rio do Rastro)</td><td>10% – 16%</td><td>50/34 (ou 48/35 SRAM)</td><td>11-34 ou 10-36</td><td>0,97 – 1,00</td></tr>
+          <tr><td>MTB XC / Maratona (Sul Fluminense / Vale do Café)</td><td>8% – 20%</td><td>32T ou 34T (1x)</td><td>10-51 / 10-52</td><td>0,62 – 0,66</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Guias e ferramentas relacionadas</h2>
+    <ul>
+      <li><a href="{{ site.baseurl }}/2026/07/shimano-105-vs-ultegra/">Shimano 105 vs Ultegra: a diferença de preço justifica?</a> — compare peso, trocas e opções de cassete 12v.</li>
+      <li><a href="{{ site.baseurl }}/calculadoras/tamanho-road-bike/">Calculadora de tamanho de road bike</a> — descubra o quadro ideal para sua altura e cavalo.</li>
+      <li><a href="{{ site.baseurl }}/rio-de-janeiro/">Guia de ciclismo no Rio de Janeiro</a> — altimetrias reais e preparo de bike para as serras do RJ.</li>
+      <li><a href="https://thebikershop.com.br/" target="_blank" rel="noopener">Explorar grupos, cassetes e bikes na TheBiker Shop →</a></li>
+    </ul>
   </div>
 </section>
 

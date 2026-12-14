@@ -1,5 +1,5 @@
 {% assign canonical_url = page.url | absolute_url %}
-{% capture category_url %}{{ site.url }}{{ site.baseurl }}/categorias#{{ post_category | slugify }}{% endcapture %}
+{% capture category_url %}{{ site.url }}{{ site.baseurl }}/categorias/#{{ post_category | slugify }}{% endcapture %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -11,8 +11,15 @@
       "url": {{ site.organization.url | default: site.url | jsonify }},
       "logo": {
         "@type": "ImageObject",
-        "url": {{ site.logo | absolute_url | jsonify }}
+        "url": {{ site.logo_png | default: site.logo | absolute_url | jsonify }}
       },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": {{ site.organization.locality | default: 'Volta Redonda' | jsonify }},
+        "addressRegion": {{ site.organization.region | default: 'RJ' | jsonify }},
+        "addressCountry": {{ site.organization.country | default: 'BR' | jsonify }}
+      },
+      "areaServed": {{ site.organization.area_served | jsonify }},
       "sameAs": {{ site.organization.same_as | default: site.social.links | jsonify }}
     },
     {

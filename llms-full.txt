@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /llms-full.txt
+sitemap: false
+---
+# TheBiker Blog — Índice Completo para Assistentes de IA
+
+> Canal editorial oficial da TheBiker (Volta Redonda, RJ — cobertura técnica para o estado do Rio de Janeiro e todo o Brasil).
+> Loja oficial: {{ site.organization.url }} | Blog: {{ site.url }}{{ site.baseurl }}/
+
+## 1. Ferramentas Gratuitas & Hubs Estratégicos
+
+- **Hub Ciclismo no Rio de Janeiro** ({{ site.url }}{{ site.baseurl }}/rio-de-janeiro/): Rotas e altimetrias de Vista Chinesa, Mesa do Imperador, Paineiras, Aterro/Grumari, Niterói, Petrópolis, Teresópolis, Volta Redonda, Penedo, Visconde de Mauá e Vale do Café, com relação de marchas recomendada e atendimento técnico TheBiker.
+- **Calculadora de Tamanho de Road Bike** ({{ site.url }}{{ site.baseurl }}/calculadoras/tamanho-road-bike/): Estimativa de tamanho de quadro (47 a 60 cm / XXS a XL) por altura, cavalo, flexibilidade, experiência e objetivo, com guia de Stack e Reach.
+- **Calculadora de Relação de Marchas** ({{ site.url }}{{ site.baseurl }}/calculadoras/relacao-marchas/): Cálculo de razão, desenvolvimento em metros e velocidade por cadência (rpm) para coroas road/gravel/MTB.
+- **Comparador de Bicicletas** ({{ site.url }}{{ site.baseurl }}/comparar/): Comparação técnica lado a lado de modelos verificados no Brasil.
+- **Catálogo de Bicicletas** ({{ site.url }}{{ site.baseurl }}/bikes/): Fichas técnicas verificadas com geometria, peso declarado e componentes.
+
+## 2. Respostas Diretas dos Artigos Publicados
+
+{% assign public_posts = site.posts | where_exp: "post", "post.published != false" %}{% for post in public_posts %}
+### {{ post.title }}
+- URL: {{ post.url | absolute_url }}
+- Categoria: {{ post.category | default: "geral" }} | Atualizado em: {{ post.last_modified_at | default: post.date | date: "%Y-%m-%d" }}
+- Resposta direta: {{ post.direct_answer | default: post.description | strip_newlines }}
+{% endfor %}

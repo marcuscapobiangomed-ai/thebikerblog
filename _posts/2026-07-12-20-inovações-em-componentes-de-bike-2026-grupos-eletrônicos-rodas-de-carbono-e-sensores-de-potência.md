@@ -1,7 +1,7 @@
 ---
 layout: post
 published: true
-title: "Inovações em Componentes de Bike: Grupos Eletrônicos, Rodas de Carbono e Sensores de Potência"
+title: "Inovações em Componentes de Bike 2026: Grupos e Rodas"
 slug: "inovacoes-componentes-2026"
 description: "Panorama 2026 dos componentes de bike: grupos eletrônicos Shimano/SRAM, rodas de carbono e sensores de potência. Preços e tecnologias atuais."
 direct_answer: "Em 2026, o Shimano 105 Di2 é o grupo eletrônico com melhor custo-benefício, a Zipp 404 Firecrest lidera entre as rodas de carbono aero e o Favero Assioma Duo é o sensor de potência com melhor equilíbrio entre preço e precisão."

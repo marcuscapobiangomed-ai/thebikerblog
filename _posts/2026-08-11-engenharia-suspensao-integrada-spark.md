@@ -6,6 +6,8 @@ published: true
 title: "Suspensão integrada da Spark RC: estrutura, serviço e massa"
 slug: "engenharia-suspensao-integrada-spark"
 date: 2026-08-11
+redirect_from:
+  - /2026/08/hmf-hmx-carbono-scott/
 last_modified_at: 2026-09-01
 author: "Equipe TheBiker"
 reviewed_by: ""

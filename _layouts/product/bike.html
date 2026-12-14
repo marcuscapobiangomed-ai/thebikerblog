@@ -39,7 +39,7 @@ layout: default
 
         {% if geometry and geometry.sizes.size > 0 %}
         <div class="product-section">
-          <h3>Geometria</h3>
+          <h2>Geometria</h2>
           <div class="table-scroll" role="region" aria-label="Tabela de geometria" tabindex="0">
             <table class="specs-table">
               <thead><tr><th>Tamanho</th><th>Stack</th><th>Reach</th><th>Top Tube</th><th>Seat Tube</th><th>Head Tube</th><th>Head Angle</th><th>Seat Angle</th><th>Chainstay</th><th>Wheelbase</th></tr></thead>
@@ -55,7 +55,7 @@ layout: default
 
         {% if page.content and page.content != '' %}
         <div class="product-section">
-          <h3>Sobre este modelo</h3>
+          <h2>Sobre este modelo</h2>
           <div class="post-content">{{ content }}</div>
         </div>
         {% endif %}
@@ -63,7 +63,7 @@ layout: default
         {% include product-faq.html product=product_record %}
 
         <div class="product-section">
-          <h3>Artigos relacionados</h3>
+          <h2>Artigos relacionados</h2>
           {% assign related = site.posts | where_exp: "p", "p.content contains product_id" | limit: 5 %}
           {% if related.size > 0 %}
           <ul class="product-alternatives">
@@ -79,7 +79,7 @@ layout: default
 
       <aside class="sidebar">
         <div class="sidebar-widget">
-          <h4 class="widget-title">Alternativas</h4>
+          <h2 class="widget-title">Alternativas</h2>
           {% assign shown_alternatives = 0 %}
           <ul class="product-alternatives">
             {% for bike in catalog %}
@@ -93,7 +93,7 @@ layout: default
         </div>
 
         <div class="sidebar-widget">
-          <h4 class="widget-title">Informações</h4>
+          <h2 class="widget-title">Informações</h2>
           <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;">
             As especificações são baseadas em dados oficiais dos fabricantes e distribuidores.
           </p>

@@ -1,6 +1,11 @@
 ---
 layout: default
-title: Categorias
+title: "Artigos e Categorias de Ciclismo Técnico"
+description: "Explore todos os guias técnicos, reviews verificados, comparativos e análises de equipamento do TheBiker Blog organizados por categoria."
+permalink: /categorias/
+redirect_from:
+  - /corridas/
+  - /corridas/detalhes/
 ---
 
 <div class="page-layout">

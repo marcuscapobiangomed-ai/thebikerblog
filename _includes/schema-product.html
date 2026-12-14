@@ -15,7 +15,7 @@
   "description": {{ p.description | default: fallback_description | strip | jsonify }},
   {% if p.image %}"image": {{ p.image | absolute_url | jsonify }},{% endif %}
   "category": {{ p.category | replace: '-', ' ' | jsonify }},
-  "modelYear": {{ p.modelYear }},
+  {% if p.modelYear %}"releaseDate": {{ p.modelYear | append: "-01-01" | jsonify }},{% endif %}
   "material": {{ p.frame.material | jsonify }},
   "productID": {{ p.id | default: p.product_id | jsonify }},
   "sku": {{ p.id | default: p.product_id | jsonify }},
@@ -33,8 +33,18 @@
     {"@type": "PropertyValue", "name": "Velocidades", "value": {{ p.drivetrain.speeds | jsonify }}},
     {"@type": "PropertyValue", "name": "Transmissão", "value": {{ p.drivetrain.shifting | jsonify }}},
     {"@type": "PropertyValue", "name": "Freios", "value": {{ p.brakes.type | replace: '-', ' ' | jsonify }}},
-    {"@type": "PropertyValue", "name": "Material do quadro", "value": {{ p.frame.material | jsonify }}}
-  ]
+    {"@type": "PropertyValue", "name": "Material do quadro", "value": {{ p.frame.material | jsonify }}}{% if p.modelYear %},
+    {"@type": "PropertyValue", "name": "Ano-modelo", "value": {{ p.modelYear | jsonify }}}{% endif %}
+  ],
+  "review": {
+    "@type": "Review",
+    "author": {
+      "@type": "Organization",
+      "name": {{ site.organization.name | default: site.title | jsonify }},
+      "url": {{ site.url | append: site.baseurl | append: '/sobre/' | jsonify }}
+    },
+    "reviewBody": {{ p.description | default: fallback_description | strip | jsonify }}
+  }
 }
 </script>
 {% if include.show_breadcrumb %}

@@ -1,6 +1,7 @@
 ---
 layout: default
-title: Bicicletas
+title: "Catálogo de Bicicletas Verificadas"
+description: "Explore fichas técnicas verificadas de road bikes e MTB no Brasil: geometria, peso declarado, grupos, freios e comparativos no TheBiker Blog."
 permalink: /bikes/
 ---
 
@@ -36,7 +37,21 @@ permalink: /bikes/
       <input type="text" id="catalog-search" placeholder="Buscar modelo ou marca...">
     </div>
 
-    <div id="catalog-grid" class="catalog-grid"></div>
+    <div id="catalog-grid" class="catalog-grid">
+      {% for b in site.data["catalog-public"].bikes %}
+      <a href="{{ site.baseurl }}/bikes/{{ b.slug }}/" class="catalog-card">
+        <div class="catalog-card-brand">{{ b.brand }}</div>
+        <div class="catalog-card-model">{{ b.model }}</div>
+        <div class="catalog-card-specs">
+          <span class="catalog-spec-tag">{% if b.frameMaterial == 'carbon' %}Carbono{% else %}Alumínio{% endif %}</span>
+          {% if b.groupset %}<span class="catalog-spec-tag">{{ b.groupset }}</span>{% endif %}
+          {% if b.speeds %}<span class="catalog-spec-tag">{{ b.speeds }}v</span>{% endif %}
+          {% if b.weightKg %}<span class="catalog-spec-tag">{{ b.weightKg }} kg</span>{% endif %}
+        </div>
+        <div class="catalog-card-category">{{ b.category | replace: '-', ' ' | capitalize }}</div>
+      </a>
+      {% endfor %}
+    </div>
 
     <div id="catalog-status" class="comparator-empty" role="status" aria-live="polite" style="display:none;">
       <p>Nenhuma bicicleta encontrada com os filtros selecionados.</p>

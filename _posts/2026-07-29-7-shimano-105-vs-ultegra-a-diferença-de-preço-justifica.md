@@ -5,6 +5,10 @@ title: "Shimano 105 vs Ultegra: a Diferença de Preço Justifica?"
 slug: "shimano-105-vs-ultegra"
 description: "Entenda as principais diferenças entre Shimano 105 e Ultegra em peso, preço e desempenho, e descubra qual grupo é o ideal para sua bike e seu bolso."
 date: 2026-07-29
+redirect_from:
+  - /2026/07/7-shimano-105-vs-ultegra-a-diferença-de-preço-justifica/
+  - /2026/07/shimano-105-vs-ultegra-a-diferenca-de-preco-justifica/
+  - /2026/08/cambio-eletronico-ajuste-diagnostico/
 last_modified_at: 2026-09-01
 author: "Equipe The Biker Blog"
 content_type: "comparativo"

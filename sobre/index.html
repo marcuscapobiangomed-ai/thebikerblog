@@ -18,6 +18,9 @@ permalink: /sobre/
     <li><strong>Especialização:</strong> o conteúdo acompanha o portfólio e a experiência da TheBiker no mercado de ciclismo.</li>
   </ul>
 
+  <h2>Atuação no Rio de Janeiro e no Brasil</h2>
+  <p>A operação oficial da TheBiker tem base em <strong>Volta Redonda (RJ)</strong>, no Sul Fluminense, atendendo ciclistas de todo o estado do Rio de Janeiro — da Capital e Serra Fluminense ao Vale do Café — e enviando equipamentos para todo o Brasil pela <a href="https://thebikershop.com.br/" target="_blank" rel="noopener">TheBiker Shop</a>.</p>
+
   <h2>Correções e contato</h2>
   <p>Para dúvidas ou sugestões, escreva para <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
 </section>
@@ -29,8 +32,15 @@ permalink: /sobre/
   "@id": "{{ site.url }}{{ site.baseurl }}/#organization",
   "name": "TheBiker",
   "url": "{{ site.organization.url }}",
-  "logo": "{{ site.logo | absolute_url }}",
+  "logo": "{{ site.logo_png | default: site.logo | absolute_url }}",
   "email": "{{ site.email }}",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "{{ site.organization.locality | default: 'Volta Redonda' }}",
+    "addressRegion": "{{ site.organization.region | default: 'RJ' }}",
+    "addressCountry": "{{ site.organization.country | default: 'BR' }}"
+  },
+  "areaServed": {{ site.organization.area_served | jsonify }},
   "sameAs": {{ site.organization.same_as | jsonify }},
   "publishingPrinciples": "{{ '/api/editorial-policy.json' | absolute_url }}"
 }

@@ -42,6 +42,23 @@
     })
   }
 
+  function safePageLocation() {
+    var base = window.location.origin + window.location.pathname
+    try {
+      var allowed = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid']
+      var incoming = new URLSearchParams(window.location.search)
+      var kept = new URLSearchParams()
+      allowed.forEach(function(key) {
+        var val = incoming.get(key)
+        if (val) kept.set(key, val.slice(0, 200))
+      })
+      var qs = kept.toString()
+      return qs ? base + '?' + qs : base
+    } catch {
+      return base
+    }
+  }
+
   function loadGoogleAnalytics() {
     var measurementId = String(config.measurementId || '')
     if (googleLoaded || !/^G-[A-Z0-9]+$/i.test(measurementId)) return
@@ -56,7 +73,7 @@
     window.gtag('js', new Date())
     window.gtag('config', measurementId, {
       send_page_view: true,
-      page_location: window.location.origin + window.location.pathname,
+      page_location: safePageLocation(),
       page_path: window.location.pathname,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
@@ -114,8 +131,6 @@
     var element = banner()
     if (!element) return
     element.hidden = false
-    var primary = element.querySelector('[data-consent-accept]')
-    if (primary) primary.focus({ preventScroll: true })
   }
 
   function hideBanner() {
@@ -145,6 +160,7 @@
 
   function init() {
     bindControls()
+    loadGoogleAnalytics()
     var preference = readConsent()
     if (preference) applyConsent(preference.analytics, false)
     else showBanner()

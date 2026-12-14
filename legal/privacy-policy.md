@@ -3,6 +3,8 @@ layout: default
 title: "Política de privacidade"
 description: "Como o TheBiker Blog trata dados de navegação, preferências e métricas de audiência."
 permalink: /legal/privacidade/
+robots: noindex,follow
+sitemap: false
 last_modified_at: 2026-08-07
 ---
 

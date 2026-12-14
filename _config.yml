@@ -11,10 +11,17 @@ email: "atendimento@thebiker.com.br"
 organization:
   name: "TheBiker"
   url: "https://thebikershop.com.br/"
+  locality: "Volta Redonda"
+  region: "RJ"
+  country: "BR"
+  area_served:
+    - "Rio de Janeiro"
+    - "Brasil"
   same_as:
     - "https://www.instagram.com/thebikerbrasil"
 
 logo: "/assets/img/logo.svg"
+logo_png: "/assets/img/brand/the-biker-blog-logo.png"
 
 social:
   name: TheBiker Blog
@@ -78,12 +85,8 @@ exclude:
   - .gitignore
   - scripts
 
-paginate: 10
-paginate_path: "/page/:num/"
-
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
-  - jekyll-paginate
   - jekyll-feed
   - jekyll-redirect-from

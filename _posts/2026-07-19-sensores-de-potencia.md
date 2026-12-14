@@ -1,7 +1,7 @@
 ---
 layout: post
 published: true
-title: "Sensores de Potência para Bike: Guia Completo 2026 — Vale a Pena para Amador?"
+title: "Sensores de Potência para Bike 2026: Vale a Pena?"
 slug: "sensores-de-potencia"
 description: "Guia definitivo sobre sensores de potência para ciclismo em 2026. Tipos, modelos, preços no Brasil e se vale o investimento para ciclistas amadores."
 date: 2026-07-19
