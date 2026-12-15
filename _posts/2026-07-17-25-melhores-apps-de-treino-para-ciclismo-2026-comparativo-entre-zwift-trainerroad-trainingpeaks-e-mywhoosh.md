@@ -1,7 +1,7 @@
 ---
 status: "published"
 published: true
-image_subject_id: "rolo-de-treino-elite-novo-force"
+image_subject_id: "suporte-de-garmin-syncros-ic"
 layout: post
 title: "Zwift, TrainerRoad, TrainingPeaks ou MyWhoosh: qual app usar?"
 slug: "melhores-apps-treino-ciclismo-2026"

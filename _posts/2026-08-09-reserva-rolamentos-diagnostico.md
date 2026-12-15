@@ -1,5 +1,5 @@
 ---
-image_subject_id: "kit-de-rolamentos-direcao-scott-foil"
+image_subject_id: "bicicleta-scott-scale-935-2026-pre-venda"
 layout: post
 published: true
 title: "Rolamentos sob carga: como localizar folga e contaminação"

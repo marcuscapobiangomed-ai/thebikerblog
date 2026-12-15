@@ -12,13 +12,13 @@
   "containsText": false,
   "aiGenerated": false,
   "assetId": "thebiker-kit-de-rolamentos-direcao-scott-foil-510894cafc",
-  "sha256": "510894cafce46d08769435f667af53943b9f8a6c4b6771ad965b09a33f457038",
+  "sha256": "e26aa24de367117cd54698d9a80988dde4cad9c664893e07b30235c53b62178d",
   "perceptualHash": "1110111111000011111111111110011111000111110001111100000110000100",
   "preserveFullProduct": true,
   "matchedProduct": {
-    "id": "kit-de-rolamentos-direcao-scott-foil",
-    "name": "Kit de Rolamentos Direção Scott FOIL",
-    "sku": "245452",
+    "id": "bicicleta-scott-scale-935-2026-pre-venda",
+    "name": "Bicicleta Scott Scale 935 2026",
+    "sku": null,
     "matchLevel": "exact-id"
   },
   "depictedBrands": [
@@ -34,12 +34,13 @@
   "source": {
     "type": "thebiker",
     "name": "TheBiker Shop",
-    "url": "https://thebikershop.com.br/produtos/kit-de-rolamentos-direcao-scott-foil/",
-    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/a9aa963b4b1-3c7f8b50585137f08c15723674547450-640-0.webp",
+    "url": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-935-2026-pre-venda/",
+    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4256508351_2223033_3-5a839b6b6e844ce94717571690756530-1024-1024.webp",
     "obtainedAt": "2026-08-05",
     "license": "Uso editorial no blog oficial TheBiker",
     "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
-    "rightsPolicyId": "thebiker-official-editorial-v1"
+    "rightsPolicyId": "thebiker-official-editorial-v1",
+    "localFile": "source.webp"
   },
   "files": {
     "hero": {
@@ -78,8 +79,8 @@
     "strategy": "trim-contain-safe-area",
     "safeArea": 0.9,
     "trimThreshold": 16,
-    "sourceWidth": 413,
-    "sourceHeight": 300,
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
     "subjectWidth": 400,
     "subjectHeight": 300
   }

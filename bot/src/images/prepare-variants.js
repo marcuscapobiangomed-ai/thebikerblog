@@ -4,9 +4,9 @@ import path from "node:path";
 import sharp from "sharp";
 
 const VARIANTS = {
-  hero: { stem: "hero-1600", width: 1600, height: 900, webpMaxKB: 300, pngMaxKB: 1800, quality: 84 },
-  mobile: { stem: "hero-800", width: 800, height: 450, webpMaxKB: 160, pngMaxKB: 700, quality: 82 },
-  card: { stem: "card-640", width: 640, height: 360, webpMaxKB: 100, pngMaxKB: 450, quality: 80 },
+  hero: { stem: "hero-1600", width: 1600, height: 900, webpMaxKB: 300, pngMaxKB: 1800, quality: 90 },
+  mobile: { stem: "hero-800", width: 800, height: 450, webpMaxKB: 160, pngMaxKB: 700, quality: 88 },
+  card: { stem: "card-640", width: 640, height: 360, webpMaxKB: 100, pngMaxKB: 450, quality: 86 },
 };
 
 const PRODUCT_BACKGROUND = { r: 255, g: 255, b: 255, alpha: 1 };

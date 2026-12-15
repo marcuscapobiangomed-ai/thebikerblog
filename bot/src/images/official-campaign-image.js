@@ -54,8 +54,9 @@ export async function productImageCandidates(product, config, fetchImpl) {
     galleryError = error;
   }
   const withLargestFirst = (urls) => urls.flatMap((url) => {
+    const masterSquare = String(url).replace(/-(?:240|320|480|640)-0(?=\.[^.]+$)/, "-1024-1024");
     const largest = preferLargestStoreImage(url);
-    return largest === url ? [url] : [largest, url];
+    return [...new Set([masterSquare, largest, url])];
   });
   const manufacturer = officialImages.map((url) => ({
     url,
