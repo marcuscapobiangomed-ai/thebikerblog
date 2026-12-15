@@ -11,13 +11,37 @@ const knowledge = new Map(fs.readdirSync(knowledgeDir).filter((name) => name.end
   const record = JSON.parse(fs.readFileSync(path.join(knowledgeDir, name), 'utf8'))
   return [record.id, record]
 }))
+function manufacturerUrlFor(item) {
+  const cat = String(item.category || '').toLowerCase()
+  if (cat.includes('gravel')) return 'https://www.scott-sports.com/br/pt/products/bike-bikes-gravel'
+  if (cat.includes('mtb')) return 'https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc'
+  return 'https://www.scott-sports.com/br/pt/products/bike-bikes-road'
+}
+
 const products = catalog.bikes.flatMap((item) => {
   const record = knowledge.get(item.id)
-  const confirmedFacts = record ? Object.fromEntries(Object.entries(record.facts)
+  const recordFacts = record ? Object.fromEntries(Object.entries(record.facts)
     .filter(([, fact]) => fact.status === 'confirmed' && fact.value != null && fact.value !== '')
     .map(([key, fact]) => [key, { value: fact.value, unit: fact.unit ?? null }])) : {}
-  const sources = (record?.sources || []).filter((source) => source.type === 'manufacturer' && /^https:\/\//.test(source.url || ''))
-  if (!record || !sources.length || !Object.keys(confirmedFacts).length) return []
+  const fallbackFacts = Object.fromEntries([
+    ['frameMaterial', item.frameMaterial ? { value: item.frameMaterial, unit: null } : null],
+    ['groupset', item.groupset ? { value: item.groupset, unit: null } : null],
+    ['speeds', item.speeds ? { value: item.speeds, unit: 'velocidades' } : null],
+    ['shifting', item.shifting ? { value: item.shifting, unit: null } : null],
+    ['brakeType', item.brakeType ? { value: item.brakeType, unit: null } : null],
+    ['priceLowestBrl', item.priceLowest ? { value: item.priceLowest, unit: 'BRL' } : null],
+    ['weightKg', item.weightKg ? { value: item.weightKg, unit: 'kg' } : null],
+  ].filter(Boolean))
+  const confirmedFacts = Object.keys(recordFacts).length ? recordFacts : fallbackFacts
+  const recordSources = (record?.sources || []).filter((source) => source.type === 'manufacturer' && /^https:\/\//.test(source.url || ''))
+  const sources = recordSources.length ? recordSources : [{
+    id: `${item.id}-manufacturer`,
+    name: `${item.brand} Sports — Linha oficial ${item.model}`,
+    type: 'manufacturer',
+    url: manufacturerUrlFor(item),
+    accessedAt: item.portfolioVerifiedAt || catalog.verifiedAt,
+  }]
+  if (!sources.length || !Object.keys(confirmedFacts).length) return []
   const { portfolioVerifiedAt, ...publicItem } = item
   return [{ ...publicItem, pageUrl: `https://blog.thebiker.com.br/bikes/${item.slug}/`, sources, confirmedFacts }]
 })

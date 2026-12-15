@@ -45,13 +45,27 @@ function codeNode(id, name, position, jsCode) {
   return node(id, name, 'n8n-nodes-base.code', 2, position, { mode: 'runOnceForAllItems', jsCode });
 }
 
+function setNode(id, name, position, assignments) {
+  return node(id, name, 'n8n-nodes-base.set', 3.4, position, {
+    assignments: {
+      assignments: assignments.map((item, index) => ({
+        id: `${id}-field-${index + 1}`,
+        name: item.name,
+        value: item.value,
+        type: item.type || 'string',
+      })),
+    },
+    options: {},
+  });
+}
+
 function httpNode(id, name, position, parameters, credentialType) {
   const authentication = credentialType ? {
     authentication: 'predefinedCredentialType',
     nodeCredentialType: credentialType,
   } : {};
   const { options: customOptions = {}, ...requestParameters } = parameters;
-  return node(id, name, 'n8n-nodes-base.httpRequest', 4.2, position, {
+  const built = node(id, name, 'n8n-nodes-base.httpRequest', 4.2, position, {
     ...requestParameters,
     ...authentication,
     options: {
@@ -59,10 +73,11 @@ function httpNode(id, name, position, parameters, credentialType) {
       ...customOptions,
       response: {
         ...customOptions.response,
-        response: { neverError: name.startsWith('Search Console') || name.startsWith('YouTube'), responseFormat: 'json', ...(customOptions.response?.response || {}) },
+        response: { neverError: name.startsWith('Search Console') || name.startsWith('YouTube') || name.startsWith('Google Trends') || name.startsWith('Índice público'), responseFormat: 'json', ...(customOptions.response?.response || {}) },
       },
     },
   });
+  return { ...built, retryOnFail: true, maxTries: 3, waitBetweenTries: 2000 };
 }
 
 function connect(connections, from, to, output = 0, input = 0) {
@@ -120,9 +135,10 @@ return [{ json: {
       { id: 'bike-fit', regionCode: 'BR', relevanceLanguage: 'pt', query: 'bike fit posição ciclismo' },
       { id: 'treinamento', regionCode: 'BR', relevanceLanguage: 'pt', query: 'treino ciclismo performance' },
       { id: 'tecnologia', regionCode: 'BR', relevanceLanguage: 'pt', query: 'tecnologia bicicleta lançamento' },
-      { id: 'thebiker-portfolio', regionCode: 'BR', relevanceLanguage: 'pt', query: 'Scott bike Shimano SRAM Syncros Brasil' },
+      { id: 'thebiker-portfolio', regionCode: 'BR', relevanceLanguage: 'pt', query: 'Scott Addict Spark Scale 2026 2027 Di2 AXS Brasil' },
+      { id: 'ciclismo-rj', regionCode: 'BR', relevanceLanguage: 'pt', query: 'ciclismo Rio de Janeiro Vista Chinesa Serra Petropolis MTB' },
     ],
-    cyclingTerms: ['ciclismo', 'mountain bike', 'mtb', 'bike fit', 'suspensão', 'transmissão', 'shimano', 'sram', 'scott', 'syncros', 'pneu', 'roda'],
+    cyclingTerms: ['ciclismo', 'mountain bike', 'mtb', 'gravel', 'bike fit', 'suspensão', 'transmissão', 'shimano', 'sram', 'scott', 'addict', 'spark', 'scale', 'syncros', 'di2', 'axs', 'grx', 'pneu', 'tubeless', 'roda', 'rio de janeiro'],
     portfolioBrands: ['Scott', 'Shimano', 'SRAM', 'Syncros', 'Fox', 'RockShox'],
     blockedPromotionBrands: ['Trek', 'Specialized', 'Cannondale', 'Cervélo', 'Giant', 'BMC', 'Pinarello'],
     minimumImpressions: 5,
@@ -182,7 +198,7 @@ return [{ json: {
   ...report,
   title: '[INTEL-BR] ' + report.runKey + ' — Demanda Google, SEO próprio e YouTube Brasil',
   body: intelligenceMarkdown(report),
-  issueQuery: 'repo:' + context.config.githubOwner + '/' + context.config.githubRepository + ' in:title "[INTEL] ' + report.runKey + '"',
+  issueQuery: 'repo:' + context.config.githubOwner + '/' + context.config.githubRepository + ' in:title "[INTEL-BR] ' + report.runKey + '"',
   githubOwner: context.config.githubOwner,
   githubRepository: context.config.githubRepository,
 } }];`;
@@ -203,8 +219,16 @@ return [{ json: { kind: 'google_trends', status: 'available', error: null, items
 const mainNodes = [
   node(ids.weekly, 'Agenda semanal', 'n8n-nodes-base.scheduleTrigger', 1.2, [-1080, -180], { rule: { interval: [{ field: 'weeks', weeksInterval: 1, triggerAtDay: [1], triggerAtHour: 6, triggerAtMinute: 10 }] } }),
   node(ids.monthly, 'Agenda mensal', 'n8n-nodes-base.scheduleTrigger', 1.2, [-1080, 20], { rule: { interval: [{ field: 'months', monthsInterval: 1, triggerAtDayOfMonth: 1, triggerAtHour: 7, triggerAtMinute: 10 }] } }),
-  codeNode(ids.weeklyMode, 'Modo semanal', [-860, -180], weeklyModeCode),
-  codeNode(ids.monthlyMode, 'Modo mensal', [-860, 20], monthlyModeCode),
+  setNode(ids.weeklyMode, 'Modo semanal', [-860, -180], [
+    { name: 'cadence', value: 'weekly', type: 'string' },
+    { name: 'lookbackDays', value: 7, type: 'number' },
+    { name: 'generatedAt', value: '={{ $now.toISO() }}', type: 'string' },
+  ]),
+  setNode(ids.monthlyMode, 'Modo mensal', [-860, 20], [
+    { name: 'cadence', value: 'monthly', type: 'string' },
+    { name: 'lookbackDays', value: 28, type: 'number' },
+    { name: 'generatedAt', value: '={{ $now.toISO() }}', type: 'string' },
+  ]),
   codeNode(ids.context, 'Contexto e configuração', [-620, -80], contextCode),
   codeNode(ids.gscSites, 'Expandir propriedades Search Console', [-500, -520], "const context=$input.first().json; return (context.config.searchConsoleSites||[{id:'blog',role:'editorial',siteUrl:context.config.searchConsoleSiteUrl}]).map((site)=>({json:{...context,config:{...context.config,searchConsoleSiteUrl:site.siteUrl},site}}));"),
   httpNode(ids.gscCurrent, 'Search Console atual', [-260, -500], { method: 'POST', url: "={{ 'https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent($json.site.siteUrl) + '/searchAnalytics/query' }}", sendBody: true, contentType: 'raw', rawContentType: 'application/json', body: "={{ JSON.stringify({ startDate: $json.periods.current.startDate, endDate: $json.periods.current.endDate, dimensions: ['query','page','country','device'], dimensionFilterGroups: [{ filters: [{ dimension: 'country', operator: 'equals', expression: $json.config.searchConsoleCountry }] }], type: 'web', aggregationType: 'auto', rowLimit: $json.config.maximumSearchQueries, dataState: 'final' }) }}" }, 'googleOAuth2Api'),
@@ -299,7 +323,7 @@ const mainWorkflow = {
   pinData: {},
   connections: mainConnections,
   active: false,
-  settings: { executionOrder: 'v1', timezone: 'America/Sao_Paulo', saveManualExecutions: true, saveExecutionProgress: true },
+  settings: { executionOrder: 'v1', timezone: 'America/Sao_Paulo', saveManualExecutions: true, saveExecutionProgress: true, errorWorkflow: 'TheBiker — Erros da inteligência editorial' },
   versionId: '21000000-0000-4000-8000-000000000001',
   meta: { templateCredsSetupCompleted: false },
   tags: [],
