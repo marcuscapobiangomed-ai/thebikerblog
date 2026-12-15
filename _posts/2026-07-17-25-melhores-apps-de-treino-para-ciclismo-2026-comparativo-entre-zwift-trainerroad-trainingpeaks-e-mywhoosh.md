@@ -33,7 +33,7 @@ price_currency: "BRL"
 price_checked_at: "2026-07-19"
 category: "comparativo"
 tags: [comparativos, ciclismo, aplicativos, treino, zwift, trainerroad]
-image: "/assets/img/posts/melhores-apps-treino-ciclismo-2026/hero-1600.png"
+image: "/assets/img/posts/melhores-apps-treino-ciclismo-2026/hero-1600.webp"
 image_alt: "Rolo de Treino Elite Novo Force em fotografia oficial de Elite"
 image_caption: "Rolo de Treino Elite Novo Force, em fotografia oficial de Elite."
 image_credit: "Elite"

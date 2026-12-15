@@ -2321,11 +2321,13 @@ button.comparison-slot { width: 100%; font: inherit; cursor: pointer; }
 .widget-all-link:hover { color: var(--accent-dark); }
 .recent-posts { display: grid; gap: 0; }
 .recent-posts .recent-post-card {
+  position: relative;
   display: grid;
   grid-template-columns: 86px minmax(0, 1fr);
   gap: 12px;
   padding: 14px 0;
   border-bottom: 1px solid #d8d8d3;
+  cursor: pointer;
 }
 .recent-posts .recent-post-card:first-child { padding-top: 0; }
 .recent-posts .recent-post-card:last-child { padding-bottom: 0; border-bottom: 0; }
@@ -2359,6 +2361,12 @@ button.comparison-slot { width: 100%; font: inherit; cursor: pointer; }
   font-weight: 700;
   line-height: 1.32;
 }
+.recent-posts a.recent-post-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.recent-post-card:hover a.recent-post-title,
 .recent-posts a.recent-post-title:hover { color: var(--accent); }
 .recent-posts .post-date {
   margin-top: 7px;
@@ -2438,10 +2446,19 @@ button.comparison-slot { width: 100%; font: inherit; cursor: pointer; }
   line-height: 1.12;
   text-transform: uppercase;
 }
+.brand-story-card,
+.brand-guide-card { position: relative; cursor: pointer; }
 .brand-story-card h2 a,
 .brand-guide-card h3 a { color: #111; text-decoration: none; }
+.brand-story-card h2 a::after,
+.brand-guide-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.brand-story-card:hover h2 a,
+.brand-guide-card:hover h3 a,
 .brand-story-card h2 a:hover,
 .brand-guide-card h3 a:hover { color: var(--accent); }
+.brand-story-card:hover .brand-story-image img,
+.brand-guide-card:hover > a img { transform: scale(1.025); }
+.brand-story-card:hover .brand-text-link { color: var(--accent); }
 .brand-story-card p { margin: 0 0 16px; color: #666; font-size: 0.88rem; line-height: 1.55; }
 .brand-text-link { color: #111; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.07em; text-decoration: none; text-transform: uppercase; }
 .brand-text-link:hover { color: var(--accent); }

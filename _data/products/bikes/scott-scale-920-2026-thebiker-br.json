@@ -11,30 +11,52 @@
   "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-920-2026-white/",
   "image": "/assets/img/products/comparator/scott-scale-920-2026.webp",
   "portfolioStatus": "verified",
-  "portfolioVerifiedAt": "2026-09-01",
+  "portfolioVerifiedAt": "2026-12-15",
   "theBikerPrice": 19499,
   "frame": {
-    "material": "carbon"
+    "material": "carbon",
+    "technology": "HMF",
+    "internalCableRouting": true
   },
   "fork": {
-    "material": "não informado"
+    "material": "aluminum",
+    "model": "RockShox Judy Silver TK Solo Air 110 mm"
   },
   "drivetrain": {
-    "brand": "não informado",
-    "groupset": "Shimano Deore",
-    "speeds": null,
-    "shifting": "electronic"
+    "brand": "Shimano",
+    "groupset": "Deore RD-M6100",
+    "speeds": 12,
+    "shifting": "mechanical",
+    "configuration": "1x12"
   },
   "brakes": {
-    "type": "não informado"
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "MT200"
   },
   "wheels": {
-    "material": "não informado"
+    "brand": "Alex",
+    "model": "X-25 Tubeless Ready",
+    "material": "aluminum"
   },
-  "tires": {},
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Rekon Race 29x2.4 EXO",
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 12.9,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "thebiker-scott-scale-920-2026"
+  },
+  "maximumSystemWeightKg": {
+    "value": 130,
+    "sourceId": "thebiker-scott-scale-920-2026"
+  },
   "testedByTheBikerBlog": false,
   "createdAt": "2026-08-05",
-  "updatedAt": "2026-09-01",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "verified",
   "sourceId": "thebiker-scott-scale-920-2026"
 }

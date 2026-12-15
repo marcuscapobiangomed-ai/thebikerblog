@@ -11,30 +11,58 @@
   "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-30-2026-pre-venda/",
   "image": "/assets/img/products/comparator/scott-addict-30-2026.webp",
   "portfolioStatus": "verified",
-  "portfolioVerifiedAt": "2026-09-01",
-  "theBikerPrice": 44999,
+  "portfolioVerifiedAt": "2026-12-15",
+  "theBikerPrice": 39897,
   "frame": {
-    "material": "carbon"
+    "material": "carbon",
+    "technology": "HMF",
+    "internalCableRouting": true,
+    "derailleurHanger": "UDH"
   },
   "fork": {
-    "material": "não informado"
+    "material": "carbon",
+    "model": "Addict HMF Flatmount Disc"
   },
   "drivetrain": {
-    "brand": "não informado",
+    "brand": "Shimano",
     "groupset": "105 Di2",
-    "speeds": null,
-    "shifting": "wireless"
+    "speeds": 12,
+    "shifting": "electronic",
+    "configuration": "2x12"
   },
   "brakes": {
-    "type": "não informado"
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-R7170"
   },
   "wheels": {
-    "material": "não informado"
+    "brand": "Syncros",
+    "model": "Capital 1.0 40 Disc",
+    "material": "carbon"
   },
-  "tires": {},
+  "tires": {
+    "brand": "Schwalbe",
+    "model": "ONE Fold",
+    "widthMm": 34,
+    "tubelessReady": null
+  },
+  "declaredWeight": {
+    "valueKg": 8.5,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "thebiker-scott-addict-30-2026"
+  },
+  "maxTireClearanceMm": {
+    "value": 38,
+    "sourceId": "thebiker-scott-addict-30-2026"
+  },
+  "maximumSystemWeightKg": {
+    "value": 120,
+    "sourceId": "thebiker-scott-addict-30-2026"
+  },
   "testedByTheBikerBlog": false,
   "createdAt": "2026-08-05",
-  "updatedAt": "2026-09-01",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "verified",
   "sourceId": "thebiker-scott-addict-30-2026"
 }
