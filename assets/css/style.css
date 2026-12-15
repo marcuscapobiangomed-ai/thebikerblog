@@ -727,7 +727,8 @@ body.menu-open { overflow: hidden; }
 .post-hero-img {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: var(--bg-dark);
+  background: #ffffff;
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   overflow: hidden;
   margin-bottom: 28px;

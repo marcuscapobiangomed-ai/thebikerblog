@@ -12,7 +12,7 @@
   "containsText": false,
   "aiGenerated": false,
   "assetId": "thebiker-scott-addict-rc-pro-hmx-frame-set-def10da96a",
-  "sha256": "def10da96a6308be01d2e869b59096d0e3454e8cbc2068d5095c15196d740a85",
+  "sha256": "30b47796d2f59f5cb92d4537683f691af5e127b8a95162303ed704448ff4f7eb",
   "perceptualHash": "0000000000100100001111100010011000101111010110111101000000000000",
   "preserveFullProduct": true,
   "matchedProduct": {
@@ -35,7 +35,7 @@
     "type": "thebiker",
     "name": "TheBiker Shop",
     "url": "https://thebikershop.com.br/produtos/scott-addict-rc-pro-hmx-frame-set/",
-    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4257198086_2222553_4-7a28217979d6d53d3f17779844088851-640-0.webp",
+    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4257198086_2222553_4-7a28217979d6d53d3f17779844088851-1024-1024.webp",
     "obtainedAt": "2026-08-05",
     "license": "Uso editorial no blog oficial TheBiker",
     "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
@@ -78,8 +78,8 @@
     "strategy": "trim-contain-safe-area",
     "safeArea": 0.9,
     "trimThreshold": 16,
-    "sourceWidth": 640,
-    "sourceHeight": 640,
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
     "subjectWidth": 608,
     "subjectHeight": 514
   }

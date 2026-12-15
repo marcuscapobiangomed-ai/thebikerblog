@@ -12,7 +12,7 @@
   "containsText": false,
   "aiGenerated": false,
   "assetId": "thebiker-kit-de-escovas-muc-off-f48d4f03e6",
-  "sha256": "f48d4f03e621d7f6d0b03364254c7e597f4b3468aa8e9d66068c2f53057b9019",
+  "sha256": "8391bf61abfc056f3735130e35e3c7bb1e46b11d40dc294d04754ea18fbb6e6b",
   "perceptualHash": "1111111110111111100001111000010110100001101000011111111111111111",
   "preserveFullProduct": true,
   "matchedProduct": {
@@ -35,7 +35,7 @@
     "type": "thebiker",
     "name": "TheBiker Shop",
     "url": "https://thebikershop.com.br/produtos/kit-de-escovas-muc-off/",
-    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/web_206_5x_premium_brush_kit_2021_x550_crop_center2x-jpg-42ed50bb4f3b9f9fc417430222645524-640-0.webp",
+    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/web_206_5x_premium_brush_kit_2021_x550_crop_center2x-jpg-42ed50bb4f3b9f9fc417430222645524-1024-1024.webp",
     "obtainedAt": "2026-08-05",
     "license": "Uso editorial no blog oficial TheBiker",
     "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
@@ -78,8 +78,8 @@
     "strategy": "trim-contain-safe-area",
     "safeArea": 0.9,
     "trimThreshold": 16,
-    "sourceWidth": 640,
-    "sourceHeight": 640,
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
     "subjectWidth": 511,
     "subjectHeight": 380
   }

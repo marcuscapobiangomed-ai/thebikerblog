@@ -12,7 +12,7 @@
   "containsText": false,
   "aiGenerated": false,
   "assetId": "thebiker-bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9-b1c99140af",
-  "sha256": "b1c99140aff5a5e48a0e5969ba4a499e23937c0e98f165547982f4c7fd91b1cc",
+  "sha256": "4b92deb08771c24af0f8eb18e8e220045b6978db6ed9e491e90cec86ea7ab71c",
   "perceptualHash": "1111111111111111111110010000000000000000000000001011111111111111",
   "preserveFullProduct": true,
   "matchedProduct": {
@@ -35,7 +35,7 @@
     "type": "thebiker",
     "name": "TheBiker Shop",
     "url": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9/",
-    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/9f3f43d0-7451-11f0-bced-76750ea50910-a2888ac5d4430128d917751629729740-640-0.webp",
+    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/9f3f43d0-7451-11f0-bced-76750ea50910-a2888ac5d4430128d917751629729740-1024-1024.webp",
     "obtainedAt": "2026-08-05",
     "license": "Uso editorial no blog oficial TheBiker",
     "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
@@ -78,8 +78,8 @@
     "strategy": "trim-contain-safe-area",
     "safeArea": 0.9,
     "trimThreshold": 16,
-    "sourceWidth": 640,
-    "sourceHeight": 640,
+    "sourceWidth": 800,
+    "sourceHeight": 800,
     "subjectWidth": 610,
     "subjectHeight": 354
   }

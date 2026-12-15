@@ -12,7 +12,7 @@
   "containsText": false,
   "aiGenerated": false,
   "assetId": "thebiker-bicicleta-scott-addict-50-2026-pre-venda-cumulus-white-2a0d5d704e",
-  "sha256": "2a0d5d704e3e90d9d1bd6f23df62c7226a38e3b38462dd0afcb25f6d6160d87b",
+  "sha256": "49174e36e121ce93802dcc03e2807daaa62fa739aebfa92ac48f4e0a0eb65b7f",
   "perceptualHash": "0000000000000000000111000111111011111111111101110000000000000000",
   "preserveFullProduct": true,
   "matchedProduct": {
@@ -35,7 +35,7 @@
     "type": "thebiker",
     "name": "TheBiker Shop",
     "url": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-50-2026-pre-venda-cumulus-white/",
-    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4253588087_2223062_4-c5743f8f2acaad1e3a17761939225164-640-0.webp",
+    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4253588087_2223062_4-c5743f8f2acaad1e3a17761939225164-1024-1024.webp",
     "obtainedAt": "2026-08-05",
     "license": "Uso editorial no blog oficial TheBiker",
     "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
@@ -78,8 +78,8 @@
     "strategy": "trim-contain-safe-area",
     "safeArea": 0.9,
     "trimThreshold": 16,
-    "sourceWidth": 640,
-    "sourceHeight": 640,
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
     "subjectWidth": 610,
     "subjectHeight": 354
   }

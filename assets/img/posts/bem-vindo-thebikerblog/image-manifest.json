@@ -12,7 +12,7 @@
   "containsText": false,
   "aiGenerated": false,
   "assetId": "thebiker-foil-rc-hmx-sl-bicicleta-aero-24v-sram-red-axs-dda2d64617",
-  "sha256": "dda2d646179e317e4a4ce377aeb48192087d71b47d246fe5402bff29ef70a657",
+  "sha256": "8e60668b5296566a973f3d24232cdcefd55efa976c19d8064342d94235b3adee",
   "perceptualHash": "1111111111111111110110010001000000000000000010001111111111111111",
   "preserveFullProduct": true,
   "matchedProduct": {
@@ -35,7 +35,7 @@
     "type": "thebiker",
     "name": "TheBiker Shop",
     "url": "https://thebikershop.com.br/produtos/foil-rc-hmx-sl-bicicleta-aero-24v-sram-red-axs/",
-    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/55a0756a-eb06-11f0-9677-5e507c77730f-657ccfaf19d99bda8b17794468695494-640-0.webp",
+    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/55a0756a-eb06-11f0-9677-5e507c77730f-657ccfaf19d99bda8b17794468695494-1024-1024.webp",
     "obtainedAt": "2026-08-05",
     "license": "Uso editorial no blog oficial TheBiker",
     "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
@@ -78,8 +78,8 @@
     "strategy": "trim-contain-safe-area",
     "safeArea": 0.9,
     "trimThreshold": 16,
-    "sourceWidth": 640,
-    "sourceHeight": 640,
+    "sourceWidth": 800,
+    "sourceHeight": 800,
     "subjectWidth": 609,
     "subjectHeight": 356
   }

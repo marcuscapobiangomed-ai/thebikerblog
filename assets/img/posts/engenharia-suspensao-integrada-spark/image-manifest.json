@@ -12,7 +12,7 @@
   "containsText": false,
   "aiGenerated": false,
   "assetId": "thebiker-quadro-suspensao-spark-rc-world-cup-hmx-2026-flight-attendant-69b0b793fd",
-  "sha256": "69b0b793fd96694f06213bdd9372b2a3bad0fd47a695c2ce4a7cf56dae6b4f9e",
+  "sha256": "950f8be99433028d6f3f0e72f83032314a761704f54d947f99ea2ea120ef02f5",
   "perceptualHash": "0000000000000100000011100001111000011011111110111111000000000000",
   "preserveFullProduct": true,
   "matchedProduct": {
@@ -35,7 +35,7 @@
     "type": "thebiker",
     "name": "TheBiker Shop",
     "url": "https://thebikershop.com.br/produtos/quadro-suspensao-spark-rc-world-cup-hmx-2026-flight-attendant/",
-    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4257103020_2226523_4-e8366bdefdb54b360817630384958429-640-0.webp",
+    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4257103020_2226523_4-e8366bdefdb54b360817630384958429-1024-1024.webp",
     "obtainedAt": "2026-08-05",
     "license": "Uso editorial no blog oficial TheBiker",
     "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
@@ -78,8 +78,8 @@
     "strategy": "trim-contain-safe-area",
     "safeArea": 0.9,
     "trimThreshold": 16,
-    "sourceWidth": 640,
-    "sourceHeight": 640,
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
     "subjectWidth": 610,
     "subjectHeight": 432
   }

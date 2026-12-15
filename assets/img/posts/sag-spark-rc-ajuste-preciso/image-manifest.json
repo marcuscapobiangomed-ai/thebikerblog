@@ -12,7 +12,7 @@
   "containsText": false,
   "aiGenerated": false,
   "assetId": "thebiker-bicicleta-scott-spark-rc-expert-2027-6ae107de42",
-  "sha256": "6ae107de42c2ab5bebcc0852e22a2bb277bac9445dd620bf821996305b8ce419",
+  "sha256": "6beafc3bc49dd20da7355f419002ae0ceff4d04f24fcfecf121a1bd6c2d7d5fe",
   "perceptualHash": "0000000000000000001011001111111111111111111001110000000000000000",
   "preserveFullProduct": true,
   "matchedProduct": {
@@ -35,7 +35,7 @@
     "type": "thebiker",
     "name": "TheBiker Shop",
     "url": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-expert-2027/",
-    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4275478350-71a59ea5d65db517c217812055658644-640-0.webp",
+    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4275478350-71a59ea5d65db517c217812055658644-1024-1024.webp",
     "obtainedAt": "2026-08-05",
     "license": "Uso editorial no blog oficial TheBiker",
     "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
@@ -78,8 +78,8 @@
     "strategy": "trim-contain-safe-area",
     "safeArea": 0.9,
     "trimThreshold": 16,
-    "sourceWidth": 640,
-    "sourceHeight": 640,
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
     "subjectWidth": 610,
     "subjectHeight": 326
   }
