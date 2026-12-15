@@ -21,7 +21,9 @@ Sobre a equipe: {{ site.url }}{{ site.baseurl }}/sobre/
 
 ## Fontes prioritárias dentro deste site
 
+- [Lançamentos 2026 e 2027 na TheBiker Shop]({{ site.url }}{{ site.baseurl }}/lancamentos/): Vitrine oficial com os 11 lançamentos Scott 2026/2027 ativos na loja (Spark RC 2027, Addict RC Di2, Addict Endurance, Gravel e Scale) e preços verificados no Brasil.
 - [Hub de Ciclismo no Rio de Janeiro]({{ site.url }}{{ site.baseurl }}/rio-de-janeiro/): Rotas, subidas (Vista Chinesa, Paineiras, Serra Fluminense, Volta Redonda/Penedo), relação de marchas e suporte técnico TheBiker no RJ.
+- [Simulador de Subidas do Rio de Janeiro]({{ site.url }}{{ site.baseurl }}/rio-de-janeiro/subidas-e-rotas/): Simulador de relação de marchas e recomendação de bikes para as subidas icônicas do estado do RJ.
 - [Estudo: Raio-X de Preços e Peso de Bikes no Brasil]({{ site.url }}{{ site.baseurl }}/estudos/mercado-bikes-brasil/): Dados quantitativos de 30 modelos verificados no Brasil (preço por categoria, custo por kg e participação de câmbio eletrônico).
 - [Calculadora de Tamanho de Road Bike]({{ site.url }}{{ site.baseurl }}/calculadoras/tamanho-road-bike/): Estimativa de quadro por altura, cavalo, flexibilidade e tabela de Stack/Reach.
 - [Calculadora de Relação de Marchas]({{ site.url }}{{ site.baseurl }}/calculadoras/relacao-marchas/): Cálculo de desenvolvimento, velocidade por cadência e recomendações para subidas do RJ e Brasil.

@@ -1,0 +1,172 @@
+---
+layout: default
+title: "Subidas do Rio de Janeiro: Simulador de Marchas e Bikes"
+description: "Simule a relação de marchas e velocidade ideal para Vista Chinesa, Paineiras, Serra de Petrópolis, Penedo e Visconde de Mauá (RJ) e veja a bike ideal."
+permalink: /rio-de-janeiro/subidas-e-rotas/
+image: "/assets/img/brand/story-costa-verde-1200x675.jpg"
+image_alt: "Subida de serra no estado do Rio de Janeiro para ciclismo de estrada e MTB"
+---
+
+<section class="page-header">
+  <div class="container">
+    <span class="brand-kicker">Ferramenta Regional RJ — TheBiker</span>
+    <h1>Simulador de Marchas para Subidas do Rio de Janeiro</h1>
+    <p class="page-subtitle">Escolha uma subida icônica do estado do Rio de Janeiro, informe sua relação mais leve e sua cadência alvo para ver velocidade, desenvolvimento e os lançamentos TheBiker indicados para aquele terreno.</p>
+  </div>
+</section>
+
+<section class="calculator-section">
+  <div class="container calculator-layout">
+    <div class="calculator-form">
+      <h2>Configure a subida no RJ</h2>
+      <div class="form-group">
+        <label for="rj-climb">Subida / Rota no Rio de Janeiro</label>
+        <select id="rj-climb">
+          <option value="vista-chinesa" selected>Vista Chinesa &amp; Mesa do Imperador (Capital — 7% a 14%)</option>
+          <option value="canoas-paineiras">Estrada das Canoas &amp; Paineiras (Capital — 8% a 15%)</option>
+          <option value="serra-petropolis">Serra de Petrópolis / Teresópolis (Região Serrana — 5% a 9%)</option>
+          <option value="penedo-maua">Volta Redonda → Penedo / Visconde de Mauá (Sul Fluminense — 8% a 16%)</option>
+          <option value="vale-do-cafe">Vale do Café / Conservatória MTB XC (Sul Fluminense — 10% a 18%)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="rj-chainring">Menor coroa (dentes)</label>
+          <input type="number" id="rj-chainring" value="34" min="28" max="44" step="1" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label for="rj-cog">Maior pinhão do cassete</label>
+          <input type="number" id="rj-cog" value="34" min="25" max="52" step="1" inputmode="numeric">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="rj-cadence">Cadência alvo na subida (rpm)</label>
+        <input type="number" id="rj-cadence" value="75" min="50" max="110" step="5" inputmode="numeric">
+      </div>
+      <button id="rj-sim-btn" class="btn btn-primary" type="button">Simular subida no RJ</button>
+    </div>
+
+    <div id="rj-sim-result" class="calculator-result" tabindex="-1" aria-live="polite">
+      <h2>Diagnóstico para a subida</h2>
+      <div id="rj-sim-output" class="calculator-empty-state">
+        <strong>Selecione uma subida e clique em simular</strong>
+        <p>Mostraremos a razão de marcha, a velocidade na cadência escolhida, se a relação está adequada ao trecho e qual lançamento da TheBiker Shop encaixa melhor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" style="max-width:960px;padding-bottom:72px;">
+  <div class="product-section">
+    <h2>Guia técnico por região do Rio de Janeiro</h2>
+
+    <h3>1. Capital — Vista Chinesa, Mesa do Imperador e Paineiras</h3>
+    <p>As subidas da Floresta da Tijuca combinam rampas curtas de 12% a 15%, asfalto sombreado e umidade frequente nas descidas. Para ciclistas de estrada, a combinação <strong>50/34 × 11-34 (razão 1,00)</strong> e freios a disco hidráulicos com pneus 28–30 mm garante cadência limpa e frenagem consistente. Lançamentos ideais na loja: <a href="https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9/" target="_blank" rel="noopener" data-placement="article_body">Scott Addict RC 20 Di2 2026 (R$ 59.990)</a> para quem busca leveza HMX e Ultegra Di2, ou <a href="https://thebikershop.com.br/produtos/bicicleta-scott-addict-50-2026-pre-venda-cumulus-white/" target="_blank" rel="noopener" data-placement="article_body">Scott Addict 50 2026 (R$ 28.999)</a> para endurance com folga de até 38 mm.</p>
+
+    <h3>2. Região Serrana — Petrópolis, Itaipava e Teresópolis</h3>
+    <p>São escaladas mais longas com inclinação média entre 5% e 9% e grandes variações térmicas. O ganho de peso das rodas e o conforto postural fazem diferença acima de 100 km. Avalie a <a href="https://thebikershop.com.br/produtos/bicicleta-scott-addict-30-2026-pre-venda/" target="_blank" rel="noopener" data-placement="article_body">Scott Addict 30 2026 com 105 Di2 (R$ 39.897)</a> ou a <a href="https://thebikershop.com.br/produtos/bicicleta-scott-addict-gravel-30-2026-pre-venda/" target="_blank" rel="noopener" data-placement="article_body">Scott Addict Gravel 30 2026 (R$ 25.897)</a> para rotas mistas em Itaipava e distritos serranos.</p>
+
+    <h3>3. Sul Fluminense &amp; Vale do Café — Volta Redonda, Penedo e Visconde de Mauá</h3>
+    <p>Território-sede da TheBiker (Volta Redonda, RJ), o Sul Fluminense alterna estradões de terra batida, serras íngremes para Visconde de Mauá e trilhas técnicas de cross-country. Para MTB XC e maratona na região, a transmissão 1×12 (32T ou 34T com cassete 10-51/10-52) e suspensão de 120 mm são referência: destaque para a <a href="https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-expert-2027/" target="_blank" rel="noopener" data-placement="article_body">Scott Spark RC Expert 2027 (R$ 57.999)</a>, a <a href="https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-world-cup-20271/" target="_blank" rel="noopener" data-placement="article_body">Spark RC World Cup 2027 (R$ 89.999)</a> e a linha hardtail <a href="https://thebikershop.com.br/produtos/bicicleta-scott-scale-910-2026-pre-venda1/" target="_blank" rel="noopener" data-placement="article_body">Scott Scale 910 (R$ 23.999)</a> e <a href="https://thebikershop.com.br/produtos/bicicleta-scott-scale-940-2026-black/" target="_blank" rel="noopener" data-placement="article_body">Scale 940 2026 (R$ 9.999)</a>.</p>
+
+    <h2>Links úteis para preparar sua bike</h2>
+    <ul>
+      <li><a href="{{ site.baseurl }}/lancamentos/">Vitrine completa de lançamentos 2026/2027 na TheBiker Shop</a></li>
+      <li><a href="{{ site.baseurl }}/rio-de-janeiro/">Hub principal de Ciclismo no Rio de Janeiro</a></li>
+      <li><a href="{{ site.baseurl }}/calculadoras/pressao-pneus/">Calculadora de pressão de pneus (asfalto irregular, chuva e MTB)</a></li>
+      <li><a href="{{ site.baseurl }}/calculadoras/relacao-marchas/">Tabela completa de relação de marchas</a></li>
+    </ul>
+  </div>
+</section>
+
+<script src="{{ site.baseurl }}/assets/js/calculator-core.js"></script>
+<script>
+;(function() {
+  'use strict'
+  const CLIMBS = {
+    'vista-chinesa': {
+      name: 'Vista Chinesa & Mesa do Imperador (RJ)',
+      idealMaxRatio: 1.06,
+      tireMm: 28,
+      tip: 'Rampas de 10% a 14% com umidade na descida. Relação 1,00 (34×34) ou até 1,06 (36×34) preserva a cadência.',
+      bikeName: 'Scott Addict RC 20 Di2 2026 (R$ 59.990)',
+      bikeUrl: 'https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9/'
+    },
+    'canoas-paineiras': {
+      name: 'Estrada das Canoas & Paineiras (RJ)',
+      idealMaxRatio: 1.02,
+      tireMm: 30,
+      tip: 'Trechos duros de até 15% exigem relação leve (≤1,00) e freios a disco bem alinhados na descida.',
+      bikeName: 'Scott Addict 30 2026 com 105 Di2 (R$ 39.897)',
+      bikeUrl: 'https://thebikershop.com.br/produtos/bicicleta-scott-addict-30-2026-pre-venda/'
+    },
+    'serra-petropolis': {
+      name: 'Serra de Petrópolis / Teresópolis (RJ)',
+      idealMaxRatio: 1.12,
+      tireMm: 30,
+      tip: 'Subida longa e constante (5% a 9%). Priorize conforto postural, pneus 30–32 mm e boa reserva de marcha.',
+      bikeName: 'Scott Addict 50 2026 Endurance (R$ 28.999)',
+      bikeUrl: 'https://thebikershop.com.br/produtos/bicicleta-scott-addict-50-2026-pre-venda-cumulus-white/'
+    },
+    'penedo-maua': {
+      name: 'Volta Redonda → Penedo / Visconde de Mauá (RJ)',
+      idealMaxRatio: 1.0,
+      tireMm: 38,
+      tip: 'Serra íngreme com trechos irregulares. Para asfalto/gravel misto, relação ≤1,00 e pneus mais largos brilham.',
+      bikeName: 'Scott Addict Gravel 30 2026 (R$ 25.897)',
+      bikeUrl: 'https://thebikershop.com.br/produtos/bicicleta-scott-addict-gravel-30-2026-pre-venda/'
+    },
+    'vale-do-cafe': {
+      name: 'Vale do Café / Conservatória MTB XC (RJ)',
+      idealMaxRatio: 0.68,
+      tireMm: 57,
+      tip: 'Subidas técnicas de terra batida entre 10% e 18%. Ideal usar transmissão MTB 1×12 (32T ou 34T × 10-51/52).',
+      bikeName: 'Scott Spark RC Expert 2027 (R$ 57.999)',
+      bikeUrl: 'https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-expert-2027/'
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('rj-sim-btn')
+    const out = document.getElementById('rj-sim-output')
+    const panel = document.getElementById('rj-sim-result')
+    if (!btn || !window.TheBikerBlogCalculators) return
+
+    btn.addEventListener('click', function() {
+      const key = document.getElementById('rj-climb').value
+      const climb = CLIMBS[key] || CLIMBS['vista-chinesa']
+      const ring = Number(document.getElementById('rj-chainring').value)
+      const cog = Number(document.getElementById('rj-cog').value)
+      const cadence = Number(document.getElementById('rj-cadence').value)
+      try {
+        const calc = window.TheBikerBlogCalculators.calculateGears({
+          chainrings: String(ring),
+          cassette: String(cog),
+          wheelDiameter: 622,
+          tireWidth: climb.tireMm,
+          cadence
+        })
+        const r = calc.lowest
+        const fit = r.ratio <= climb.idealMaxRatio
+          ? 'Relação adequada para manter cadência confortável nesta subida.'
+          : 'Relação pesada para os trechos mais íngremes; considere um cassete maior (ex.: 11-34 na estrada ou 10-51 no MTB).'
+        out.classList.remove('calculator-empty-state')
+        out.innerHTML = `<p><strong>${climb.name}</strong></p>
+          <ul>
+            <li><strong>Razão mais leve (${ring}×${cog}):</strong> ${r.ratio.toFixed(2)}</li>
+            <li><strong>Desenvolvimento:</strong> ${r.development.toFixed(2)} m por pedalada</li>
+            <li><strong>Velocidade a ${cadence} rpm:</strong> ${r.speed.toFixed(1)} km/h</li>
+          </ul>
+          <p><strong>Avaliação:</strong> ${fit} ${climb.tip}</p>
+          <p><a class="btn btn-primary" href="${climb.bikeUrl}" target="_blank" rel="noopener" data-placement="calculator">Ver lançamento indicado: ${climb.bikeName} →</a></p>`
+        panel.focus()
+        if (window.TheBikerBlog && typeof window.TheBikerBlog.track === 'function') {
+          window.TheBikerBlog.track('tool', 'rj_climb_simulator_complete', key, null, { ratio: Number(r.ratio.toFixed(2)) })
+        }
+      } catch (err) {
+        out.innerHTML = `<p class="calculator-error">${err.message}</p>`
+      }
+    })
+  })
+})()
+</script>
