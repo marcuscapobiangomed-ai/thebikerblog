@@ -5,7 +5,7 @@ published: true
 title: "Spark RC Team, Expert e World Cup: Qual Escolher?"
 slug: "spark-rc-team-expert-world-cup"
 date: 2026-08-13
-last_modified_at: 2026-08-13
+last_modified_at: 2026-12-16
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
 content_type: "comparativo"
@@ -22,10 +22,10 @@ model_year: 2027
 market: "Brasil"
 weight: "Não informado"
 weight_source: "Não informado"
-price_min: 0
-price_max: 0
+price_min: 57999
+price_max: 89999
 price_currency: "BRL"
-price_checked_at: "2026-08-13"
+price_checked_at: "2026-12-16"
 category: "comparativos"
 tags: ["scott", "carbono"]
 description: "Comparativo das Scott Spark RC Expert, Team e World Cup 2027, com diferenças de quadro, suspensão, transmissão e freios entre as três versões."
@@ -54,7 +54,7 @@ editorial_scope: "portfolio"
 promoted_brands: ["Scott"]
 context_only_brands: []
 portfolio_evidence_url: "https://thebikershop.com.br/bikes/"
-portfolio_verified_at: "2026-08-13"
+portfolio_verified_at: "2026-12-16"
 editorial_status: "published"
 status: "published"
 sources:
@@ -93,7 +93,9 @@ A Scott Spark RC Expert 2027 é identificada no catálogo TheBiker e na página 
 
 Na dianteira, a Expert usa **Fox 34SL Factory Grip SL, Kashima, 3P**. Na traseira, traz **Fox Float Factory Traction Control EVOL, Kashima**. O conjunto diferencia a Expert das outras duas versões, equipadas com componentes RockShox nas posições equivalentes.
 
-A transmissão da Expert inclui **Shimano XT Di2 RD-M8250**, acionamento eletrônico sem fio e **12 velocidades**. O <a href="https://thebikershop.com.br/componentes/pedivela/" class="thebiker-product-link" target="_blank" rel="noopener">pedivela</a> é o **Shimano XT FC-M8200 com 34T**, acompanhado do <a href="https://thebikershop.com.br/componentes/cassetes/" class="thebiker-product-link" target="_blank" rel="noopener">cassete</a> **Shimano Deore CS-M7200, 10-51T**. Nos freios, a montagem usa **Shimano Deore BR-M6220 de quatro pistões**.
+A transmissão da Expert inclui **Shimano XT Di2 RD-M8250**, acionamento eletrônico sem fio e **12 velocidades**. O <a href="https://thebikershop.com.br/componentes/pedivela/" class="thebiker-product-link" target="_blank" rel="noopener">pedivela</a> é o **Shimano XT FC-M8200 com 34T**, acompanhado do <a href="https://thebikershop.com.br/componentes/cassetes/" class="thebiker-product-link" target="_blank" rel="noopener">cassete</a> **Shimano Deore CS-M7200, 10-51T**. Nos freios, a montagem usa **Shimano Deore BR-M6220 de quatro pistões**. Em dezembro de 2026, a **[Scott Spark RC Expert 2027](https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-expert-2027/)** está ativa na TheBiker Shop por **R$ 57.999** (11,8 kg declarados).
+
+![Bicicleta Scott Spark RC Expert 2027 em fotografia oficial da TheBiker Shop](/assets/img/products/comparator/scott-spark-rc-expert-2027.webp)
 
 ## Spark RC Team: quadro HMF e conjunto eletrônico SRAM
 
@@ -109,7 +111,9 @@ A Scott Spark RC World Cup 2027 tem código de fabricante **290103**, tamanhos *
 
 O curso continua em **120 mm na dianteira e 120 mm na traseira**. O garfo é o **RockShox SID Select+ RL3 Air**; o amortecedor traseiro é o **RockShox NUDE 5 RL3 Trunnion**. Team e World Cup compartilham o nome do amortecedor, mas usam garfos diferentes.
 
-A transmissão usa **SRAM X01 Eagle AXS**, com acionamento eletrônico sem fio. Os freios são **SRAM Level TLM Disc**. Em relação à Team, a World Cup muda o nível da transmissão e o conjunto de freios, embora mantenha a arquitetura de suspensão com 120 mm nos dois eixos.
+A transmissão usa **SRAM X01 Eagle AXS**, com acionamento eletrônico sem fio. Os freios são **SRAM Level TLM Disc**. Em relação à Team, a World Cup muda o nível da transmissão e o conjunto de freios, embora mantenha a arquitetura de suspensão com 120 mm nos dois eixos. Em dezembro de 2026, a **[Scott Spark RC World Cup 2027](https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-world-cup-20271/)** está disponível na TheBiker Shop por **R$ 89.999** (10,9 kg declarados).
+
+![Bicicleta Scott Spark RC World Cup 2027 em fotografia oficial da TheBiker Shop](/assets/img/products/comparator/scott-spark-rc-world-cup-2027.webp)
 
 ## Comparação direta das especificações confirmadas
 
@@ -123,6 +127,8 @@ A transmissão usa **SRAM X01 Eagle AXS**, com acionamento eletrônico sem fio. 
 | <a href="https://thebikershop.com.br/componentes/cambio-traseiro/" class="thebiker-product-link" target="_blank" rel="noopener">Câmbio traseiro</a> | Shimano XT Di2 RD-M8250 | SRAM S1000 Eagle AXS Transmission | SRAM X01 Eagle AXS |
 | Acionamento | Eletrônico sem fio | Eletrônico sem fio | Eletrônico sem fio |
 | Freios | Shimano Deore BR-M6220, quatro pistões | SRAM DB6, quatro pistões | SRAM Level TLM Disc |
+| Preço na loja (12/2026) | **R$ 57.999** ([ver na loja](https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-expert-2027/)) | Consultar disponibilidade | **R$ 89.999** ([ver na loja](https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-world-cup-20271/)) |
+| Peso declarado | 11,8 kg | — | 10,9 kg |
 
 A tabela mostra três montagens com a mesma medida de curso, mas com diferenças de quadro, garfo, amortecedor, transmissão e freios. A Expert se destaca pelo conjunto Fox Factory e Shimano XT Di2; Team e World Cup seguem com RockShox e SRAM em níveis distintos.
 
