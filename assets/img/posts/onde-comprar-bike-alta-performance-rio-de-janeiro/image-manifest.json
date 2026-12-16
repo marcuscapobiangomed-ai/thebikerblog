@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "status": "approved",
+  "editorialUse": "publishable",
+  "assetType": "official-product-photo",
+  "factualSubject": "exact-product",
+  "editorialScope": "portfolio",
+  "purpose": "Ilustrar o guia Onde Comprar Bike de Alta Performance no Rio de Janeiro com produto oficial da TheBiker Shop.",
+  "alt": "Bicicleta Scott Scale 920 2026 em fotografia oficial de TheBiker Shop",
+  "caption": "Scott Scale 920 2026 — carbono HMF disponível na TheBiker Shop (Volta Redonda, RJ).",
+  "credit": "TheBiker Shop",
+  "containsText": false,
+  "aiGenerated": false,
+  "assetId": "thebiker-bicicleta-scott-scale-920-2026-white-4f30d81a3d",
+  "sha256": "4f30d81a3daca5e1b03f2d43fabdfe815346bb8ed5fd7ac16157074323d37336",
+  "perceptualHash": "1010010101101001010110101001011001101001101001010101101010010110",
+  "preserveFullProduct": true,
+  "outputFormat": "webp",
+  "qualityTier": "standard",
+  "matchedProduct": {
+    "id": "bicicleta-scott-scale-920-2026-white",
+    "name": "Bicicleta Scott Scale 920 2026",
+    "sku": null,
+    "matchLevel": "exact-id"
+  },
+  "depictedBrands": [
+    "Scott"
+  ],
+  "depictedProducts": [
+    "Bicicleta Scott Scale 920 2026"
+  ],
+  "focalPoint": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "source": {
+    "type": "thebiker",
+    "name": "TheBiker Shop",
+    "url": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-920-2026-white/",
+    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/4254640002_2223006_4-34405310c37933686917571683954010-1024-1024.webp",
+    "localFile": "source.webp",
+    "obtainedAt": "2026-12-16",
+    "license": "Uso editorial no blog oficial TheBiker",
+    "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
+    "rightsPolicyId": "thebiker-official-editorial-v1"
+  },
+  "files": {
+    "hero": {
+      "file": "hero-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "maxKB": 300
+    },
+    "mobile": {
+      "file": "hero-800.webp",
+      "width": 800,
+      "height": 450,
+      "maxKB": 160
+    },
+    "card": {
+      "file": "card-640.webp",
+      "width": 640,
+      "height": 360,
+      "maxKB": 100
+    }
+  },
+  "approval": {
+    "reviewedBy": "TheBiker deterministic image gate",
+    "approvedAt": "2026-12-16",
+    "method": "automated-editorial-gate",
+    "checks": [
+      "fonte-oficial",
+      "resolucao-padrao-declarada",
+      "webp-otimizado",
+      "direitos",
+      "produto-relacionado",
+      "sha256",
+      "hash-perceptual",
+      "sem-concorrente"
+    ]
+  },
+  "composition": {
+    "strategy": "trim-contain-safe-area",
+    "safeArea": 0.9,
+    "trimThreshold": 16,
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
+    "subjectWidth": 974,
+    "subjectHeight": 716
+  }
+}
