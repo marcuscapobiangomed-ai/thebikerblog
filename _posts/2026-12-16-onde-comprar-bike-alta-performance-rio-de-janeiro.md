@@ -112,7 +112,7 @@ Para planejar sua compra com precisão técnica antes de falar com a equipe, uti
 - **Hub regional:** [Ciclismo no Rio de Janeiro — rotas, subidas e preparação](/rio-de-janeiro/)
 - **Simulador de marchas do RJ:** [Simulador de Subidas do Rio de Janeiro](/rio-de-janeiro/subidas-e-rotas/)
 - **Vitrine completa 2026/2027:** [Todos os 11 Lançamentos Scott na TheBiker Shop](/lancamentos/)
-- **Guia de orçamento:** [Melhores Bikes Scott 2026 e 2027 por Faixa de Preço](/2026/12/melhores-bikes-scott-2026-2027-por-faixa-de-preco/)
+- **Guia de orçamento:** [Melhores Bikes no Rio de Janeiro por Faixa de Preço (2026/2027)](/2026/12/melhores-bikes-rio-de-janeiro-por-faixa-de-preco-2026/)
 
 ## Para quem é indicado
 
