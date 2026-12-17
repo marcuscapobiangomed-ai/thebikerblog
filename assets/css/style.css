@@ -873,10 +873,17 @@ body.menu-open { overflow: hidden; }
 
 /* Imagens */
 .post-content img {
-  max-width: 100%;
+  display: block;
+  width: 100%;
+  max-width: 680px;
   height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--border-card);
   border-radius: var(--radius);
-  margin: 22px 0;
+  padding: 12px;
+  margin: 22px auto;
 }
 
 /* ── Blockquote — citação de impacto ─────────────────────── */
