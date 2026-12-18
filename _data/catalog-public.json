@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "verifiedAt": "2026-12-15",
+  "verifiedAt": "2026-12-18",
   "totalBikes": 11,
   "bikes": [
     {
@@ -19,7 +19,7 @@
       "image": "/assets/img/products/comparator/scott-addict-30-2026.webp",
       "slug": "scott/scott-addict-30-2026-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-30-2026-pre-venda/",
-      "portfolioVerifiedAt": "2026-12-15"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-addict-50-2026-thebiker-br",
@@ -37,7 +37,7 @@
       "image": "/assets/img/products/comparator/scott-addict-50-2026.webp",
       "slug": "scott/scott-addict-50-2026-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-50-2026-pre-venda-cumulus-white/",
-      "portfolioVerifiedAt": "2026-12-14"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-addict-gravel-30-2026-thebiker-br",
@@ -55,7 +55,7 @@
       "image": "/assets/img/products/comparator/scott-addict-gravel-30-2026.webp",
       "slug": "scott/scott-addict-gravel-30-2026-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-gravel-30-2026-pre-venda/",
-      "portfolioVerifiedAt": "2026-12-15"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-addict-rc-20-di2-2026-thebiker-br",
@@ -73,7 +73,7 @@
       "image": "/assets/img/products/comparator/scott-addict-rc-20-di2-2026.webp",
       "slug": "scott/scott-addict-rc-20-di2-2026-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9/",
-      "portfolioVerifiedAt": "2026-12-15"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-addict-rc-pro-di2-2026-thebiker-br",
@@ -91,7 +91,7 @@
       "image": "/assets/img/products/comparator/scott-addict-rc-pro-di2-2026.webp",
       "slug": "scott/scott-addict-rc-pro-di2-2026-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-pro-di2-2026-pre-venda/",
-      "portfolioVerifiedAt": "2026-12-14"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-scale-910-2026-thebiker-br",
@@ -109,7 +109,7 @@
       "image": "/assets/img/products/comparator/scott-scale-910-2026.webp",
       "slug": "scott/scott-scale-910-2026-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-910-2026-pre-venda1/",
-      "portfolioVerifiedAt": "2026-12-15"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-scale-920-2026-thebiker-br",
@@ -127,7 +127,7 @@
       "image": "/assets/img/products/comparator/scott-scale-920-2026.webp",
       "slug": "scott/scott-scale-920-2026-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-920-2026-white/",
-      "portfolioVerifiedAt": "2026-12-15"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-scale-935-2026-thebiker-br",
@@ -145,7 +145,7 @@
       "image": "/assets/img/products/comparator/scott-scale-935-2026.webp",
       "slug": "scott/scott-scale-935-2026-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-935-2026-pre-venda/",
-      "portfolioVerifiedAt": "2026-12-15"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-scale-940-2026-thebiker-br",
@@ -163,7 +163,7 @@
       "image": "/assets/img/products/comparator/scott-scale-940-2026.webp",
       "slug": "scott/scott-scale-940-2026-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-940-2026-black/",
-      "portfolioVerifiedAt": "2026-12-15"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-spark-rc-expert-2027-thebiker-br",
@@ -181,7 +181,7 @@
       "image": "/assets/img/products/comparator/scott-spark-rc-expert-2027.webp",
       "slug": "scott/scott-spark-rc-expert-2027-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-expert-2027/",
-      "portfolioVerifiedAt": "2026-12-14"
+      "portfolioVerifiedAt": "2026-12-18"
     },
     {
       "id": "scott-spark-rc-world-cup-2027-thebiker-br",
@@ -199,7 +199,7 @@
       "image": "/assets/img/products/comparator/scott-spark-rc-world-cup-2027.webp",
       "slug": "scott/scott-spark-rc-world-cup-2027-thebiker",
       "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-world-cup-20271/",
-      "portfolioVerifiedAt": "2026-12-14"
+      "portfolioVerifiedAt": "2026-12-18"
     }
   ]
 }
