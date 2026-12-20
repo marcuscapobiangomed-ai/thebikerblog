@@ -7,7 +7,7 @@ status: "published"
 title: "Câmbio eletrônico Shimano Di2: ajuste e diagnóstico"
 slug: "cambio-eletronico-ajuste-diagnostico"
 date: 2026-08-08
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-20
 author: "Equipe TheBiker"
 reviewed_by: "Equipe TheBiker"
 content_type: "guia-tecnico"
@@ -23,10 +23,10 @@ model_year: 2024
 market: "Brasil"
 weight: "Não informado"
 weight_source: "Fabricante"
-price_min: 0
-price_max: 0
+price_min: 579
+price_max: 18999
 price_currency: "BRL"
-price_checked_at: "2026-12-14"
+price_checked_at: "2026-12-20"
 category: "guia-tecnico"
 tags: ["ciclismo", "cambio-eletronico", "shimano-di2", "ajuste", "diagnostico"]
 description: "Como ajustar e diagnosticar câmbio eletrônico Shimano Di2 sob carga: leitura de LEDs, parafuso B, proteção RD, gancheira e microajuste passo a passo."
@@ -43,10 +43,10 @@ image_credit: "TheBiker Shop"
 image_license: "Uso editorial no blog oficial TheBiker"
 affiliate_links: false
 editorial_scope: "portfolio"
-promoted_brands: ["Shimano"]
+promoted_brands: ["Shimano", "SRAM"]
 context_only_brands: []
 portfolio_evidence_url: "https://thebikershop.com.br/componentes/cambio-traseiro/"
-portfolio_verified_at: "2026-12-14"
+portfolio_verified_at: "2026-12-20"
 sources:
   - name: "Shimano Di2 Rear Derailleur Dealer's Manual (DM-RARD010-04-ENG)"
     type: "manufacturer"
@@ -59,7 +59,35 @@ sources:
   - name: "TheBiker Shop — Câmbios Traseiros"
     type: "store"
     url: "https://thebikershop.com.br/componentes/cambio-traseiro/"
-    accessed_at: "2026-12-14"
+    accessed_at: "2026-12-20"
+  - name: "TheBiker Shop — Grupo Shimano 105 Di2"
+    type: "store"
+    url: "https://thebikershop.com.br/produtos/grupo-shimano-105-di2/"
+    accessed_at: "2026-12-20"
+  - name: "TheBiker Shop — Grupo Shimano GRX RX820/825 Di2"
+    type: "store"
+    url: "https://thebikershop.com.br/produtos/grupo-shimano-grx-rx820-825-di2/"
+    accessed_at: "2026-12-20"
+  - name: "TheBiker Shop — Bateria Shimano Interna BT-DN300 Di2"
+    type: "store"
+    url: "https://thebikershop.com.br/produtos/bateria-shimano-interna-bt-dn300-di2/"
+    accessed_at: "2026-12-20"
+  - name: "TheBiker Shop — Carregador Shimano Di2 EC300"
+    type: "store"
+    url: "https://thebikershop.com.br/produtos/carregador-shimano-di2-ec300/"
+    accessed_at: "2026-12-20"
+  - name: "TheBiker Shop — Bateria SRAM AXS"
+    type: "store"
+    url: "https://thebikershop.com.br/produtos/bateria-sram-axs/"
+    accessed_at: "2026-12-20"
+  - name: "TheBiker Shop — Carregador de Bateria SRAM AXS"
+    type: "store"
+    url: "https://thebikershop.com.br/produtos/carregador-de-bateria-sram-axs/"
+    accessed_at: "2026-12-20"
+  - name: "TheBiker Shop — Controle SRAM Pod AXS"
+    type: "store"
+    url: "https://thebikershop.com.br/produtos/controle-sram-pod-axs/"
+    accessed_at: "2026-12-20"
 faq:
   - question: "Posso ajustar o câmbio Shimano Di2 sem o aplicativo E-TUBE PROJECT?"
     answer: "Sim. O microajuste de indexação é feito diretamente pelos trocadores após ativar o modo de ajuste (LED amarelo) no botão de função do câmbio. O E-TUBE PROJECT fica para atualização de firmware, leitura de códigos de erro e personalização do Synchro Shift."
@@ -116,10 +144,31 @@ Se o sistema apagar completamente em uso na estrada, verifique primeiro a carga 
 
 As baterias de íons de lítio do Di2 perdem eficiência temporária em frio intenso e sofrem queda de torque sob carga quando ficam abaixo de 25%. Para viagens ou períodos parados superiores a 30 dias, armazene com carga intermediária (entre 50% e 60%) e mantenha os contatos limpos e secos. No aplicativo E-TUBE PROJECT, cheque periodicamente atualizações de firmware e códigos de erro armazenados após trocas de peças ou revisões em oficina.
 
-Para manter a bike pronta para serras longas e descidas molhadas, combine a revisão da transmissão com o [guia de manutenção básica](/2026/07/guia-manutencao-basica-bike-estrada/), o [alinhamento de pinça e rotores](/2026/08/alinhamento-pinca-rotores/) e o diagnóstico de folgas em [rolamentos sob carga](/2026/08/rolamentos-sob-carga-diagnostico/).
+Para manter a bike pronta para serras longas e descidas molhadas, combine a revisão da transmissão com o [guia de manutenção básica](/2026/07/guia-manutencao-basica-bike-estrada/), o [alinhamento de pinça e rotores](/2026/08/alinhamento-pinca-rotores/) e o diagnóstico de folgas em [rolamentos sob carga](/2026/08/rolamentos-sob-carga-diagnostico/). Se está avaliando migrar para transmissão eletrônica, veja também o comparativo [Shimano 105 Di2 vs 105 Mecânico 12v](/2026/12/shimano-105-di2-vs-105-mecanico-12v/).
+
+## Grupos e peças originais Di2 e AXS em estoque na TheBiker Shop (20/12/2026)
+
+Caso o diagnóstico aponte desgaste de bateria, carregador ou comando, ou se você estiver planejando o upgrade para câmbio eletrônico com garantia oficial no Brasil, confira os itens verificados em estoque em **20 de dezembro de 2026**:
+
+| Produto | Marca | Preço (20/12/2026) | Aplicação |
+| :--- | :--- | :--- | :--- |
+| [Grupo Shimano 105 Di2](https://thebikershop.com.br/produtos/grupo-shimano-105-di2/) | Shimano | **R$ 14.999,00** | Upgrade completo estrada 12v |
+| [Grupo Shimano GRX RX820/825 Di2](https://thebikershop.com.br/produtos/grupo-shimano-grx-rx820-825-di2/) | Shimano | **R$ 18.999,00** | Upgrade completo gravel Di2 |
+| [Bateria Shimano Interna BT-DN300 Di2](https://thebikershop.com.br/produtos/bateria-shimano-interna-bt-dn300-di2/) | Shimano | **R$ 1.899,00** | Reposição interna Di2 12v |
+| [Carregador Shimano Di2 EC300](https://thebikershop.com.br/produtos/carregador-shimano-di2-ec300/) | Shimano | **R$ 579,00** | Recarga direta no câmbio traseiro |
+| [Bateria SRAM AXS](https://thebikershop.com.br/produtos/bateria-sram-axs/) | SRAM | **R$ 749,00** | Bateria sobressalente / reposição AXS |
+| [Carregador de Bateria SRAM AXS](https://thebikershop.com.br/produtos/carregador-de-bateria-sram-axs/) | SRAM | **R$ 599,00** | Base USB de recarga AXS |
+| [Controle SRAM Pod AXS](https://thebikershop.com.br/produtos/controle-sram-pod-axs/) | SRAM | **R$ 1.949,00** | Trocador sem fio MTB/Eagle AXS |
 
 ## Fontes e referências técnicas
 
 - [Shimano Di2 Rear Derailleur Dealer's Manual — DM-RARD010-04-ENG (PDF)](https://si.shimano.com/en/pdfs/dm/RARD010/DM-RARD010-04-ENG.pdf) — procedimento oficial de parafuso B, batente alto com folga de sobrecarga, modo de ajuste LED amarelo e reset de proteção RD.
 - [Shimano E-TUBE PROJECT — Configuração, Firmware e Diagnóstico](https://bike.shimano.com/e-tube/project.html) — software oficial de emparelhamento, leitura de códigos de erro e atualização do sistema Di2.
 - [TheBiker Shop — Câmbios traseiros e componentes de transmissão](https://thebikershop.com.br/componentes/cambio-traseiro/) — catálogo de componentes compatíveis disponíveis no Brasil.
+- [TheBiker Shop — Grupo Shimano 105 Di2](https://thebikershop.com.br/produtos/grupo-shimano-105-di2/) — preço e disponibilidade conferidos em 20/12/2026.
+- [TheBiker Shop — Grupo Shimano GRX RX820/825 Di2](https://thebikershop.com.br/produtos/grupo-shimano-grx-rx820-825-di2/) — preço e disponibilidade conferidos em 20/12/2026.
+- [TheBiker Shop — Bateria Shimano Interna BT-DN300 Di2](https://thebikershop.com.br/produtos/bateria-shimano-interna-bt-dn300-di2/) — preço e disponibilidade conferidos em 20/12/2026.
+- [TheBiker Shop — Carregador Shimano Di2 EC300](https://thebikershop.com.br/produtos/carregador-shimano-di2-ec300/) — preço e disponibilidade conferidos em 20/12/2026.
+- [TheBiker Shop — Bateria SRAM AXS](https://thebikershop.com.br/produtos/bateria-sram-axs/) — preço e disponibilidade conferidos em 20/12/2026.
+- [TheBiker Shop — Carregador de Bateria SRAM AXS](https://thebikershop.com.br/produtos/carregador-de-bateria-sram-axs/) — preço e disponibilidade conferidos em 20/12/2026.
+- [TheBiker Shop — Controle SRAM Pod AXS](https://thebikershop.com.br/produtos/controle-sram-pod-axs/) — preço e disponibilidade conferidos em 20/12/2026.
