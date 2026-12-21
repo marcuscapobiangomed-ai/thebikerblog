@@ -87,6 +87,8 @@ Em **Administrador → Definições personalizadas**, cadastrar como dimensões 
 13. `destination_host`
 14. `destination_path`
 15. `button_type`
+16. `traffic_source_type`
+17. `ai_assistant_source`
 
 Todas têm escopo **Evento**. `audience_intent` e `experience_level_target` são dimensões de baixa cardinalidade que descrevem a página; não representam uma inferência sobre a identidade do visitante. Os dados podem levar de 24 a 48 horas para aparecer nos relatórios após coleta e cadastro.
 
@@ -114,7 +116,24 @@ Taxas operacionais:
 
 ### Tráfego de assistentes de IA
 
-O coletor classifica referências conhecidas de ChatGPT, Perplexity, Claude, Gemini, Microsoft Copilot, Meta AI e Poe sem armazenar a pergunta do usuário. As dimensões `traffic_source_type` e `ai_assistant_source` acompanham o evento `ai_referral_visit`. O parâmetro oficial `utm_source=chatgpt.com` também é reconhecido. Referenciadores desconhecidos permanecem como `standard`; nenhuma origem é inferida sem evidência no referrer ou UTM.
+O coletor classifica referências conhecidas de ChatGPT, Perplexity, Claude, DeepSeek, Gemini, Microsoft Copilot, Grok, Mistral, Meta AI, Poe e You.com sem armazenar a pergunta do usuário. As dimensões `traffic_source_type` e `ai_assistant_source` acompanham o evento `ai_referral_visit`. O parâmetro oficial `utm_source=chatgpt.com` também é reconhecido. Referenciadores desconhecidos permanecem como `standard`; nenhuma origem é inferida sem evidência no referrer ou UTM.
+
+Para estimar citações e menções de marca sem clique (*Share of Voice* por amostragem), use `npm run check:ai-citations` (suporta `--dry-run`, `--limit`, `--prompts` e `--providers`) com chaves configuradas via variáveis de ambiente.
+
+### Exclusão de tráfego interno e testes automatizados
+
+Para impedir que testes automatizados ou visitas da equipe contaminem GA4 e Microsoft Clarity, o módulo `assets/js/privacy-consent.js` bloqueia automaticamente o carregamento das tags e o disparo de eventos quando detecta:
+
+- `navigator.webdriver`, user-agents de automação (`HeadlessChrome`, `Playwright`, `Puppeteer`, `Selenium`, `PhantomJS`) ou marcadores de automação no DOM/window;
+- hosts locais (`localhost`, `127.0.0.1`, `::1`, `0.0.0.0`, `*.local` ou `file:`).
+
+Para excluir também um perfil normal do Chrome usado pela equipe (inclusive quando o agente controla o navegador do usuário), abra uma vez:
+
+- `https://blog.thebiker.com.br/?internal_traffic=1` — persiste a exclusão no `localStorage` deste navegador e limpa o parâmetro da URL;
+- `https://blog.thebiker.com.br/?internal_traffic=0` — reativa a coleta nesse navegador;
+- `https://blog.thebiker.com.br/?no_track=1` — exclui apenas a sessão/aba atual (`sessionStorage`).
+
+Quando excluído, o site define `window['ga-disable-G-DHD86P6XDZ'] = true`, não injeta GA4 nem Clarity e ainda oculta o banner normalmente após o clique para não atrapalhar QA visual.
 
 ### Públicos comportamentais
 

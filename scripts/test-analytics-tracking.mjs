@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
+import vm from 'node:vm'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
@@ -68,8 +69,11 @@ expect(events.includes("form')"), 'Botões de formulário devem ser excluídos d
 expect(events.includes('data-analytics-ignore'), 'Elementos precisam permitir exclusão explícita do tracking')
 expect(events.includes('data-consent-accept'), 'Controles de consentimento não podem gerar tracking genérico')
 expect(events.includes("'ai_referral_visit'"), 'Evento de referência por assistente de IA ausente')
-for (const assistant of ['chatgpt', 'perplexity', 'claude', 'gemini', 'microsoft_copilot']) {
+for (const assistant of ['chatgpt', 'perplexity', 'claude', 'deepseek', 'gemini', 'microsoft_copilot', 'grok', 'mistral']) {
   expect(events.includes(`'${assistant}'`), `Classificação de assistente ausente: ${assistant}`)
+}
+for (const marker of ['navigator.webdriver', 'thebikerblog_exclude_analytics', 'internal_traffic', 'no_track', 'ga-disable-', 'isExcludedTraffic']) {
+  expect(consent.includes(marker), `Exclusão de tráfego interno/automação ausente: ${marker}`)
 }
 for (const parameter of ['traffic_source_type', 'ai_assistant_source']) {
   expect(events.includes(parameter), `Parâmetro de aquisição por IA ausente: ${parameter}`)
@@ -89,6 +93,182 @@ expect(cookiePolicy.includes('Desativada'), 'Política de cookies não informa e
 for (const file of ['assets/js/privacy-consent.js', 'assets/js/analytics-events.js']) {
   const result = spawnSync(process.execPath, ['--check', path.join(ROOT, file)], { encoding: 'utf8' })
   if (result.status !== 0) failures.push(`${file}: JavaScript inválido\n${result.stderr}`)
+}
+
+function createStorage() {
+  const data = new Map()
+  return {
+    getItem: (key) => (data.has(key) ? data.get(key) : null),
+    setItem: (key, value) => { data.set(String(key), String(value)) },
+    removeItem: (key) => { data.delete(String(key)) }
+  }
+}
+
+function runBrowserScenario({ url, referrer = '', webdriver = false, userAgent = 'Mozilla/5.0' }) {
+  const parsed = new URL(url)
+  const appendedScripts = []
+  const gtagCalls = []
+  const listeners = new Map()
+  const historyCalls = []
+  const localStorage = createStorage()
+  const sessionStorage = createStorage()
+  const banner = { hidden: true }
+
+  const location = {
+    href: parsed.href,
+    protocol: parsed.protocol,
+    hostname: parsed.hostname,
+    origin: parsed.origin,
+    pathname: parsed.pathname,
+    search: parsed.search,
+    hash: parsed.hash
+  }
+
+  const history = {
+    replaceState(_state, _title, nextUrl) {
+      historyCalls.push(nextUrl)
+      const updated = new URL(nextUrl, location.origin)
+      location.href = updated.href
+      location.pathname = updated.pathname
+      location.search = updated.search
+      location.hash = updated.hash
+    }
+  }
+
+  const document = {
+    readyState: 'complete',
+    referrer,
+    title: 'Teste',
+    documentElement: { scrollHeight: 1000 },
+    head: {
+      appendChild(el) {
+        appendedScripts.push(el)
+        return el
+      }
+    },
+    createElement(tag) {
+      return { tagName: String(tag).toUpperCase(), async: false, id: '', src: '' }
+    },
+    getElementById(id) {
+      return id === 'privacyBanner' ? banner : null
+    },
+    querySelector() { return null },
+    querySelectorAll() { return [] },
+    addEventListener() {}
+  }
+
+  class MockCustomEvent {
+    constructor(type, init = {}) {
+      this.type = type
+      this.detail = init.detail
+    }
+  }
+
+  const windowObj = {
+    location,
+    history,
+    document,
+    localStorage,
+    sessionStorage,
+    dataLayer: [],
+    gtag(...args) {
+      gtagCalls.push(args)
+      windowObj.dataLayer.push(args)
+    },
+    TheBikerTrackingConfig: {
+      measurementId: 'G-DHD86P6XDZ',
+      clarityProjectId: 'xyo6bi7k8g',
+      consentVersion: 1,
+      pageType: 'post',
+      contentId: 'teste',
+      contentTitle: 'Teste',
+      contentType: 'guia-tecnico',
+      contentCategory: 'guias-tecnicos',
+      audienceSegment: 'core_technical_cyclists',
+      experienceLevelTarget: 'intermediate_advanced'
+    },
+    innerHeight: 800,
+    scrollY: 0,
+    addEventListener(type, fn) {
+      const list = listeners.get(type) || []
+      list.push(fn)
+      listeners.set(type, list)
+    },
+    dispatchEvent(event) {
+      for (const fn of listeners.get(event.type) || []) fn(event)
+      return true
+    },
+    CustomEvent: MockCustomEvent
+  }
+
+  const navigator = { webdriver, userAgent }
+  const context = vm.createContext({
+    window: windowObj,
+    document,
+    navigator,
+    localStorage,
+    sessionStorage,
+    history,
+    location,
+    URL,
+    URLSearchParams,
+    CustomEvent: MockCustomEvent,
+    console
+  })
+
+  vm.runInContext(consent, context, { filename: 'assets/js/privacy-consent.js' })
+  vm.runInContext(events, context, { filename: 'assets/js/analytics-events.js' })
+
+  return { window: windowObj, localStorage, sessionStorage, appendedScripts, gtagCalls, historyCalls, banner }
+}
+
+// Cenário 1: navegador automatizado (navigator.webdriver = true)
+{
+  const sim = runBrowserScenario({ url: 'https://blog.thebiker.com.br/', webdriver: true })
+  expect(sim.window.TheBikerConsent.isExcludedTraffic() === true, 'Automação deve ser excluída')
+  expect(sim.window.TheBikerConsent.getExclusionReason() === 'automation', 'Motivo de exclusão deve ser automation')
+  expect(sim.window['ga-disable-G-DHD86P6XDZ'] === true, 'Flag ga-disable deve ser ativada para automação')
+  expect(sim.appendedScripts.length === 0, 'Automação não deve carregar scripts GA4/Clarity')
+  sim.window.TheBikerConsent.acceptAnalytics()
+  expect(sim.window.TheBikerConsent.hasAnalyticsConsent() === false, 'Automação não deve conceder consentimento efetivo')
+  expect(sim.appendedScripts.length === 0, 'Automação não deve carregar scripts mesmo após aceitar banner')
+  expect(sim.gtagCalls.filter((call) => call[0] === 'event').length === 0, 'Automação não deve disparar eventos gtag')
+}
+
+// Cenário 2: opt-out manual via ?internal_traffic=1
+{
+  const sim = runBrowserScenario({ url: 'https://blog.thebiker.com.br/?internal_traffic=1', webdriver: false })
+  expect(sim.localStorage.getItem('thebikerblog_exclude_analytics') === '1', 'internal_traffic=1 deve persistir no localStorage')
+  expect(sim.historyCalls.length === 1 && !sim.window.location.search.includes('internal_traffic'), 'internal_traffic deve ser removido da URL via replaceState')
+  expect(sim.window.TheBikerConsent.isExcludedTraffic() === true, 'Tráfego interno deve ser excluído')
+  expect(sim.appendedScripts.length === 0, 'Tráfego interno não deve carregar scripts GA4/Clarity')
+  expect(sim.gtagCalls.filter((call) => call[0] === 'event').length === 0, 'Tráfego interno não deve disparar eventos gtag')
+}
+
+// Cenário 3: localhost
+{
+  const sim = runBrowserScenario({ url: 'http://localhost:4000/', webdriver: false })
+  expect(sim.window.TheBikerConsent.isExcludedTraffic() === true, 'localhost deve ser excluído')
+  expect(sim.window.TheBikerConsent.getExclusionReason() === 'local_host', 'Motivo de exclusão deve ser local_host')
+  expect(sim.appendedScripts.length === 0, 'localhost não deve carregar scripts GA4/Clarity')
+}
+
+// Cenário 4: visitante real vindo do DeepSeek
+{
+  const sim = runBrowserScenario({
+    url: 'https://blog.thebiker.com.br/2026/12/teste/',
+    referrer: 'https://chat.deepseek.com/',
+    webdriver: false
+  })
+  expect(sim.window.TheBikerConsent.isExcludedTraffic() === false, 'Visitante real não deve ser excluído')
+  expect(sim.window.TheBikerBlog.getAiAssistantSource() === 'deepseek', 'Referrer DeepSeek deve ser identificado')
+  sim.window.TheBikerConsent.acceptAnalytics()
+  expect(sim.appendedScripts.some((s) => s.id === 'thebiker-google-analytics'), 'Visitante real deve carregar GA4 após aceitar')
+  expect(sim.appendedScripts.some((s) => s.id === 'thebiker-clarity'), 'Visitante real deve carregar Clarity após aceitar')
+  const aiEvent = sim.gtagCalls.find((call) => call[0] === 'event' && call[1] === 'ai_referral_visit')
+  expect(Boolean(aiEvent), 'Visitante real vindo do DeepSeek deve disparar ai_referral_visit')
+  expect(aiEvent && aiEvent[2].ai_assistant_source === 'deepseek', 'ai_referral_visit deve registrar ai_assistant_source=deepseek')
+  expect(aiEvent && aiEvent[2].traffic_source_type === 'ai_assistant', 'ai_referral_visit deve registrar traffic_source_type=ai_assistant')
 }
 
 if (failures.length > 0) {

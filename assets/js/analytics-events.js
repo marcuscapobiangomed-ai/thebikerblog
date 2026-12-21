@@ -22,7 +22,9 @@
   }
 
   function hasConsent() {
-    return Boolean(window.TheBikerConsent && window.TheBikerConsent.hasAnalyticsConsent())
+    if (!window.TheBikerConsent) return false
+    if (typeof window.TheBikerConsent.isExcludedTraffic === 'function' && window.TheBikerConsent.isExcludedTraffic()) return false
+    return Boolean(window.TheBikerConsent.hasAnalyticsConsent())
   }
 
   function aiAssistantSource() {
@@ -33,10 +35,14 @@
     if (/chatgpt|openai/.test(value)) return 'chatgpt'
     if (/perplexity/.test(value)) return 'perplexity'
     if (/claude|anthropic/.test(value)) return 'claude'
-    if (/gemini|bard\.google/.test(value)) return 'gemini'
-    if (/copilot\.microsoft/.test(value)) return 'microsoft_copilot'
+    if (/deepseek/.test(value)) return 'deepseek'
+    if (/gemini|bard\.google|aistudio\.google/.test(value)) return 'gemini'
+    if (/copilot\.microsoft|edgeservices\.bing/.test(value)) return 'microsoft_copilot'
+    if (/\bgrok\b|grok\.com|(?:^|[\s.])x\.ai(?:\b|$)/.test(value)) return 'grok'
+    if (/\bmistral\b|mistral\.ai/.test(value)) return 'mistral'
     if (/meta\.ai/.test(value)) return 'meta_ai'
     if (/poe\.com/.test(value)) return 'poe'
+    if (/(?:^|[\s.])you\.com(?:\b|$)/.test(value)) return 'you_com'
     return 'none'
   }
 
