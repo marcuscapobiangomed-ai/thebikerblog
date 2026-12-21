@@ -1,16 +1,16 @@
 # Handoff & Plano de Continuidade — TheBiker Blog (Top 1 Brasil & RJ)
 
-**Última atualização:** 20/12/2026 (noite)  
+**Última atualização:** 21/12/2026  
 **Objetivo:** Levar o **TheBiker Blog** (`https://blog.thebiker.com.br/`) ao **Top 1 do Brasil e do Rio de Janeiro** no Google, Bing e assistentes de IA (ChatGPT, Perplexity, Gemini, Copilot), convertendo tráfego qualificado em vendas na loja oficial **`https://thebikershop.com.br/`** (foco total em produtos reais em estoque e lançamentos 2026/2027).
 
 ---
 
 ## 1. Repositórios & Links ao Vivo
 
-- **Blog principal:** `marcuscapobiangomed-ai/thebikerblog` (`branch main`, HEAD anterior a este commit: `ae4f4c31`)
+- **Blog principal:** `marcuscapobiangomed-ai/thebikerblog` (`branch main`, HEAD anterior a este commit: `ba62bdfd`)
   - URL: `https://blog.thebiker.com.br/`
   - Loja oficial: `https://thebikershop.com.br/` (Volta Redonda, RJ — envio para todo o Brasil)
-- **Painel SEO do Marcus (executivo e compartilhável, `noindex,nofollow`):** `marcuscapobiangomed-ai/painel-seo-marcus` (`branch main`, atualizado em 20/12/2026)
+- **Painel SEO do Marcus (executivo e compartilhável, `noindex,nofollow`):** `marcuscapobiangomed-ai/painel-seo-marcus` (`branch main`, atualizado em 21/12/2026)
   - URL ao vivo: `https://marcuscapobiangomed-ai.github.io/painel-seo-marcus/`
   - Uso: visão executiva limpa com `Antes → Agora`, resumo semanal e área técnica recolhida no rodapé.
 - **Painel SEO da Aline (separado):** `marcuscapobiangomed-ai/painel-seo-aline` (`branch main`, HEAD: `0e92fcc`)
@@ -29,15 +29,18 @@
 
 ---
 
-## 3. Onde paramos (Resumo de Resultados — corte 20/12/2026)
+## 3. Onde paramos (Resumo de Resultados — corte 21/12/2026)
 
-- **Artigos publicados:** **29 artigos ativos** (100% com `author: "Equipe TheBiker"`, fotos oficiais em HD da loja, `direct_answer`, FAQs estruturadas e zero marcas concorrentes fora de cobertura).
-- **Entregas de 20/12/2026:**
+- **Artigos publicados:** **30 artigos ativos** (100% com `author: "Equipe TheBiker"`, fotos oficiais em HD da loja, `direct_answer`, FAQs estruturadas e zero marcas concorrentes fora de cobertura).
+- **Entregas de 20 e 21/12/2026:**
   1. **Revalidação do catálogo 2026/2027 (`86b4ff8f`):** todos os **11 lançamentos Scott** conferidos ao vivo (`HTTP 200` e preços idênticos em 20/12/2026). **Próxima renovação obrigatória antes de 27/12/2026.**
   2. **Novo guia (`7df2cbdc`):** `capacete-scott-centric-mras-e-suportes-garmin-syncros-2026` (Centric, Cadence RC MIPS, MRAS/MRAS Solo, espumas e 7 suportes Syncros Garmin + inserto).
   3. **Guias antigos atualizados (`7df2cbdc`):** `melhores-rodas-de-carbono` (Syncros Capital/Silverton e Zipp 454 NSW) e `cambio-eletronico-ajuste-diagnostico` (tabela Di2/AXS em estoque).
-  4. **Novo comparativo (este commit):** `sapatilhas-shimano-vs-scott-boa-road-mtb-2026` (11 sapatilhas MTB SPD e Estrada SPD-SL em estoque, incluindo linha Shimano/Scott 2027 e BOA L6 vs Li2).
-  5. **Correções de UI/UX em produção:**
+  4. **Novo comparativo (`a76416f9`):** `sapatilhas-shimano-vs-scott-boa-road-mtb-2026` (11 sapatilhas MTB SPD e Estrada SPD-SL em estoque, incluindo linha Shimano/Scott 2027 e BOA L6 vs Li2).
+  5. **Correções técnicas Shimano SM-SH12 & SPD-SL/SPD-SLR (`d1eab416`, `57017466`, `ba62bdfd`):** float do taco SH12 corrigido de `3°` para `2°`, URL canônica Shimano PDP e tabelas oficiais SPD-SL vs SPD-SLR + specs RC810/RC910.
+  6. **Monitoramento limpo de IA e tráfego (`ac16d29e`, `2679decd`):** exclusão de tráfego interno/testes (`?internal_traffic=1`), expansão de detecção de assistentes de IA e rotina semanal de citações (`npm run check:ai-citations`).
+  7. **Novo guia Garmin (`b84a903f`):** `garmin-edge-varia-e-hrm200-2026` (`Edge 1050`, `550`, `540 Solar`, `MTB`, radares `RearVue 820` e `RTL515`, farol `UT800` e cinta `HRM-200` — ao vivo, `HTTP 200`).
+  8. **Correções de UI/UX em produção:**
      - `6779c231` — contraste WCAG AA+ corrigido no botão CTA `.btn` dentro de `.post-content` (`style.css?v=13`, branco `rgb(255,255,255)` sobre vermelho `rgb(200,0,0)`).
      - `ae4f4c31` — normalização das categorias dos posts para **6 slugs únicos** sem duplicatas na barra lateral (`Comparativos`, `Guias de Compra`, `Guias Técnicos`, `Rotas e Estradas`, `Notícias`, `Reviews`).
 - **Métricas ao vivo (20/12/2026 — 4/4 plataformas sincronizadas):**
@@ -66,10 +69,10 @@ Consulte sempre [docs/padrao-editorial-visual-hd.md](padrao-editorial-visual-hd.
 ## 5. Próximos Passos Prioritários
 
 1. **[Prazo: até 27/12/2026] Revalidar preços e HTTP 200 dos 11 lançamentos Scott 2026/2027:**
-   - Atualizar `portfolioVerifiedAt` e `updatedAt` nos 11 JSONs ativos em `_data/products/bikes/`.
-   - Rodar `npm run prepare:derived && npm run sync:product-pages && npm run validate:ci`, commitar e dar push.
-2. **Próximo artigo de eletrônicos & segurança em estoque:**
-   - **Garmin Edge (`1050`, `550`, `540 Solar`, `MTB`) + Radares/Faróis Varia (`RearVue 820`, `RTL515`, `UT800`) + `HRM-200`:** antes de publicar, garantir que o `image_subject_id` exista em `content/product-discovery/thebiker-media-catalog.json` (ex.: `farol-garmin-varia-ut800` ou `sensor-cardiaco-garmin-hrm-200` — já cadastrados — e fotos `>= 800×800`).
+   - Habilitar a automação **`Renovação Semanal do Catálogo — TheBiker Blog`** (`thebiker-weekly-catalog-renewal`, toda segunda-feira às 18:00 `America/Sao_Paulo`), que faz o fluxo seguro sem rodar o `catalog:revalidate` legado.
+2. **Revisar ao vivo e indexar o guia Garmin de 21/12 + próxima onda de produtos em estoque:**
+   - Solicitar indexação prioritária no GSC para `/2026/12/garmin-edge-varia-e-hrm200-2026/` e reindexar `/2026/12/sapatilhas-shimano-vs-scott-boa-road-mtb-2026/` após o update `ba62bdfd`.
+   - Próximas pautas sugeridas com estoque real na loja: óculos de ciclismo (Shimano Ridescape), vestuário/bretelles ou ferramentas/manutenção/lubrificação.
 3. **Acompanhar queda dos 6 antigos 404s, quick backs e KPI de Citações em IAs:**
    - Checar em ~7 dias se os 6 redirects `<meta refresh>` já zeraram no GSC, se o CTR/cliques das páginas 4–10 subiram, conferir `ai_referral_visit` por `ai_assistant_source` no GA4 e citações no Bing/Copilot, rodar `npm run check:ai-citations` e atualizar o KPI **Citações em IAs** em `painel-seo-marcus/index.html`.
 4. **Autoridade externa (Local SEO RJ & Off-page):**
