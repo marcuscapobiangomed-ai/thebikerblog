@@ -5,7 +5,7 @@ published: true
 title: "Pedal Shimano M520 vs XTR M9100 e Tacos SPD-SH51 vs SH12"
 slug: "pedal-shimano-m520-vs-xtr-m9100-e-tacos-2026"
 date: 2026-12-18
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-20
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
 content_type: "comparativo"
@@ -29,7 +29,7 @@ price_checked_at: "2026-12-18"
 category: "comparativos"
 tags: ["componentes", "shimano", "pedais", "tacos", "mtb", "estrada"]
 description: "Guia direto dos pedais Shimano M520 (R$ 397) vs XTR M9100 (R$ 1.459) e dos tacos SPD-SH51 (R$ 149) vs Road SH12 (R$ 249): compatibilidade e float."
-direct_answer: "O Shimano M520 (R$ 397) é a referência em custo-benefício para MTB e gravel com fixação dupla, eixo selado e ajuste de tensão. O XTR M9100 (R$ 1.459) eleva a área de contato e a liberação de lama para competição de cross country. Nos tacos de reposição, o SPD-SH51 (R$ 149, 4° de float) atende pedais MTB e o Road SH12 (R$ 249, 3° de float) serve exclusivamente em pedais de estrada SPD-SL."
+direct_answer: "O Shimano M520 (R$ 397) é a referência em custo-benefício para MTB e gravel com fixação dupla, eixo selado e ajuste de tensão. O XTR M9100 (R$ 1.459) eleva a área de contato e a liberação de lama para competição de cross country. Nos tacos de reposição, o SPD-SH51 (R$ 149, 4° de float) atende pedais MTB e o Road SM-SH12 azul (R$ 249, 2° de float e pivô frontal central) é exclusivo para pedais de estrada SPD-SL."
 faq:
   - question: "O taco Shimano SPD-SH51 serve no pedal Shimano M520 e no XTR M9100?"
     answer: "Sim. Tanto o M520 quanto o XTR M9100 utilizam o padrão Shimano SPD de dois parafusos, sendo totalmente compatíveis com o taco SPD-SH51 (desencaixe lateral tradicional e 4° de float)."
@@ -62,6 +62,10 @@ sources:
     type: "manufacturer"
     url: "https://bike.shimano.com/pt-BR/products/pedals.html"
     accessed_at: "2026-12-18"
+  - name: "Shimano — Taco SPD-SL SM-SH12 (azul, 2° de flutuação, pivô frontal central)"
+    type: "manufacturer"
+    url: "https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-ISMSH12.html"
+    accessed_at: "2026-12-20"
   - name: "TheBiker Shop — Pedal Shimano MTB M520"
     type: "store"
     url: "https://thebikershop.com.br/produtos/pedal-shimano-m520/"
@@ -91,7 +95,7 @@ Este guia compara onde o investimento extra no XTR faz diferença real e explica
 | [Pedal MTB M520](https://thebikershop.com.br/produtos/pedal-shimano-m520/) | **R$ 397,00** | SPD (2 parafusos) | Fixação dupla, eixo selado e ajuste de mola | MTB, gravel e entrada no clip |
 | [Pedal MTB XTR M9100](https://thebikershop.com.br/produtos/pedal-shimano-xtr-m9100/) | **R$ 1.459,00** | SPD (2 parafusos) | Área de contato ampla e escoamento cilíndrico de lama | XC e maratonas competitivas |
 | [Taco MTB SPD-SH51](https://thebikershop.com.br/produtos/taco-de-pedal-shimano-mtb-spd-sh51/) | **R$ 149,00** | SPD (2 parafusos) | Float de **4°**, desencaixe lateral, ~60 g | Reposição MTB e gravel |
-| [Taco Road SH12](https://thebikershop.com.br/produtos/taco-para-pedal-shimano-road-sh12/) | **R$ 249,00** | SPD-SL (3 parafusos) | Float de **3°** (pivô frontal central) | Reposição ciclismo de estrada |
+| [Taco Road SM-SH12 (azul)](https://thebikershop.com.br/produtos/taco-para-pedal-shimano-road-sh12/) | **R$ 249,00** | SPD-SL (3 parafusos) | Float de **2°** (pivô frontal central) | Reposição ciclismo de estrada |
 
 ## Shimano M520 (R$ 397): o padrão histórico de confiabilidade
 
@@ -115,7 +119,7 @@ Antes de finalizar a compra do taco de reposição, basta olhar para o solado da
 
 ![Taco Shimano Road SPD-SL SH12 em fotografia oficial da TheBiker Shop](/assets/img/posts/pedal-shimano-m520-vs-xtr-m9100-e-tacos-2026/sh12.webp)
 
-- **Três parafusos em polímero (`Road SH12`, R$ 249):** exclusivo do sistema **SPD-SL** de ciclismo de estrada. Com **3° de float** concentrados na frente (cor azul), oferece mais firmeza do que o taco amarelo de 6° sem chegar à rigidez zero do vermelho, sendo ideal para subidas contínuas e pelotão rápido em bikes como a [Scott Addict RC 20 Di2](/2026/08/review-addict-rc-20/).
+- **Três parafusos em polímero (`Road SM-SH12`, cor azul, R$ 249):** exclusivo do sistema **SPD-SL** de ciclismo de estrada. Com **2° de float** e **pivô frontal central**, oferece mais firmeza do que o taco amarelo de 6° sem chegar à rigidez zero do vermelho, sendo ideal para subidas contínuas e pelotão rápido em bikes como a [Scott Addict RC 20 Di2](/2026/08/review-addict-rc-20/).
 
 ## Dicas rápidas de ajuste para proteger seus joelhos
 
@@ -129,11 +133,12 @@ Antes de finalizar a compra do taco de reposição, basta olhar para o solado da
 - **Shimano M520 (R$ 397):** indicado para quem quer um pedal SPD durável, fácil de regular e pronto para MTB, gravel e treinos diários sem gastar muito.
 - **Shimano XTR M9100 (R$ 1.459):** indicado para competidores de XC e maratona que buscam máxima área de apoio, escoamento rápido de lama e acabamento topo de linha.
 - **Taco SPD-SH51 (R$ 149):** reposição correta para todos os pedais de MTB/gravel no padrão Shimano SPD de dois parafusos.
-- **Taco Road SH12 (R$ 249):** reposição para ciclistas de estrada que usam pedais SPD-SL e querem menos folga lateral (3°) com excelente estabilidade de potência.
+- **Taco Road SM-SH12 azul (R$ 249):** reposição para ciclistas de estrada que usam pedais SPD-SL e querem menos folga lateral (2° de float com pivô frontal central) com excelente estabilidade de potência.
 
 ## Fontes verificadas
 
 - [Shimano — Linha oficial de pedais SPD e SPD-SL](https://bike.shimano.com/pt-BR/products/pedals.html)
+- [Shimano — Taco SPD-SL SM-SH12 (ficha oficial, azul, 2° de flutuação)](https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-ISMSH12.html)
 - [Pedal Shimano MTB M520 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/pedal-shimano-m520/)
 - [Pedal Shimano MTB XTR M9100 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/pedal-shimano-xtr-m9100/)
 - [Taco Shimano MTB SPD-SH51 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/taco-de-pedal-shimano-mtb-spd-sh51/)
