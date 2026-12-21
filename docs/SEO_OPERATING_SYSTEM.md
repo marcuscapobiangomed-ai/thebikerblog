@@ -64,7 +64,8 @@ Bots de busca e recuperação usados para descoberta e respostas podem acessar o
 - 1 artigo-pilar ou estudo original;
 - 2 respostas de cluster derivadas de dúvidas reais;
 - atualização das páginas afetadas por preço, estoque ou especificação;
-- revisão de links internos entre novas páginas e acervo.
+- revisão de links internos entre novas páginas e acervo;
+- revisão semanal de citações e visitas de IAs (GA4 `ai_referral_visit` por `ai_assistant_source`, Bing/Copilot e `npm run check:ai-citations`) com atualização do KPI no Painel SEO do Marcus;
 
 ### Mensal
 

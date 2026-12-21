@@ -175,7 +175,11 @@ Posições atuais: `site_header`, `site_footer`, `home_shop_cta`, `article_body`
 - artigos com muita entrada e baixa rolagem;
 - produtos com `view_item` alto e `store_click` baixo;
 - mapas de calor mobile das cinco principais landing pages;
-- dead clicks, rage clicks e erros de navegação.
+- dead clicks, rage clicks e erros de navegação;
+- `ai_referral_visit` segmentado por `ai_assistant_source` (ChatGPT, Claude, DeepSeek, Gemini, Perplexity, Copilot, Grok, Mistral) e `traffic_source_type` no GA4;
+- citações de IA no Bing Webmaster Tools (Copilot/Partners);
+- execução de `npm run check:ai-citations` (*Share of Voice* por amostragem) e atualização do KPI **Citações em IAs** (`aiCitations`, `aiReferrals`, `aiSov`) no Painel SEO do Marcus;
+- confirmação de que a exclusão de tráfego interno/testes (`?internal_traffic=1` / `navigator.webdriver`) segue ativa nos navegadores da equipe.
 
 ### Mensal
 

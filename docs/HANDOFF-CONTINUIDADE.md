@@ -24,7 +24,7 @@
 | **Google Search Console** | `https://blog.thebiker.com.br/` (`marcuscapobiangomed@gmail.com`) | Ativo, 42 indexadas, 6 antigos 404 com redirect |
 | **Bing Webmaster Tools** | `https://blog.thebiker.com.br/` (`marcuscapobiangomed@gmail.com`) | Ativo via Google login, `83` imp., `1` clique, `8` citações IA |
 | **IndexNow** | Chave `2fca965b5f2146e18601d88d367f7baa` | Automático no deploy |
-| **GA4** | Propriedade `546043157` / `G-DHD86P6XDZ` | Ativo, `5` `store_click` (90d), `2` `ai_referral_visit` |
+| **GA4** | Propriedade `546043157` / `G-DHD86P6XDZ` | Ativo, `5` `store_click` (90d), `2` `ai_referral_visit`; `ai_assistant_source` + `traffic_source_type` conferidos, detecção de DeepSeek/Grok/Mistral/You.com e bloqueio de tráfego de testes/interno (`?internal_traffic=1` ativo) |
 | **Microsoft Clarity** | Projeto `xyo6bi7k8g` | Ativo via Google login, `0%` erros de JS |
 
 ---
@@ -70,13 +70,12 @@ Consulte sempre [docs/padrao-editorial-visual-hd.md](padrao-editorial-visual-hd.
    - Rodar `npm run prepare:derived && npm run sync:product-pages && npm run validate:ci`, commitar e dar push.
 2. **Próximo artigo de eletrônicos & segurança em estoque:**
    - **Garmin Edge (`1050`, `550`, `540 Solar`, `MTB`) + Radares/Faróis Varia (`RearVue 820`, `RTL515`, `UT800`) + `HRM-200`:** antes de publicar, garantir que o `image_subject_id` exista em `content/product-discovery/thebiker-media-catalog.json` (ex.: `farol-garmin-varia-ut800` ou `sensor-cardiaco-garmin-hrm-200` — já cadastrados — e fotos `>= 800×800`).
-3. **Acompanhar queda dos 6 antigos 404s e quick backs:**
-   - Checar em ~7 dias se os 6 redirects `<meta refresh>` já zeraram no GSC e se o CTR/cliques das páginas 4–10 subiram.
-   - Atualizar `painel-seo-marcus/index.html` com o novo corte semanal.
+3. **Acompanhar queda dos 6 antigos 404s, quick backs e KPI de Citações em IAs:**
+   - Checar em ~7 dias se os 6 redirects `<meta refresh>` já zeraram no GSC, se o CTR/cliques das páginas 4–10 subiram, conferir `ai_referral_visit` por `ai_assistant_source` no GA4 e citações no Bing/Copilot, rodar `npm run check:ai-citations` e atualizar o KPI **Citações em IAs** em `painel-seo-marcus/index.html`.
 4. **Autoridade externa (Local SEO RJ & Off-page):**
    - Apontar o **Google Business Profile** da loja (Volta Redonda, RJ) para `/rio-de-janeiro/` e `/lancamentos/`.
    - Divulgar `/rio-de-janeiro/subidas-e-rotas/`, `/calculadoras/tamanho-road-bike/` (+450% em impressões!) e `/estudos/mercado-bikes-brasil/` em grupos de pedal do RJ e Instagram da loja.
-5. **Automação semanal (opcional):** configurar rotina via `/schedule` para checar frescor do catálogo, 404s, posições 4–10 no GSC e citações em IAs toda semana.
+5. **Automação semanal (opcional):** configurar rotina via `/schedule` para checar frescor do catálogo, 404s, posições 4–10 no GSC, `ai_referral_visit` por `ai_assistant_source` no GA4, citações no Bing/Copilot, rodar `npm run check:ai-citations` (Share of Voice) e atualizar o KPI **Citações em IAs** em `painel-seo-marcus/index.html` toda semana.
 
 ---
 
