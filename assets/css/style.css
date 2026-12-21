@@ -827,12 +827,21 @@ body.menu-open { overflow: hidden; }
 }
 .post-content li { margin-bottom: 6px; }
 .post-content strong { font-weight: 600; }
-.post-content a {
+.post-content a:not(.btn) {
   color: var(--accent-dark);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.post-content a:hover { color: var(--text); }
+.post-content a:not(.btn):hover { color: var(--text); }
+.post-content a.btn,
+.post-content a.btn:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+.post-content a.btn-outline,
+.post-content a.btn-outline:hover {
+  color: var(--text);
+}
 .post-content hr {
   border: none;
   border-top: 2px dashed var(--accent);
