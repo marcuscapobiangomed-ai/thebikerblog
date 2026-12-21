@@ -66,6 +66,22 @@ sources:
     type: "manufacturer"
     url: "https://bike.shimano.com/pt-BR/home.html"
     accessed_at: "2026-12-20"
+  - name: "Shimano — Sapatilha RC810 (SH-RC810, 2027)"
+    type: "manufacturer"
+    url: "https://bike.shimano.com/pt-PT/products/apparel/pdp.P-SH-RC810.html"
+    accessed_at: "2026-12-21"
+  - name: "Shimano — Sapatilha S-PHYRE RC910 (SH-RC910, 2027)"
+    type: "manufacturer"
+    url: "https://bike.shimano.com/pt-PT/products/apparel/pdp.P-SH-RC910.html"
+    accessed_at: "2026-12-21"
+  - name: "Shimano — Tecnologia SPD-SLR e compatibilidade"
+    type: "manufacturer"
+    url: "https://bike.shimano.com/pt-PT/technologies/details/spd-slr.html"
+    accessed_at: "2026-12-21"
+  - name: "Shimano — A história por trás dos pedais SPD-SLR"
+    type: "manufacturer"
+    url: "https://bike.shimano.com/pt-PT/stories/article/the-story-behind-shimano-spd-slr-pedals.html"
+    accessed_at: "2026-12-21"
   - name: "TheBiker Shop — Sapatilha MTB Scott Comp BOA 2026"
     type: "store"
     url: "https://thebikershop.com.br/produtos/sapatilha-mtb-scott-comp-boa-2026-preto/"
@@ -149,9 +165,9 @@ No topo do cross country, a **Shimano XC903 S-Phyre (R$ 3.499)** entrega reforç
 | :--- | :--- | :--- | :--- | :--- |
 | [Shimano RC302](https://thebikershop.com.br/produtos/sapatilha-road-shimano-rc302/) | **R$ 1.099,00** | BOA | Nylon + fibra de vidro, cabedal sintético perfurado | Primeira sapatilha road BOA |
 | [Scott Road RC 2026](https://thebikershop.com.br/produtos/sapatilha-road-scott-rc-2026/) | **R$ 2.199,00** | Linha RC | Fibra de carbono + NBR, **rigidez 10** | Escaladas e pelotão rápido |
-| [Shimano RC810 (2027)](https://thebikershop.com.br/produtos/sapatilha-road-shimano-rc810-branca/) | **R$ 2.699,00** | **2× BOA Li2** | Carbono, **DYNALAST 2.0**, plataforma **SPD-SLR** | Treinos intensos e provas |
+| [Shimano RC810 (2027)](https://thebikershop.com.br/produtos/sapatilha-road-shimano-rc810-branca/) | **R$ 2.699,00** | **2× BOA Li2** | Carbono (canal oco), **rigidez 11**, **265 g** (tam. 43), **DYNALAST 2.0**, travessa **SPD-SLR, SPD-SL** | Treinos intensos e provas |
 | [Shimano RC903 S-Phyre](https://thebikershop.com.br/produtos/sapatilha-shimano-rc903-s-phyre-branca/) | **R$ 2.998,00** | S-Phyre | Microfibra leve, calcanhar antitorção | Performance competitiva |
-| [Shimano RC910 S-Phyre (2027)](https://thebikershop.com.br/produtos/sapatilha-road-shimano-rc910-branca/) | **R$ 3.799,00** | **BOA Li2** | **Carbon Hollow Core**, **DYNALAST 2.0**, **SPD-SLR** | Topo de linha absoluto |
+| [Shimano RC910 S-Phyre (2027)](https://thebikershop.com.br/produtos/sapatilha-road-shimano-rc910-branca/) | **R$ 3.799,00** | **2× BOA Li2** | **Carbon Hollow Core**, **rigidez 12**, **233 g** (tam. 43), **DYNALAST 2.0**, travessa **SPD-SLR, SPD-SL** | Topo de linha absoluto |
 
 ### Destaques na Estrada
 
@@ -159,9 +175,18 @@ No topo do cross country, a **Shimano XC903 S-Phyre (R$ 3.499)** entrega reforç
 
 Para quem sai da linha de entrada (`RC302`, R$ 1.099) em busca de máxima rigidez no carbono sem passar de R$ 2.200, a **Scott Road RC 2026 (R$ 2.199)** entrega **índice de rigidez 10** com sola de fibra de carbono, cabedal em TPU/poliéster e apoios de borracha nitrílica (NBR) para não escorregar ao parar no café.
 
-Acima dela, a geração **2027 da Shimano** traz duas novidades relevantes para quem pilota bikes aero e escaladoras como a [Scott Addict RC Pro ou RC 20 Di2](/2026/12/scott-addict-rc-pro-vs-rc-20-di2-2026/): tanto a **RC810 (R$ 2.699)** quanto a **S-Phyre RC910 (R$ 3.799)** combinam a tecnologia **DYNALAST 2.0**, **BOA Li2** e a plataforma **SPD-SLR** com faixa extra-ampla de ajuste do taco. A **RC910** adiciona ainda a entressola **Carbon Hollow Core** para resposta máxima.
+Acima dela, a geração **2027 da Shimano** traz duas novidades relevantes para quem pilota bikes aero e escaladoras como a [Scott Addict RC Pro ou RC 20 Di2](/2026/12/scott-addict-rc-pro-vs-rc-20-di2-2026/): tanto a **RC810 (R$ 2.699, rigidez 11, 265 g no tam. 43, melhor combinação `PD-R8200`)** quanto a **S-Phyre RC910 (R$ 3.799, rigidez 12, 233 g no tam. 43, melhor combinação `PD-R9300`)** combinam a forma **SHIMANO DYNALAST 2.0**, duplo **BOA Li2** (`Li2F`) e compatibilidade de sola para **`SPD-SLR, SPD-SL`** com faixa extra-ampla de ajuste da travessa. A **RC910** adiciona ainda a entressola **Carbon Hollow Core** para resposta máxima.
 
-> **Atenção à compatibilidade:** conforme a ficha oficial da Shimano do taco [SM-SH12](https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-SM-SH12.html), tacos **SPD-SL** tradicionais (como o SM-SH12 azul de 2°) **não são compatíveis com pedais SPD-SLR**. Antes de escolher o taco, confira se o seu pedal é **SPD-SL** ou **SPD-SLR**.
+### Compatibilidade oficial: `SPD-SL` vs `SPD-SLR`
+
+Embora as sapatilhas **SH-RC810** e **SH-RC910** aceitem **os dois tipos de taco na sola**, os pedais e tacos **SPD-SL** e **SPD-SLR** **não são intercambiáveis** entre si (o `SPD-SLR` reduz a altura de pilha em **2,3 mm**, tem ângulo de engate de **10,5°** vs **15,5°** e conjunto de travessas até **22% mais leve** sem espaçadores, usando a linha **`CL-SL`**):
+
+| Pedal Shimano | Tacos `SPD-SL` (ex.: `SM-SH12` azul 2°) | Tacos `SPD-SLR` (`CL-SL100` 0° / `CL-SL110` 6° / `CL-SL120` 2° / `CL-SL130` cinza) |
+| :--- | :---: | :---: |
+| **SPD-SLR** (`PD-R9300`, `PD-R8200`) | **Não** | **Sim** |
+| **SPD-SL** (`PD-R7000`, `PD-R550`, `PD-RS500`) | **Sim** | **Não** |
+
+*O taco `CL-SL130` (cinza) permite usar pedais `SPD-SLR` com a maioria das <a href="https://thebikershop.com.br/vestuario/sapatilhas/sapatilha-estrada/" class="thebiker-product-link" target="_blank" rel="noopener">sapatilhas de estrada</a> de 3 parafusos não-Shimano, sem a mesma redução de peso ou de altura de pilha da gama principal.*
 
 ## BOA L6 vs BOA Li2 e dicas de ajuste
 
@@ -180,6 +205,10 @@ Acima dela, a geração **2027 da Shimano** traz duas novidades relevantes para 
 
 - [Scott Sports Brasil — Sapatilhas de ciclismo](https://www.scott-sports.com/br/pt/products/bike-equipment-shoes)
 - [Shimano Brasil — Portal oficial](https://bike.shimano.com/pt-BR/home.html)
+- [Shimano — Sapatilha RC810 (`SH-RC810`, 2027)](https://bike.shimano.com/pt-PT/products/apparel/pdp.P-SH-RC810.html)
+- [Shimano — Sapatilha S-PHYRE RC910 (`SH-RC910`, 2027)](https://bike.shimano.com/pt-PT/products/apparel/pdp.P-SH-RC910.html)
+- [Shimano — Tecnologia `SPD-SLR` e tabela de compatibilidade](https://bike.shimano.com/pt-PT/technologies/details/spd-slr.html)
+- [Shimano — A história por trás dos pedais `SPD-SLR`](https://bike.shimano.com/pt-PT/stories/article/the-story-behind-shimano-spd-slr-pedals.html)
 - [Sapatilha MTB Scott Comp BOA 2026 — TheBiker Shop](https://thebikershop.com.br/produtos/sapatilha-mtb-scott-comp-boa-2026-preto/)
 - [Sapatilha MTB Shimano XC300 — TheBiker Shop](https://thebikershop.com.br/produtos/sapatilha-shimano-xc300-black/)
 - [Sapatilha MTB Scott Crus-r BOA — TheBiker Shop](https://thebikershop.com.br/produtos/sapatilha-mtb-scott-crus-r-boa/)

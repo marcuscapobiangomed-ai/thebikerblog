@@ -66,6 +66,10 @@ sources:
     type: "manufacturer"
     url: "https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-SM-SH12.html"
     accessed_at: "2026-12-20"
+  - name: "Shimano — Tecnologia SPD-SLR e compatibilidade"
+    type: "manufacturer"
+    url: "https://bike.shimano.com/pt-PT/technologies/details/spd-slr.html"
+    accessed_at: "2026-12-21"
   - name: "TheBiker Shop — Pedal Shimano MTB M520"
     type: "store"
     url: "https://thebikershop.com.br/produtos/pedal-shimano-m520/"
@@ -121,6 +125,13 @@ Antes de finalizar a compra do taco de reposição, basta olhar para o solado da
 
 - **Três parafusos em polímero (`Road SM-SH12`, cor azul, R$ 249):** exclusivo do sistema **SPD-SL** de ciclismo de estrada (segundo a ficha oficial da Shimano, não é compatível com pedais **SPD-SLR**). Com **2° de float** e **pivô frontal central**, oferece mais firmeza do que o taco amarelo de 6° sem chegar à rigidez zero do vermelho, sendo ideal para subidas contínuas e pelotão rápido em bikes como a [Scott Addict RC 20 Di2](/2026/08/review-addict-rc-20/).
 
+### Tabela oficial de compatibilidade: `SPD-SL` vs `SPD-SLR`
+
+| Pedal Shimano | Tacos `SPD-SL` (ex.: `SM-SH12`) | Tacos `SPD-SLR` (`CL-SL100/110/120/130`) |
+| :--- | :---: | :---: |
+| **SPD-SLR** (`PD-R9300`, `PD-R8200`) | **Não** | **Sim** |
+| **SPD-SL** (`PD-R7000`, `PD-R550`, `PD-RS500`) | **Sim** | **Não** |
+
 ## Dicas rápidas de ajuste para proteger seus joelhos
 
 1. **Alinhamento neutro:** posicione o eixo do taco logo abaixo da linha das articulações do antepé (metatarsos) e aponte o calcanhar para o ângulo natural do seu caminhar.
@@ -139,6 +150,7 @@ Antes de finalizar a compra do taco de reposição, basta olhar para o solado da
 
 - [Shimano — Linha oficial de pedais SPD e SPD-SL](https://bike.shimano.com/pt-BR/products/pedals.html)
 - [Shimano — Taco SPD-SL SM-SH12 (ficha oficial, azul, 2° de flutuação)](https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-SM-SH12.html)
+- [Shimano — Tecnologia `SPD-SLR` e tabela de compatibilidade](https://bike.shimano.com/pt-PT/technologies/details/spd-slr.html)
 - [Pedal Shimano MTB M520 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/pedal-shimano-m520/)
 - [Pedal Shimano MTB XTR M9100 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/pedal-shimano-xtr-m9100/)
 - [Taco Shimano MTB SPD-SH51 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/taco-de-pedal-shimano-mtb-spd-sh51/)
