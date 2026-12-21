@@ -5,7 +5,7 @@ published: true
 title: "Pedal Shimano M520 vs XTR M9100 e Tacos SPD-SH51 vs SH12"
 slug: "pedal-shimano-m520-vs-xtr-m9100-e-tacos-2026"
 date: 2026-12-18
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-21
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
 content_type: "comparativo"
@@ -119,7 +119,7 @@ Antes de finalizar a compra do taco de reposição, basta olhar para o solado da
 
 ![Taco Shimano Road SPD-SL SH12 em fotografia oficial da TheBiker Shop](/assets/img/posts/pedal-shimano-m520-vs-xtr-m9100-e-tacos-2026/sh12.webp)
 
-- **Três parafusos em polímero (`Road SM-SH12`, cor azul, R$ 249):** exclusivo do sistema **SPD-SL** de ciclismo de estrada. Com **2° de float** e **pivô frontal central**, oferece mais firmeza do que o taco amarelo de 6° sem chegar à rigidez zero do vermelho, sendo ideal para subidas contínuas e pelotão rápido em bikes como a [Scott Addict RC 20 Di2](/2026/08/review-addict-rc-20/).
+- **Três parafusos em polímero (`Road SM-SH12`, cor azul, R$ 249):** exclusivo do sistema **SPD-SL** de ciclismo de estrada (segundo a ficha oficial da Shimano, não é compatível com pedais **SPD-SLR**). Com **2° de float** e **pivô frontal central**, oferece mais firmeza do que o taco amarelo de 6° sem chegar à rigidez zero do vermelho, sendo ideal para subidas contínuas e pelotão rápido em bikes como a [Scott Addict RC 20 Di2](/2026/08/review-addict-rc-20/).
 
 ## Dicas rápidas de ajuste para proteger seus joelhos
 

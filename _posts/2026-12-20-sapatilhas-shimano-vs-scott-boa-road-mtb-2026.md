@@ -5,7 +5,7 @@ published: true
 title: "Sapatilhas Shimano vs Scott BOA: Guia Road e MTB 2026/2027"
 slug: "sapatilhas-shimano-vs-scott-boa-road-mtb-2026"
 date: 2026-12-20
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-21
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
 content_type: "comparativo"
@@ -160,6 +160,8 @@ No topo do cross country, a **Shimano XC903 S-Phyre (R$ 3.499)** entrega reforç
 Para quem sai da linha de entrada (`RC302`, R$ 1.099) em busca de máxima rigidez no carbono sem passar de R$ 2.200, a **Scott Road RC 2026 (R$ 2.199)** entrega **índice de rigidez 10** com sola de fibra de carbono, cabedal em TPU/poliéster e apoios de borracha nitrílica (NBR) para não escorregar ao parar no café.
 
 Acima dela, a geração **2027 da Shimano** traz duas novidades relevantes para quem pilota bikes aero e escaladoras como a [Scott Addict RC Pro ou RC 20 Di2](/2026/12/scott-addict-rc-pro-vs-rc-20-di2-2026/): tanto a **RC810 (R$ 2.699)** quanto a **S-Phyre RC910 (R$ 3.799)** combinam a tecnologia **DYNALAST 2.0**, **BOA Li2** e a plataforma **SPD-SLR** com faixa extra-ampla de ajuste do taco. A **RC910** adiciona ainda a entressola **Carbon Hollow Core** para resposta máxima.
+
+> **Atenção à compatibilidade:** conforme a ficha oficial da Shimano do taco [SM-SH12](https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-SM-SH12.html), tacos **SPD-SL** tradicionais (como o SM-SH12 azul de 2°) **não são compatíveis com pedais SPD-SLR**. Antes de escolher o taco, confira se o seu pedal é **SPD-SL** ou **SPD-SLR**.
 
 ## BOA L6 vs BOA Li2 e dicas de ajuste
 
