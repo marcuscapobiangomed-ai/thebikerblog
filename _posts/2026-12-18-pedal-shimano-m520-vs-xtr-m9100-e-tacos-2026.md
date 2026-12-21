@@ -64,7 +64,7 @@ sources:
     accessed_at: "2026-12-18"
   - name: "Shimano — Taco SPD-SL SM-SH12 (azul, 2° de flutuação, pivô frontal central)"
     type: "manufacturer"
-    url: "https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-ISMSH12.html"
+    url: "https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-SM-SH12.html"
     accessed_at: "2026-12-20"
   - name: "TheBiker Shop — Pedal Shimano MTB M520"
     type: "store"
@@ -138,7 +138,7 @@ Antes de finalizar a compra do taco de reposição, basta olhar para o solado da
 ## Fontes verificadas
 
 - [Shimano — Linha oficial de pedais SPD e SPD-SL](https://bike.shimano.com/pt-BR/products/pedals.html)
-- [Shimano — Taco SPD-SL SM-SH12 (ficha oficial, azul, 2° de flutuação)](https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-ISMSH12.html)
+- [Shimano — Taco SPD-SL SM-SH12 (ficha oficial, azul, 2° de flutuação)](https://bike.shimano.com/pt-PT/products/service-and-upgrade-parts/pdp.P-SM-SH12.html)
 - [Pedal Shimano MTB M520 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/pedal-shimano-m520/)
 - [Pedal Shimano MTB XTR M9100 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/pedal-shimano-xtr-m9100/)
 - [Taco Shimano MTB SPD-SH51 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/taco-de-pedal-shimano-mtb-spd-sh51/)
