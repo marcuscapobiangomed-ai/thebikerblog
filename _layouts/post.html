@@ -10,12 +10,14 @@ layout: default
       {% case post_category %}
         {% when "reviews" %}
           {% assign post_category_label = "Reviews" %}
-        {% when "comparativo" %}
+        {% when "comparativo", "comparativos" %}
           {% assign post_category_label = "Comparativos" %}
-        {% when "guia-de-compra" %}
+        {% when "guia-de-compra", "guias-de-compra" %}
           {% assign post_category_label = "Guias de Compra" %}
-        {% when "guia-tecnico" %}
+        {% when "guia-tecnico", "guias-tecnicos" %}
           {% assign post_category_label = "Guias Técnicos" %}
+        {% when "guia-turistico" %}
+          {% assign post_category_label = "Rotas e Estradas" %}
         {% when "noticia", "noticias" %}
           {% assign post_category_label = "Notícias" %}
         {% else %}

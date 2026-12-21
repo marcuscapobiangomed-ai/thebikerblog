@@ -27,7 +27,7 @@ price_min: 0
 price_max: 0
 price_currency: "BRL"
 price_checked_at: "2026-07-29"
-category: "comparativo"
+category: "comparativos"
 tags: [comparativos, ciclismo, shimano]
 image: "/assets/img/posts/shimano-105-vs-ultegra/hero-1600.webp"
 image_mobile: "/assets/img/posts/shimano-105-vs-ultegra/hero-800.webp"

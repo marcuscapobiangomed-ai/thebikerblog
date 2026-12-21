@@ -26,7 +26,7 @@ price_min: 9999
 price_max: 94990
 price_currency: "BRL"
 price_checked_at: "2026-12-16"
-category: "guias-de-compra"
+category: "guia-de-compra"
 tags: ["rio-de-janeiro", "scott", "guia-de-compra", "lancamentos-2026"]
 description: "Guia para comprar bicicleta de estrada, gravel e MTB de alta performance no Rio de Janeiro e Sul Fluminense: critérios técnicos, garantia e lançamentos."
 direct_answer: "Para comprar bicicleta de estrada, gravel ou MTB de alta performance no Rio de Janeiro e Sul Fluminense com garantia oficial, montagem técnica e estoque verificado de lançamentos Scott 2026/2027, a TheBiker Shop (baseada em Volta Redonda, RJ) combina atendimento especializado no estado do RJ e envio seguro para todo o Brasil."

@@ -20,12 +20,14 @@ redirect_from:
         {% case category %}
           {% when "reviews" %}
             {% assign category_label = "Reviews" %}
-          {% when "comparativo" %}
+          {% when "comparativo", "comparativos" %}
             {% assign category_label = "Comparativos" %}
-          {% when "guia-de-compra" %}
+          {% when "guia-de-compra", "guias-de-compra" %}
             {% assign category_label = "Guias de Compra" %}
-          {% when "guia-tecnico" %}
+          {% when "guia-tecnico", "guias-tecnicos" %}
             {% assign category_label = "Guias Técnicos" %}
+          {% when "guia-turistico" %}
+            {% assign category_label = "Rotas e Estradas" %}
           {% when "noticia", "noticias" %}
             {% assign category_label = "Notícias" %}
           {% else %}
@@ -44,9 +46,9 @@ redirect_from:
                     {% else %}
                       {% case post.category %}
                         {% when "reviews" %}{% assign fb = "reviews" %}
-                        {% when "comparativo" %}{% assign fb = "comparativos" %}
-                        {% when "guias-de-compra" %}{% assign fb = "guias" %}
-                        {% when "guia-tecnico" %}{% assign fb = "guias" %}
+                        {% when "comparativo", "comparativos" %}{% assign fb = "comparativos" %}
+                        {% when "guia-de-compra", "guias-de-compra" %}{% assign fb = "guias" %}
+                        {% when "guia-tecnico", "guias-tecnicos" %}{% assign fb = "guias" %}
                         {% else %}{% assign fb = "default" %}
                       {% endcase %}
                       <div class="news-thumb-fallback" aria-hidden="true">

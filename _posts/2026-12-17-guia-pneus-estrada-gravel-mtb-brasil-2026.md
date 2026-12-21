@@ -26,7 +26,7 @@ price_min: 749
 price_max: 889
 price_currency: "BRL"
 price_checked_at: "2026-12-17"
-category: "guias-tecnicos"
+category: "guia-tecnico"
 tags: ["pneus", "tubeless", "schwalbe", "continental", "estrada", "mtb", "gravel"]
 description: "Guia técnico de pneus para estrada, gravel e MTB no Brasil: como escolher entre 28 mm, 30 mm, 34 mm, 45 mm e 29x2.25/2.4 e calibrar a pressão exata."
 direct_answer: "No piso brasileiro em 2026, pneus 28 a 30 mm dominam o road race (65–80 PSI), 34 mm lideram o road endurance (50–65 PSI), 45 mm são a referência em gravel (30–40 PSI) e 29x2.25 a 29x2.4 tubeless entregam o melhor equilíbrio em MTB XC (18–26 PSI). Usar pressão excessiva aumenta a resistência ao rolamento e reduz a aderência em asfalto irregular e descidas molhadas."

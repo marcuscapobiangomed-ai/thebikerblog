@@ -25,7 +25,7 @@ price_min: 0
 price_max: 0
 price_currency: "BRL"
 price_checked_at: "2026-07-19"
-category: "noticia"
+category: "noticias"
 tags: [componentes, tecnologia, ciclismo, shimano, sram, rodas, sensores]
 image: "/assets/img/posts/inovacoes-componentes-2026/hero-1600.webp"
 image_mobile: "/assets/img/posts/inovacoes-componentes-2026/hero-800.webp"
