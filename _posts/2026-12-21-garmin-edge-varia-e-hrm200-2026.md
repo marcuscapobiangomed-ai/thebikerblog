@@ -5,7 +5,7 @@ published: true
 title: "Garmin Edge 1050 vs 550 vs 540 Solar vs MTB, Varia e HRM-200"
 slug: "garmin-edge-varia-e-hrm200-2026"
 date: 2026-12-21
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
 content_type: "comparativo"
@@ -62,6 +62,10 @@ sources:
     type: "manufacturer"
     url: "https://www.garmin.com/pt-BR/c/sports-fitness/cycling-bike-computers/"
     accessed_at: "2026-12-21"
+  - name: "Garmin — Manual do proprietário Varia UT800 (PT-BR): modos e bateria"
+    type: "manufacturer"
+    url: "https://www8.garmin.com/manuals/webhelp/variaut/PT-BR/GUID-2623BAA1-3BE7-46E0-850A-B9886C07FD15.html"
+    accessed_at: "2026-12-22"
   - name: "TheBiker Shop — Ciclocomputador GPS Garmin Edge 1050"
     type: "store"
     url: "https://thebikershop.com.br/produtos/ciclocomputador-gps-garmin-edge-1050/"
@@ -152,7 +156,7 @@ Os dois radares cumprem o papel de alertar o ciclista visual e sonoramente sobre
 
 ![Farol Garmin Varia UT800 em fotografia oficial da TheBiker Shop](/assets/img/posts/garmin-edge-varia-e-hrm200-2026/garmin-varia-ut800.webp)
 
-Construído em metal e pesando **menos de 140 g**, o **Varia UT800** entrega feixe de **800 lúmens** visível à luz do dia a **mais de 1,6 km**. Trabalha com **5 modos** (alto, médio, baixo, piscada noturna e flash diurno) e **até 4 horas** no modo máximo. Conectado a um Garmin Edge compatível, ajusta automaticamente a intensidade conforme luz ambiente, velocidade e perfil da pedalada. Acompanha suporte frontal universal, suporte de fricção de um quarto de volta e cabo de carregamento, com garantia de 2 anos no Brasil.
+Construído em metal e pesando **menos de 140 g**, o **Varia UT800** entrega feixe de até **800 lúmens** visível à luz do dia a **mais de 1,6 km**. Trabalha com **5 modos** e autonomias nominais informadas pelo fabricante — não sendo garantia de duração fixa em qualquer condição: nos **modos fixos**, alto (**800 lm**) até **1h30**, médio (**400 lm**) até **3 h** e baixo (**200 lm**) até **6 h**; nos **modos flash**, piscada noturna (**100 a 300 lm**) até **6 h** e flash diurno (**700 lm**) até **25 h**, conforme o [manual oficial Garmin Varia UT800 (PT-BR)](https://www8.garmin.com/manuals/webhelp/variaut/PT-BR/GUID-2623BAA1-3BE7-46E0-850A-B9886C07FD15.html). Conectado a um Garmin Edge compatível, ajusta automaticamente a intensidade conforme luz ambiente, velocidade e perfil da pedalada. Acompanha suporte frontal universal, suporte de fricção de um quarto de volta e cabo de carregamento, com garantia de 2 anos no Brasil.
 
 ## Sensor Cardíaco Garmin HRM-200 (R$ 899): base da telemetria
 
@@ -172,6 +176,7 @@ A **HRM-200** entrega dados de **frequência cardíaca e variabilidade (HRV)** v
 ## Fontes verificadas
 
 - [Garmin — Ciclocomputadores de ciclismo](https://www.garmin.com/pt-BR/c/sports-fitness/cycling-bike-computers/)
+- [Garmin — Manual do proprietário Varia UT800 (PT-BR): modos e bateria](https://www8.garmin.com/manuals/webhelp/variaut/PT-BR/GUID-2623BAA1-3BE7-46E0-850A-B9886C07FD15.html)
 - [Garmin Edge 1050 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/ciclocomputador-gps-garmin-edge-1050/)
 - [Garmin Edge 550 — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/ciclocomputador-gps-garmin-edge-550/)
 - [Garmin Edge 540 Solar — Ficha e preço na TheBiker Shop](https://thebikershop.com.br/produtos/ciclocomputador-gps-garmin-edge-540-solar/)
