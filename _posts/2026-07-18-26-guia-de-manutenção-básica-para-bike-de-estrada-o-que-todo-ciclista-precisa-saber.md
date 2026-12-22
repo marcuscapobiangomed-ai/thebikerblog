@@ -3,15 +3,15 @@ image_subject_id: "kit-de-escovas-muc-off"
 layout: post
 title: "Manutenção Básica da Bike de Estrada: guia do ciclista"
 slug: "guia-manutencao-basica-bike-estrada"
-description: "Guia de manutenção básica para bikes de estrada: limpeza, lubrificação, pneus, freios a disco e transmissão. Periodicidade e ferramentas recomendadas."
-direct_answer: "A manutenção básica combina inspeção antes de cada pedal, limpeza sem jato de alta pressão, lubrificação correta da corrente e controle de pneus, freios e transmissão. Ruído persistente, folga, dano ou frenagem irregular exigem avaliação técnica antes de continuar rodando."
+description: "Guia de manutenção básica para bike de estrada antes e depois do pedal: checklist rápido, limpeza, lubrificação, pneus, freios a disco e transmissão."
+direct_answer: "A manutenção básica da bike de estrada divide-se em dois momentos: antes do pedal (2 a 5 min conferindo pressão dos pneus, freios, eixos, corrente e firmeza do cockpit) e depois do pedal (pano seco na corrente, remoção de suor corrosivo, lubrificação específica sem excesso e inspeção visual). Ruído persistente, folga ou frenagem irregular exigem avaliação técnica."
 date: 2026-07-18
 redirect_from:
   - /2026/07/guia-de-manutencao-basica-para-bike-de-estrada-o-que-todo-ciclista-precisa-saber/
   - /2026/07/26-guia-de-manutenção-básica-para-bike-de-estrada-o-que-todo-ciclista-precisa-saber/
-last_modified_at: 2026-07-19
-author: "Equipe The Biker Blog"
-reviewed_by: "Equipe The Biker Blog"
+last_modified_at: 2026-12-22
+author: "Equipe TheBiker"
+reviewed_by: "Equipe TheBiker"
 content_type: "guia-tecnico"
 audience_segment: "core_technical_cyclists"
 audience_intent: "solve_problem"
@@ -49,6 +49,8 @@ sources:
     url: "https://www.sram.com"
     accessed_at: "2026-07-19"
 faq:
+  - question: "O que checar antes e depois de cada pedal na bike de estrada?"
+    answer: "Antes de sair (2 a 5 min): calibragem e cortes nos pneus, resposta firme dos freios, travamento de rodas/eixos, giro limpo da corrente e firmeza do guidão/mesa. Depois de chegar: pano seco na corrente, remoção de suor do quadro e cockpit, lubrificação específica se estiver seca (removendo o excesso), inspeção de cortes/ruídos e recarga de GPS e luzes."
   - question: "Com que frequência devo fazer a manutenção da minha bike?"
     answer: "Limpeza e lubrificação a cada 200-300 km. Verificação de pressão dos pneus antes de cada pedal. Revisão completa com mecânico a cada 3.000-5.000 km."
   - question: "Posso usar óleo comum (WD-40, óleo de cozinha) na corrente?"
@@ -71,11 +73,23 @@ Manter sua <a href="https://thebikershop.com.br/bikes/bicicletas-estrada/" class
 
 Este guia cobre o essencial: limpeza, lubrificação, <a href="https://thebikershop.com.br/componentes/pneus-para-ciclismo/" class="thebiker-product-link" target="_blank" rel="noopener">pneus</a>, freios e transmissão.
 
+## Checklist rápido: antes e depois do pedal
+
+| Momento | O que verificar | Objetivo |
+| :--- | :--- | :--- |
+| **Antes do pedal** (2–5 min) | Calibragem dos pneus e cortes/vidros na borracha | Evitar furos e garantir aderência nas curvas |
+| **Antes do pedal** | Teste dos manetes e desgaste das pastilhas/sapatas | Frenagem firme e segura em descidas |
+| **Antes do pedal** | Travamento de blocagens ou eixos passantes | Impedir folga ou soltura das rodas |
+| **Antes do pedal** | Giro rápido da <a href="https://thebikershop.com.br/componentes/corrente/" class="thebiker-product-link" target="_blank" rel="noopener">corrente</a> para trás e firmeza de <a href="https://thebikershop.com.br/componentes/guidao/" class="thebiker-product-link" target="_blank" rel="noopener">guidão</a>/mesa | Detectar chiado, travamento ou folga no cockpit |
+| **Depois do pedal** | Pano seco na corrente e limpeza de suor no tubo superior/cockpit | Evitar desgaste abrasivo e corrosão por sal |
+| **Depois do pedal** | Lubrificação específica (apenas se seca), tirando o excesso | Proteger pinos e roletes sem juntar sujeira |
+| **Depois do pedal** | Inspeção de ruídos, cortes novos e carga de GPS/luzes | Sair pronto para o próximo treino |
+
 ## Periodicidade Recomendada
 
 | Tarefa | Frequência |
 |--------|-----------|
-| Limpeza e lubrificação da <a href="https://thebikershop.com.br/componentes/corrente/" class="thebiker-product-link" target="_blank" rel="noopener">corrente</a> | A cada 200-300 km ou após pedal na chuva |
+| Limpeza e lubrificação da corrente | A cada 200-300 km ou após pedal na chuva |
 | Verificação de pressão dos pneus | Antes de cada pedal |
 | Inspeção de freios (pastilhas/desgaste) | Mensal ou a cada 500 km |
 | Ajuste de câmbio | Sempre que notar troca ruidosa ou imprecisa |
@@ -135,11 +149,11 @@ A transmissão moderna (Shimano 105 Di2, Ultegra Di2, SRAM Rival AXS) exige meno
 - **Cassete:** substitua a cada 2-3 correntes
 - **Câmbio eletrônico:** mantenha as baterias carregadas. Shimano Di2: carga a cada 2-3 meses (uso normal). SRAM AXS: pilhas CR2032 duram 6-12 meses
 
-**Sinais de que algo está errado:** corrento pulando sob carga, troca ruidosa, marcha que não engata, folga no pedal.
+**Sinais de que algo está errado:** corrente pulando sob carga, troca ruidosa, marcha que não engata, folga no pedal.
 
 Folga ou ruído percebido no cubo da roda sob carga costuma apontar para desgaste dos rolamentos — veja o <a href="{{ site.baseurl }}/2026/08/rolamentos-sob-carga-diagnostico/">guia de diagnóstico de rolamentos sob carga</a>.
 
-## Ferramentas Essenciais para Levar na Pedal
+## Ferramentas Essenciais para Levar no Pedal
 
 - Bomba portátil ou CO2
 - Câmara de ar sobressalente (ou kit de reparo tubeless)

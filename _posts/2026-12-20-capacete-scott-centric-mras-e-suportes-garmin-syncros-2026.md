@@ -5,7 +5,7 @@ published: true
 title: "Capacete Scott Centric, MRAS e Suportes Syncros Garmin"
 slug: "capacete-scott-centric-mras-e-suportes-garmin-syncros-2026"
 date: 2026-12-20
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-22
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
 content_type: "guia-de-compra"
@@ -28,9 +28,11 @@ price_currency: "BRL"
 price_checked_at: "2026-12-20"
 category: "guia-de-compra"
 tags: ["acessorios", "scott", "syncros", "capacetes", "cockpit", "garmin"]
-description: "Guia dos capacetes Scott Centric (R$ 1.799) e Cadence RC MIPS (R$ 1.899), reposição MRAS/espumas e suportes integrados Syncros para Garmin."
-direct_answer: "O Scott Centric (R$ 1.799, ~220 g, MIPS) prioriza leveza e ventilação em estrada e MTB, enquanto o Cadence RC MIPS (R$ 1.899) foca em aerodinâmica. Na reposição, o ajuste MRAS atende ARX/ARX Plus (R$ 99), o MRAS Solo atende Supra (R$ 109) e as espumas custam R$ 59,90 a R$ 349. Os suportes Syncros Garmin (R$ 199 a R$ 899) dependem da mesa; o inserto sai por R$ 119."
+description: "Guia no Brasil do capacete Scott Centric (Centric Plus, MIPS, ~220 g, HALO 270), Cadence RC MIPS, reposição do ajuste MRAS/MRAS Solo e suportes Syncros Garmin."
+direct_answer: "O Scott Centric (linha Centric Plus, R$ 1.799, ~220 g, MIPS) usa ajuste HALO 270 e prioriza leveza e ventilação em estrada e MTB, enquanto o Cadence RC MIPS (R$ 1.899) foca em aerodinâmica. Na reposição, o dial Scott MRAS serve em ARX/ARX Plus (R$ 99), o MRAS Solo serve na linha Supra (R$ 109) e as espumas custam R$ 59,90 a R$ 349. Suportes Syncros Garmin vão de R$ 199 a R$ 899; inserto R$ 119."
 faq:
+  - question: "O capacete Scott Centric (Centric Plus) usa ajuste MRAS ou HALO 270?"
+    answer: "O Scott Centric (linha Centric Plus, MIPS, ~220 g, R$ 1.799) utiliza o sistema de retenção HALO 270 com dial emborrachado. Já os kits de reposição MRAS (252804-0001222, R$ 99) são destinados aos capacetes Scott ARX e ARX Plus, e o MRAS Solo (246391, R$ 109) atende à linha Scott Supra — confira sempre o código interno do casco antes de comprar a peça."
   - question: "Qual é a diferença entre o capacete Scott Centric e o Scott Cadence RC MIPS?"
     answer: "O Scott Centric (R$ 1.799) foca em leveza (~220 g), alta ventilação para estrada e MTB e sistema de ajuste HALO 270 com proteção MIPS. Já o Cadence RC MIPS (R$ 1.899) tem desenho otimizado em túnel de vento, tampões frontais para ganho aerodinâmico e sistema MIPS Air Node voltado a provas de alta velocidade."
   - question: "Qual ajuste giratório MRAS serve no meu capacete Scott?"

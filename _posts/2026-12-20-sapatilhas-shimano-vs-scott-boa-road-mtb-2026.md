@@ -5,7 +5,7 @@ published: true
 title: "Sapatilhas Shimano vs Scott BOA: Guia Road e MTB 2026/2027"
 slug: "sapatilhas-shimano-vs-scott-boa-road-mtb-2026"
 date: 2026-12-20
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
 content_type: "comparativo"
@@ -28,9 +28,11 @@ price_currency: "BRL"
 price_checked_at: "2026-12-20"
 category: "comparativos"
 tags: ["vestuario", "sapatilhas", "shimano", "scott", "boa", "mtb", "estrada"]
-description: "Comparativo das sapatilhas Shimano (RC302, RC810, RC903/RC910, XC300–XC903) e Scott BOA (Comp, Crus-r, Team 2027, RC) com preços reais de 20/12/2026."
-direct_answer: "No MTB/gravel (SPD), a Scott Comp BOA (R$ 817, rigidez 6) e a Shimano XC300 (R$ 929) abrem a linha; a Scott Team BOA 2027 (R$ 1.149, BOA Li2, rigidez 8) equilibra treino e prova; e a Shimano XC903 S-Phyre (R$ 3.499) lidera o XC. Na estrada (SPD-SL), vão da RC302 (R$ 1.099) à Scott RC (R$ 2.199, rigidez 10) e às Shimano RC810/RC910 2027."
+description: "Comparativo Shimano vs Scott com sistema BOA no Brasil (Road e MTB): RC302, RC810, RC903/RC910, XC300–XC903, Comp, Crus-r, Team 2027 e RC com preços de 20/12/2026."
+direct_answer: "No comparativo Shimano vs Scott com BOA no Brasil (preços conferidos em 20/12/2026), a Scott entrega ótimo custo-benefício em rigidez/BOA Li2 (Comp BOA R$ 817, Crus-r R$ 1.099, Team 2027 R$ 1.149 e Road RC R$ 2.199), enquanto a Shimano cobre da entrada ao topo S-Phyre (XC300 R$ 929, XC903 R$ 3.499, RC302 R$ 1.099 e RC810/RC910 2027). No MTB use SPD (2 furos); na estrada, SPD-SL (3 furos)."
 faq:
+  - question: "No Brasil, vale mais escolher sapatilha Shimano ou Scott com sistema BOA?"
+    answer: "Depende da prioridade e da modalidade. Em MTB/gravel, a Scott Comp BOA (R$ 817, rigidez 6) e a Team BOA 2027 (R$ 1.149, BOA Li2 e rigidez 8) se destacam no custo-benefício por recurso técnico, enquanto a Shimano oferece ampla escala da XC300 (R$ 929) à XC903 S-Phyre (R$ 3.499). Na estrada (SPD-SL), a Shimano RC302 (R$ 1.099) abre a linha e as RC810/RC910 2027 lideram com BOA Li2, enquanto a Scott Road RC (R$ 2.199) entrega rigidez 10."
   - question: "Qual é a diferença entre sapatilha de MTB (SPD) e de estrada (SPD-SL)?"
     answer: "Sapatilhas de MTB e gravel usam fixação SPD de 2 parafusos e solado cravado para caminhar em terra ou cascalho. Sapatilhas de estrada usam padrão SPD-SL de 3 parafusos com sola lisa e rígida para maior área de apoio e transferência de potência no pedal."
   - question: "O que muda do botão BOA L6 para o BOA Li2?"
