@@ -61,6 +61,7 @@
 Consulte sempre [docs/padrao-editorial-visual-hd.md](padrao-editorial-visual-hd.md):
 - **Imagens 100% HD oficiais da `thebikershop.com.br`** (mínimo `800×800 px`, preferência `-1024-1024.webp`; Lanczos3 + WebP `90/88/86` sobre fundo branco `#ffffff`).
 - **Contraste WCAG AA+ e zero links azuis:** botões vermelhos com texto `#ffffff` (`.post-content a:not(.btn)`) e links editoriais em `#990000`.
+- **Regra permanente do painel de métricas (22/12/2026):** **toda vez** que formos atualizar o painel de métricas (`painel-seo-marcus`), rodar **obrigatoriamente** as buscas com IA (prompts simples e naturais, como um humano escreveria) para comprovar e atualizar onde `blog.thebiker.com.br` está aparecendo/sendo citado.
 - **Autoria:** manter sempre `author: "Equipe TheBiker"`.
 - **Validação obrigatória antes de todo push:**
   ```bash
