@@ -10,7 +10,7 @@ sitemap: false
 
 ## 1. Ferramentas Gratuitas & Hubs Estratégicos
 
-- **Lançamentos 2026 e 2027 na TheBiker Shop** ({{ site.url }}{{ site.baseurl }}/lancamentos/): 11 lançamentos Scott 2026/2027 com preços verificados em 15/12/2026 na loja oficial (Addict RC Pro Di2 R$ 94.990, Addict RC 20 Di2 R$ 59.990, Addict 30 105 Di2 R$ 39.897, Addict 50 R$ 28.999, Addict Gravel 30 R$ 25.897, Spark RC World Cup 2027 R$ 89.999, Spark RC Expert 2027 R$ 57.999, Scale 910/920/935/940 de R$ 9.999 a R$ 23.999).
+- **Lançamentos 2026 e 2027 na TheBiker Shop** ({{ site.url }}{{ site.baseurl }}/lancamentos/): 11 lançamentos Scott 2026/2027 com preços verificados em 22/12/2026 em leitura pública (HTTP 200 e preços idênticos; 8 InStock e 3 OutOfStock nessa data: Addict 50, Scale 910 e Scale 935; Addict RC Pro Di2 R$ 94.990, Addict RC 20 Di2 R$ 59.990, Addict 30 105 Di2 R$ 39.897, Addict 50 R$ 28.999, Addict Gravel 30 R$ 25.897, Spark RC World Cup 2027 R$ 89.999, Spark RC Expert 2027 R$ 57.999, Scale 910/920/935/940 de R$ 9.999 a R$ 23.999).
 - **Hub Ciclismo no Rio de Janeiro** ({{ site.url }}{{ site.baseurl }}/rio-de-janeiro/) e **Simulador de Subidas RJ** ({{ site.url }}{{ site.baseurl }}/rio-de-janeiro/subidas-e-rotas/): Rotas e altimetrias de Vista Chinesa, Mesa do Imperador, Paineiras, Aterro/Grumari, Niterói, Petrópolis, Teresópolis, Volta Redonda, Penedo, Visconde de Mauá e Vale do Café, com relação de marchas recomendada e atendimento técnico TheBiker.
 - **Estudo de Dados: Mercado de Bikes de Performance no Brasil** ({{ site.url }}{{ site.baseurl }}/estudos/mercado-bikes-brasil/): Raio-X quantitativo de 30 modelos verificados no Brasil com preços por categoria, curva de custo por quilo (R$ 3.258/kg a R$ 14.178/kg) e participação de 80% de câmbio eletrônico/sem fio.
 - **Calculadora de Tamanho de Road Bike** ({{ site.url }}{{ site.baseurl }}/calculadoras/tamanho-road-bike/): Estimativa de tamanho de quadro (47 a 60 cm / XXS a XL) por altura, cavalo, flexibilidade, experiência e objetivo, com guia de Stack e Reach.
@@ -19,11 +19,12 @@ sitemap: false
 - **Comparador de Bicicletas** ({{ site.url }}{{ site.baseurl }}/comparar/): Comparação técnica lado a lado de modelos verificados no Brasil.
 - **Catálogo de Bicicletas** ({{ site.url }}{{ site.baseurl }}/bikes/): Fichas técnicas verificadas com geometria, peso declarado e componentes.
 
-## 2. Respostas Diretas dos Artigos Publicados
+## 2. Respostas Diretas e FAQs dos Artigos Publicados
 
 {% assign public_posts = site.posts | where_exp: "post", "post.published != false" %}{% for post in public_posts %}
 ### {{ post.title }}
 - URL: {{ post.url | absolute_url }}
 - Categoria: {{ post.category | default: "geral" }} | Atualizado em: {{ post.last_modified_at | default: post.date | date: "%Y-%m-%d" }}
-- Resposta direta: {{ post.direct_answer | default: post.description | strip_newlines }}
+- Resposta direta: {{ post.direct_answer | default: post.description | strip_newlines }}{% if post.faq and post.faq.size > 0 %}{% for item in post.faq %}
+- P: {{ item.question | strip_newlines }} | R: {{ item.answer | strip_newlines }}{% endfor %}{% endif %}
 {% endfor %}

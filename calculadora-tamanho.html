@@ -3,6 +3,7 @@ layout: default
 title: "Calculadora de Tamanho de Road Bike por Altura e Cavalo"
 description: "Descubra o tamanho exato do quadro da sua road bike com altura, cavalo, flexibilidade e objetivo. Inclui tabela de medidas, stack/reach e guia de bike fit."
 permalink: /calculadoras/tamanho-road-bike/
+last_modified_at: 2026-12-22
 ---
 
 <section class="page-header">
@@ -108,3 +109,18 @@ permalink: /calculadoras/tamanho-road-bike/
 
 <script src="{{ site.baseurl }}/assets/js/calculator-core.js"></script>
 <script src="{{ site.baseurl }}/assets/js/size-calculator.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Tamanho de Road Bike — TheBiker Blog",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+  "publisher": { "@id": {{ site.url | append: site.baseurl | append: '/#organization' | jsonify }} }
+}
+</script>

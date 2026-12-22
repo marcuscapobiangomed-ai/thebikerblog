@@ -20,6 +20,15 @@
         "addressCountry": {{ site.organization.country | default: 'BR' | jsonify }}
       },
       "areaServed": {{ site.organization.area_served | jsonify }},
+      "knowsAbout": [
+        "Ciclismo de estrada",
+        "Mountain bike",
+        "Gravel",
+        "Bicicletas Scott",
+        "Componentes Shimano e SRAM",
+        "Ciclocomputadores, radares e faróis Garmin Varia",
+        "Rotas e subidas de ciclismo no Rio de Janeiro"
+      ],
       "sameAs": {{ site.organization.same_as | default: site.social.links | jsonify }}
     },
     {
