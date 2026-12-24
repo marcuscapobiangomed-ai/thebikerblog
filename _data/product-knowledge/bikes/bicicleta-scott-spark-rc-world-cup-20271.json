@@ -18,7 +18,7 @@
       "id": "manufacturer-bicicleta-scott-spark-rc-world-cup-20271",
       "name": "Scott — página oficial do modelo",
       "type": "manufacturer",
-      "url": "https://www.scott-sports.com/global/en/product/scott-spark-rc-world-cup-bike",
+      "url": "https://www.scott-sports.com/pt/pt/product/scott-spark-rc-world-cup-bike?article=4275448086012&category=bike-bikes-mtb-cross-country-spark-rc",
       "accessedAt": "2026-08-04"
     }
   ],
@@ -69,7 +69,7 @@
       "qualifier": null
     },
     "identity.officialUrl": {
-      "value": "https://www.scott-sports.com/global/en/product/scott-spark-rc-world-cup-bike",
+      "value": "https://www.scott-sports.com/pt/pt/product/scott-spark-rc-world-cup-bike?article=4275448086012&category=bike-bikes-mtb-cross-country-spark-rc",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -80,7 +80,7 @@
       "qualifier": null
     },
     "identity.manufacturerModelCode": {
-      "value": "290103",
+      "value": "4275448086012",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -88,7 +88,7 @@
       ],
       "observedAt": "2026-08-04",
       "market": "BR",
-      "qualifier": null
+      "qualifier": "Referência global/artigo do fabricante; não presumir como SKU brasileiro"
     },
     "identity.sizes": {
       "value": [
@@ -107,7 +107,7 @@
       "qualifier": null
     },
     "frame.material": {
-      "value": "Spark RC Carbon HMX",
+      "value": "Spark RC HMF Carbon Gen5",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -151,7 +151,7 @@
       "qualifier": null
     },
     "suspension.fork": {
-      "value": "RockShox SID Select+ RL3 Air",
+      "value": "RockShox SID Ultimate Flight Attendant",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -162,7 +162,7 @@
       "qualifier": null
     },
     "suspension.rearShock": {
-      "value": "RockShox NUDE 5 RL3 Trunnion",
+      "value": "RockShox SIDLuxe Ultimate Flight Attendant, 190x45mm",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -173,7 +173,7 @@
       "qualifier": null
     },
     "drivetrain.rearDerailleur": {
-      "value": "SRAM X01 Eagle AXS",
+      "value": "SRAM X0 Eagle AXS Transmission",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -206,7 +206,7 @@
       "qualifier": null
     },
     "drivetrain.crankset": {
-      "value": "SRAM X01 DUB Eagle Carbon, 32T",
+      "value": "SRAM X0 Eagle Transmission c/ Spindle Powermeter, 34T",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -217,7 +217,7 @@
       "qualifier": null
     },
     "drivetrain.cassette": {
-      "value": "SRAM X01 XG1295, 10-52T",
+      "value": "SRAM X0 Eagle Transmission XS-1295, 10-52T",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -228,7 +228,7 @@
       "qualifier": null
     },
     "brakes.calipers": {
-      "value": "SRAM Level TLM Disc",
+      "value": "SRAM Motive Silver 4-piston",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -239,7 +239,7 @@
       "qualifier": null
     },
     "brakes.rotors": {
-      "value": "SRAM HS2 180 mm dianteiro / 160 mm traseiro",
+      "value": "SRAM CL Centerline 180 mm dianteiro / 160 mm traseiro",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -250,7 +250,7 @@
       "qualifier": null
     },
     "wheels.wheelset": {
-      "value": "Syncros Silverton 1.0-30, aro de carbono tubeless ready",
+      "value": "Syncros Silverton CF2, carbono 30 mm, 24H, XD Driver",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -261,7 +261,7 @@
       "qualifier": null
     },
     "tires": {
-      "value": "Maxxis Rekon Race 29x2.4, 120 TPI, tubeless ready, EXO",
+      "value": "Maxxis Aspen 29x2.4\" Race Edition, 120TPI tubeless ready",
       "unit": null,
       "status": "confirmed",
       "sourceIds": [
@@ -280,11 +280,11 @@
       ],
       "observedAt": "2026-08-04",
       "market": "BR",
-      "qualifier": "Configuração tubeless declarada pelo fabricante"
+      "qualifier": "Peso aproximado informado pela loja (tubeless, sem Save the Day kit)"
     },
-    "limits.maxSystemWeight": {
-      "value": 128,
-      "unit": "kg",
+    "identity.color": {
+      "value": "Cumulus White / Carbon Black",
+      "unit": null,
       "status": "confirmed",
       "sourceIds": [
         "manufacturer-bicicleta-scott-spark-rc-world-cup-20271"

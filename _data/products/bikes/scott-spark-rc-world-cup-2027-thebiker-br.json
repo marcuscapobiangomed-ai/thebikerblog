@@ -7,7 +7,7 @@
   "modelYear": 2027,
   "market": "BR",
   "category": "mtb-cross-country",
-  "officialUrl": "https://www.scott-sports.com/global/en/product/scott-spark-rc-world-cup-bike",
+  "officialUrl": "https://www.scott-sports.com/pt/pt/product/scott-spark-rc-world-cup-bike?article=4275448086012&category=bike-bikes-mtb-cross-country-spark-rc",
   "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-world-cup-20271/",
   "image": "/assets/img/products/comparator/scott-spark-rc-world-cup-2027.webp",
   "portfolioStatus": "verified",
@@ -15,41 +15,41 @@
   "theBikerPrice": 89999,
   "frame": {
     "material": "carbon",
-    "technology": "Spark RC Carbon HMX"
+    "technology": "Spark RC HMF Carbon Gen5 (BSA BB, UDH, 12x148mm, 55mm chainline)"
   },
   "fork": {
-    "model": "RockShox SID Ultimate Flight Attendant"
+    "model": "RockShox SID Ultimate Flight Attendant (120 mm, 15x110 mm Maxle Stealth)"
   },
   "drivetrain": {
     "brand": "SRAM",
-    "groupset": "X01 Eagle AXS",
+    "groupset": "X0 Eagle AXS Transmission (c/ Spindle Powermeter 34T, XS-1295 10-52T)",
     "speeds": 12,
     "shifting": "wireless"
   },
   "brakes": {
     "type": "hydraulic-disc",
     "brand": "SRAM",
-    "model": "Level TLM"
+    "model": "Motive Silver 4-piston (discos CL Centerline 180/160 mm)"
   },
   "wheels": {
     "brand": "Syncros",
-    "model": "Silverton 1.0S"
+    "model": "Silverton CF2 (carbono 30 mm, 24H, XD Driver)"
   },
   "tires": {
     "brand": "Maxxis",
-    "model": "Aspen",
+    "model": "Aspen 29x2.4\" Race Edition, 120TPI",
     "tubelessReady": true
   },
   "declaredWeight": {
     "valueKg": 10.9,
     "approximate": true,
-    "size": "não informado",
-    "sourceId": "manufacturer-bicicleta-scott-spark-rc-world-cup-20271"
+    "size": "não informado (tubeless, sem Save the Day kit)",
+    "sourceId": "thebiker-bicicleta-scott-spark-rc-world-cup-20271"
   },
   "knowledgeRecord": "_data/product-knowledge/bikes/bicicleta-scott-spark-rc-world-cup-20271.json",
   "testedByTheBikerBlog": false,
   "createdAt": "2026-08-05",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-23",
   "reviewStatus": "verified",
   "sourceId": "thebiker-bicicleta-scott-spark-rc-world-cup-20271"
 }

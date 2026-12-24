@@ -29,14 +29,15 @@ const specs = {
     'weight.approximate': [11.8, 'kg', 'approximate', 'Configuração tubeless declarada pelo fabricante'], 'limits.maxSystemWeight': [130, 'kg']
   },
   'bicicleta-scott-spark-rc-world-cup-20271': {
-    'identity.manufacturerModelCode': ['290103', null], 'identity.sizes': [['S', 'M', 'L', 'XL'], null],
-    'frame.material': ['Spark RC Carbon HMX', null], 'frame.rearAxle': ['12x148', 'mm'], 'suspension.frontTravel': [120, 'mm'], 'suspension.rearTravel': [120, 'mm'],
-    'suspension.fork': ['RockShox SID Select+ RL3 Air', null], 'suspension.rearShock': ['RockShox NUDE 5 RL3 Trunnion', null],
-    'drivetrain.rearDerailleur': ['SRAM X01 Eagle AXS', null], 'drivetrain.speeds': [12, 'velocidades'], 'drivetrain.shifting': ['wireless electronic', null],
-    'drivetrain.crankset': ['SRAM X01 DUB Eagle Carbon, 32T', null], 'drivetrain.cassette': ['SRAM X01 XG1295, 10-52T', null],
-    'brakes.calipers': ['SRAM Level TLM Disc', null], 'brakes.rotors': ['SRAM HS2 180 mm dianteiro / 160 mm traseiro', null],
-    'wheels.wheelset': ['Syncros Silverton 1.0-30, aro de carbono tubeless ready', null], 'tires': ['Maxxis Rekon Race 29x2.4, 120 TPI, tubeless ready, EXO', null],
-    'weight.approximate': [10.9, 'kg', 'approximate', 'Configuração tubeless declarada pelo fabricante'], 'limits.maxSystemWeight': [128, 'kg']
+    'identity.manufacturerModelCode': ['4275448086012', null, 'confirmed', 'Referência global/artigo do fabricante; não presumir como SKU brasileiro'],
+    'identity.color': ['Cumulus White / Carbon Black', null], 'identity.sizes': [['S', 'M', 'L', 'XL'], null],
+    'frame.material': ['Spark RC HMF Carbon Gen5', null], 'frame.rearAxle': ['12x148', 'mm'], 'suspension.frontTravel': [120, 'mm'], 'suspension.rearTravel': [120, 'mm'],
+    'suspension.fork': ['RockShox SID Ultimate Flight Attendant', null], 'suspension.rearShock': ['RockShox SIDLuxe Ultimate Flight Attendant, 190x45mm', null],
+    'drivetrain.rearDerailleur': ['SRAM X0 Eagle AXS Transmission', null], 'drivetrain.speeds': [12, 'velocidades'], 'drivetrain.shifting': ['wireless electronic', null],
+    'drivetrain.crankset': ['SRAM X0 Eagle Transmission c/ Spindle Powermeter, 34T', null], 'drivetrain.cassette': ['SRAM X0 Eagle Transmission XS-1295, 10-52T', null],
+    'brakes.calipers': ['SRAM Motive Silver 4-piston', null], 'brakes.rotors': ['SRAM CL Centerline 180 mm dianteiro / 160 mm traseiro', null],
+    'wheels.wheelset': ['Syncros Silverton CF2, carbono 30 mm, 24H, XD Driver', null], 'tires': ['Maxxis Aspen 29x2.4" Race Edition, 120TPI tubeless ready', null],
+    'weight.approximate': [10.9, 'kg', 'approximate', 'Peso aproximado informado pela loja (tubeless, sem Save the Day kit)']
   }
 }
 
