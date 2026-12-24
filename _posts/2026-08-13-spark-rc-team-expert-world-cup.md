@@ -107,7 +107,7 @@ Na transmissão, a Team usa **SRAM S1000 Eagle AXS Transmission**, sistema eletr
 
 ## Spark RC World Cup: quadro HMF Gen5, Flight Attendant e SRAM X0 Eagle AXS Transmission
 
-Na montagem anunciada pela TheBiker Shop (cor **Cumulus White / Carbon Black**, tamanhos **S, M, L e XL**; referência global do fabricante **4275448086012**, sem presumir como SKU brasileiro — o SKU local deve ser conferido na caixa ou nota fiscal), a Scott Spark RC World Cup 2027 usa quadro **Spark RC HMF Carbon Gen5**. A plataforma HMF Gen5 aparece também na Expert, mas a World Cup se diferencia pelo conjunto de suspensão eletrônica, transmissão, freios e rodas de carbono.
+Na montagem anunciada pela TheBiker Shop (cor **Cumulus White / Carbon Black**, tamanhos **S, M, L e XL**; referência global do fabricante **4275448086012**, sem presumir como SKU brasileiro — o SKU local deve ser conferido na caixa ou nota fiscal), a Scott Spark RC World Cup 2027 usa quadro **Spark RC HMF Carbon Gen5**. A plataforma HMF Gen5 aparece também na Expert, mas a World Cup se diferencia pelo conjunto de suspensão eletrônica, transmissão, freios e <a href="https://thebikershop.com.br/componentes/rodas-para-ciclismo/rodas-road/" class="thebiker-product-link" target="_blank" rel="noopener">rodas de carbono</a>.
 
 O curso continua em **120 mm na dianteira e 120 mm na traseira**, com sistema eletrônico automático **RockShox Flight Attendant**: garfo **RockShox SID Ultimate Flight Attendant** e amortecedor traseiro **RockShox SIDLuxe Ultimate Flight Attendant (190x45 mm)**.
 
@@ -134,7 +134,7 @@ A tabela mostra três montagens com a mesma medida de curso, mas com diferenças
 
 ## O que considerar antes de comparar as três versões
 
-Para escolher entre as três, compare primeiro o conjunto completo, não apenas o nome Spark RC. A Expert combina HMF Carbon Gen5, Fox Factory, Shimano XT Di2 e freios Deore de quatro pistões. A Team usa quadro HMF, RockShox, SRAM S1000 Eagle AXS Transmission e freios DB6. A World Cup adota quadro HMF Carbon Gen5, suspensão eletrônica RockShox Flight Attendant, SRAM X0 Eagle AXS Transmission com medidor de potência e freios SRAM Motive Silver de quatro pistões.
+Para escolher entre as três, compare primeiro o conjunto completo, não apenas o nome Spark RC. A Expert combina HMF Carbon Gen5, Fox Factory, Shimano XT Di2 e freios Deore de quatro pistões. A Team usa quadro HMF, RockShox, SRAM S1000 Eagle AXS Transmission e freios DB6. A World Cup adota quadro HMF Carbon Gen5, suspensão eletrônica RockShox Flight Attendant, SRAM X0 Eagle AXS Transmission com <a href="https://thebikershop.com.br/componentes/medidor-de-potencia/" class="thebiker-product-link" target="_blank" rel="noopener">medidor de potência</a> e freios SRAM Motive Silver de quatro pistões.
 
 O tamanho correto continua sendo decisivo porque as três compartilham a proposta de cross-country e 120 mm de curso, mas a posição precisa se ajustar ao ciclista. Antes da compra, confira a disponibilidade da medida adequada e a montagem efetivamente incluída na unidade anunciada. Depois de definir o tamanho, o <a href="{{ site.baseurl }}/2026/08/sag-spark-rc-ajuste-preciso/">guia de ajuste de sag da Spark RC</a> ajuda a calibrar a suspensão para o peso e o estilo de pedalada do ciclista.
 
