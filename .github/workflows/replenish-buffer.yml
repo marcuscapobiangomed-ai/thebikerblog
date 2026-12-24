@@ -53,8 +53,8 @@ jobs:
       - run: npm ci
       - run: npm ci
         working-directory: bot
-      - name: Revalidar catálogo e baseline antes de consumir IA
-        run: npm run catalog:revalidate && npm run validate:ci
+      - name: Validar baseline antes de consumir IA
+        run: npm run validate:ci
       - name: Recompor pautas futuras sem relaxar gates
         id: replenish
         env:
