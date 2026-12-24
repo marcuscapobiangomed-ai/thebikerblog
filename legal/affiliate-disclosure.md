@@ -1,13 +1,11 @@
 ---
-layout: default
+layout: legal
 title: "Transparência comercial e afiliados"
 description: "Como o TheBiker Blog identifica relações comerciais, links de afiliados e possíveis conflitos de interesse."
 permalink: /legal/affiliate-disclosure/
 robots: noindex,follow
 sitemap: false
 ---
-
-# Divulgação de Afiliados — TheBikerBlog
 
 ## Política
 O TheBikerBlog participa de programas de afiliados. Quando um usuário clica em um link de afiliado e realiza uma compra, podemos receber uma comissão.

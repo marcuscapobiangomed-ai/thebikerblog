@@ -27,11 +27,31 @@ layout: default
           <h1 class="product-title">{{ page.brand }} {{ page.model }}</h1>
           <span class="product-year">{{ page.modelYear }}</span>
           {% if page.category %}
+          {% case page.category %}
+            {% when 'road-race' %}{% assign cat_label = 'Estrada Race' %}
+            {% when 'road-endurance' %}{% assign cat_label = 'Estrada Endurance' %}
+            {% when 'road-aero' %}{% assign cat_label = 'Estrada Aero' %}
+            {% when 'road-entry' %}{% assign cat_label = 'Estrada Entrada' %}
+            {% when 'road-allround' %}{% assign cat_label = 'Estrada All-Round' %}
+            {% when 'road-climbing' %}{% assign cat_label = 'Estrada Escalada' %}
+            {% when 'mtb-cross-country' %}{% assign cat_label = 'MTB Cross-Country' %}
+            {% when 'mtb-trail' %}{% assign cat_label = 'MTB Trail' %}
+            {% when 'gravel' %}{% assign cat_label = 'Gravel' %}
+            {% when 'triathlon' %}{% assign cat_label = 'Triathlon / Contra-relógio' %}
+            {% when 'e-mtb' %}{% assign cat_label = 'E-MTB' %}
+            {% else %}{% assign cat_label = page.category | replace: '-', ' ' | capitalize %}
+          {% endcase %}
           <span class="hero-label" style="margin-top:10px;display:inline-block;">
-            {{ page.category | replace: '-', ' ' | capitalize }}
+            {{ cat_label }}
           </span>
           {% endif %}
         </div>
+
+        {% if page.image and page.image != '/assets/img/logo.svg' %}
+        <div class="product-hero-media">
+          <img src="{{ site.baseurl }}{{ page.image }}" alt="{{ page.image_alt | default: page.title | escape }}" width="800" height="533" loading="eager" decoding="async">
+        </div>
+        {% endif %}
 
         {% include product-specs.html product_id=product_id %}
         {% include affiliate-links.html product_id=product_id %}

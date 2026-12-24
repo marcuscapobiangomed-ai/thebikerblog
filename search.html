@@ -22,6 +22,18 @@ sitemap: false
 
       <p id="search-status" role="status" aria-live="polite" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Carregando artigos...</p>
 
+      <div id="search-suggestions" class="search-suggestions" aria-label="Sugestões rápidas de busca">
+        <span class="search-suggestions-label">Buscas frequentes</span>
+        <div class="search-suggestions-list">
+          <a href="{{ site.baseurl }}/search/?q=Scott+Addict" class="tag">Scott Addict</a>
+          <a href="{{ site.baseurl }}/search/?q=Spark+RC" class="tag">Spark RC</a>
+          <a href="{{ site.baseurl }}/search/?q=Shimano+105+Di2" class="tag">Shimano 105 Di2</a>
+          <a href="{{ site.baseurl }}/search/?q=Pneus" class="tag">Pneus</a>
+          <a href="{{ site.baseurl }}/search/?q=Garmin" class="tag">Garmin</a>
+          <a href="{{ site.baseurl }}/search/?q=Rio+de+Janeiro" class="tag">Rio de Janeiro</a>
+        </div>
+      </div>
+
       <div id="search-results" class="news-list">
         <!-- Resultados inseridos via JS -->
       </div>

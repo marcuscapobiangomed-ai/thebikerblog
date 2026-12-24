@@ -1,6 +1,6 @@
 # Handoff & Plano de Continuidade — TheBiker Blog (Top 1 Brasil & RJ)
 
-**Última atualização:** 22/12/2026  
+**Última atualização:** 24/12/2026  
 **Objetivo:** Levar o **TheBiker Blog** (`https://blog.thebiker.com.br/`) ao **Top 1 do Brasil e do Rio de Janeiro** no Google, Bing e assistentes de IA (ChatGPT, Perplexity, Gemini, Copilot), mantendo **foco total no blog (zero alterações na loja `thebikershop.com.br`)** e cobrindo produtos reais e lançamentos 2026/2027.
 
 ---
@@ -10,7 +10,7 @@
 - **Blog principal:** `marcuscapobiangomed-ai/thebikerblog` (`branch main`, HEAD anterior a este commit: `61c8ac45`)
   - URL: `https://blog.thebiker.com.br/`
   - Loja oficial: `https://thebikershop.com.br/` (Volta Redonda, RJ — envio para todo o Brasil)
-- **Painel SEO do Marcus (executivo e compartilhável, `noindex,nofollow`):** `marcuscapobiangomed-ai/painel-seo-marcus` (`branch main`, atualizado em 21/12/2026)
+- **Painel SEO do Marcus (executivo e compartilhável, `noindex,nofollow`):** `marcuscapobiangomed-ai/painel-seo-marcus` (`branch main`, atualizado em 24/12/2026)
   - URL ao vivo: `https://marcuscapobiangomed-ai.github.io/painel-seo-marcus/`
   - Uso: visão executiva limpa com `Antes → Agora`, resumo semanal e área técnica recolhida no rodapé.
 - **Painel SEO da Aline (separado):** `marcuscapobiangomed-ai/painel-seo-aline` (`branch main`, HEAD: `0e92fcc`)
@@ -29,9 +29,17 @@
 
 ---
 
-## 3. Onde paramos (Resumo de Resultados — corte 22/12/2026)
+## 3. Onde paramos (Resumo de Resultados — corte 24/12/2026)
 
-- **Artigos publicados:** **31 artigos ativos** (100% com `author: "Equipe TheBiker"`, fotos oficiais em HD da loja, `direct_answer`, FAQs estruturadas e zero marcas concorrentes fora de cobertura).
+- **Artigos publicados:** **32 artigos ativos** (100% com `author: "Equipe TheBiker"`, fotos oficiais em HD da loja, `direct_answer`, FAQs estruturadas e zero marcas concorrentes fora de cobertura — incluindo `2026-12-23-como-conferir-configuracao-exata-bike-antes-de-comprar`).
+- **Entregas de 24/12/2026 (Identidade Oficial + Auditoria Visual 20/20 + Rodapé Compacto — loja intocada):**
+  1. **Logo e favicon 100% alinhados à loja oficial (`thebikershop.com.br`):** preservado o wordmark oficial (`the` fino + `biker` bold + linha horizontal) adaptado para **`B L O G`** sem caixa vermelha (`the-biker-blog-logo-light.png` no cabeçalho `#9d2336` e menu mobile; `the-biker-blog-logo.png` no rodapé e JSON-LD; SVGs espelhados atualizados) + favicon oficial `tb` vermelho com traço preto (`favicon.png` + `logo.svg`).
+  2. **Redesign editorial de `/sobre/`:** hero vinho/carbono com foto de serra, grade 2×2 de compromissos, faixa regional RJ/Brasil, painel de contato direto e CTA institucional.
+  3. **Auditoria visual completa (20 rotas públicas em Chrome real) e correções das 3 ondas (P0/P1/P2):**
+     - *P0:* recompostas `hero-1600.webp`, `hero-800.webp` e `card-640.webp` da Spark RC World Cup 2027 sobre fundo `#FFFFFF` puro (sem quadrado preto); criado `_layouts/legal.html` editorial aplicado às 7 páginas `legal/*.md`.
+     - *P1:* `.page-header` unificado no gradiente vinho/carbono em 12+ páginas (`style.css?v=16`), hero mobile ajustado para não cortar `CONHECIMENTO`, categorias desduplicadas em `_includes/sidebar.html` e `categorias.md` (6 grupos canônicos), checkbox `Piso molhado` corrigido em `/calculadoras/pressao-pneus/`, botão mobile `FILTRAR MODELOS` com chevron em `/comparar/` e dica visual de scroll horizontal em tabelas mobile.
+     - *P2:* foto oficial principal + tradução PT-BR nas 60 fichas de bike (`_layouts/product/bike.html` + `_includes/product-specs.html`), pills editoriais em `.catalog-spec-tag`, newsletter com Bootstrap Icons e feedback inline (sem emojis/`alert()`), atalhos rápidos em `/search/` e **rodapé compacto** (3 colunas no desktop, 2 colunas lado a lado no mobile e barra legal horizontal).
+  4. **Checagem de buscas reais em IA (24/12/2026 — regra permanente):** Google/Vertex web grounding (5 prompts humanos): **`2/5`** citando `blog.thebiker.com.br` como fonte primária `[1]` (`Scott Addict RC Pro vs RC 20 Di2 2026` — fonte única `[1]` — e `calculadora tamanho bike estrada altura cavalo` — fonte `[1]`); artigo novo de 23/12 (`Spark RC World Cup`) ainda em indexação. Perplexity (`4/5`) e ChatGPT (`1/5`) mantêm o corte verificado em 22/12/2026.
 - **Entregas de 22/12/2026 (foco exclusivo no blog — loja intocada):**
   1. **Correção factual do Garmin Varia UT800 (`cdec1d0a`):** substituída a informação incorreta de `até 4 horas no modo máximo` pelas autonomias nominais oficiais do [manual Garmin Varia UT800 (PT-BR)](https://www8.garmin.com/manuals/webhelp/variaut/PT-BR/GUID-2623BAA1-3BE7-46E0-850A-B9886C07FD15.html) (fixos: 800 lm até 1h30, 400 lm até 3 h, 200 lm até 6 h; flash: 100–300 lm até 6 h, 700 lm até 25 h), com `last_modified_at: 2026-12-22` e fonte oficial incluída. Deploy `51086690540` verde e verificado ao vivo (`HTTP 200`).
   2. **Novo guia técnico (`61c8ac45`):** `autonomia-farol-bike-trajeto-real` (*Como escolher a autonomia de um farol de bike para o trajeto real*), com cenários urbano, longo e noturno, fórmula de margem de bateria, separação fixo vs flash, aviso de autonomia nominal, imagem oficial HD (`1024×630` + manifesto v2) e links para o manual Garmin e o comparativo existente sem duplicação. Deploy `51088036810` verde e verificado ao vivo (`HTTP 200`, `hero-1600.webp` e `sitemap.xml`).

@@ -5,12 +5,52 @@
   <h3>Ficha Técnica — {{ product.brand }} {{ product.model }} ({{ product.modelYear }})</h3>
   <table class="specs-table">
     <tbody>
-      <tr><td class="spec-label">Categoria</td><td>{{ product.category | replace: '-', ' ' | capitalize }}</td></tr>
-      <tr><td class="spec-label">Quadro</td><td>{{ product.frame.material | capitalize }} — {{ product.frame.technology }}</td></tr>
-      <tr><td class="spec-label">Garfo</td><td>{{ product.fork.material | capitalize }} — {{ product.fork.model }}</td></tr>
+      {% case product.category %}
+        {% when 'road-race' %}{% assign spec_cat = 'Estrada Race' %}
+        {% when 'road-endurance' %}{% assign spec_cat = 'Estrada Endurance' %}
+        {% when 'road-aero' %}{% assign spec_cat = 'Estrada Aero' %}
+        {% when 'road-entry' %}{% assign spec_cat = 'Estrada Entrada' %}
+        {% when 'road-allround' %}{% assign spec_cat = 'Estrada All-Round' %}
+        {% when 'road-climbing' %}{% assign spec_cat = 'Estrada Escalada' %}
+        {% when 'mtb-cross-country' %}{% assign spec_cat = 'MTB Cross-Country' %}
+        {% when 'mtb-trail' %}{% assign spec_cat = 'MTB Trail' %}
+        {% when 'gravel' %}{% assign spec_cat = 'Gravel' %}
+        {% when 'triathlon' %}{% assign spec_cat = 'Triathlon / Contra-relógio' %}
+        {% when 'e-mtb' %}{% assign spec_cat = 'E-MTB' %}
+        {% else %}{% assign spec_cat = product.category | replace: '-', ' ' | capitalize %}
+      {% endcase %}
+      {% case product.frame.material %}
+        {% when 'carbon' %}{% assign frame_mat = 'Carbono' %}
+        {% when 'aluminum', 'aluminium' %}{% assign frame_mat = 'Alumínio' %}
+        {% when 'steel' %}{% assign frame_mat = 'Aço' %}
+        {% when 'titanium' %}{% assign frame_mat = 'Titânio' %}
+        {% else %}{% assign frame_mat = product.frame.material | capitalize %}
+      {% endcase %}
+      {% case product.fork.material %}
+        {% when 'carbon' %}{% assign fork_mat = 'Carbono' %}
+        {% when 'aluminum', 'aluminium' %}{% assign fork_mat = 'Alumínio' %}
+        {% when 'steel' %}{% assign fork_mat = 'Aço' %}
+        {% when 'titanium' %}{% assign fork_mat = 'Titânio' %}
+        {% else %}{% assign fork_mat = product.fork.material | capitalize %}
+      {% endcase %}
+      {% case product.drivetrain.shifting %}
+        {% when 'electronic' %}{% assign shifting_label = 'Eletrônica' %}
+        {% when 'mechanical' %}{% assign shifting_label = 'Mecânica' %}
+        {% when 'wireless' %}{% assign shifting_label = 'Eletrônica sem fio' %}
+        {% else %}{% assign shifting_label = product.drivetrain.shifting | capitalize %}
+      {% endcase %}
+      {% case product.brakes.type %}
+        {% when 'hydraulic-disc' %}{% assign brake_type = 'disco hidráulico' %}
+        {% when 'mechanical-disc' %}{% assign brake_type = 'disco mecânico' %}
+        {% when 'rim' %}{% assign brake_type = 'ferradura' %}
+        {% else %}{% assign brake_type = product.brakes.type | replace: '-', ' ' %}
+      {% endcase %}
+      <tr><td class="spec-label">Categoria</td><td>{{ spec_cat }}</td></tr>
+      <tr><td class="spec-label">Quadro</td><td>{{ frame_mat }} — {{ product.frame.technology }}</td></tr>
+      <tr><td class="spec-label">Garfo</td><td>{{ fork_mat }} — {{ product.fork.model }}</td></tr>
       <tr><td class="spec-label">Grupo</td><td>{{ product.drivetrain.brand }} {{ product.drivetrain.groupset }} ({{ product.drivetrain.speeds }}v)</td></tr>
-      <tr><td class="spec-label">Transmissão</td><td>{{ product.drivetrain.shifting | capitalize }}</td></tr>
-      <tr><td class="spec-label">Freios</td><td>{{ product.brakes.brand }} {{ product.brakes.model }} ({{ product.brakes.type | replace: '-', ' ' }})</td></tr>
+      <tr><td class="spec-label">Transmissão</td><td>{{ shifting_label }}</td></tr>
+      <tr><td class="spec-label">Freios</td><td>{{ product.brakes.brand }} {{ product.brakes.model }} ({{ brake_type }})</td></tr>
       <tr><td class="spec-label">Rodas</td><td>{{ product.wheels.brand }} {{ product.wheels.model }}</td></tr>
       <tr><td class="spec-label">Pneus</td><td>{{ product.tires.brand }} {{ product.tires.model }} ({{ product.tires.widthMm }}mm)</td></tr>
       {% if product.declaredWeight %}

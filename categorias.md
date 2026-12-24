@@ -14,30 +14,26 @@ redirect_from:
       <h1 class="page-title">Categorias</h1>
       <div class="page-title-underline"></div>
 
-      {% assign published_posts = site.posts | where_exp: "p", "p.status != 'draft'" %}
-      {% assign all_categories = published_posts | map: "category" | compact | uniq | sort %}
-      {% for category in all_categories %}
-        {% case category %}
-          {% when "reviews" %}
-            {% assign category_label = "Reviews" %}
-          {% when "comparativo", "comparativos" %}
-            {% assign category_label = "Comparativos" %}
-          {% when "guia-de-compra", "guias-de-compra" %}
-            {% assign category_label = "Guias de Compra" %}
-          {% when "guia-tecnico", "guias-tecnicos" %}
-            {% assign category_label = "Guias Técnicos" %}
-          {% when "guia-turistico" %}
-            {% assign category_label = "Rotas e Estradas" %}
-          {% when "noticia", "noticias" %}
-            {% assign category_label = "Notícias" %}
-          {% else %}
-            {% assign category_label = category | replace: "-", " " | capitalize %}
-        {% endcase %}
+      {% assign published_posts = site.posts | where_exp: "p", "p.status != 'draft'" | sort: "date" | reverse %}
+      {% assign canonical_categories = "comparativos|Comparativos|comparativo,comparativos||guia-de-compra|Guias de Compra|guia-de-compra,guias-de-compra||guia-tecnico|Guias Técnicos|guia-tecnico,guias-tecnicos||reviews|Reviews|reviews||guia-turistico|Rotas e Estradas|guia-turistico||noticias|Notícias|noticia,noticias" | split: "||" %}
+      {% for entry in canonical_categories %}
+        {% assign parts = entry | split: "|" %}
+        {% assign anchor = parts[0] %}
+        {% assign category_label = parts[1] %}
+        {% assign aliases = parts[2] | split: "," %}
+        {% assign has_posts = false %}
+        {% for post in published_posts %}
+          {% if aliases contains post.category %}
+            {% assign has_posts = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        {% if has_posts %}
         <section class="category-section">
-          <h2 id="{{ category | slugify }}" class="category-section-title">{{ category_label }}</h2>
+          <h2 id="{{ anchor }}" class="category-section-title">{{ category_label }}</h2>
           <div class="category-posts">
             {% for post in published_posts %}
-              {% if post.category == category %}
+              {% if aliases contains post.category %}
                 <a href="{{ site.baseurl }}{{ post.url }}" class="news-item">
                   <div class="news-thumb">
                     {% assign preview_image = post.thumbnail | default: post.image %}
@@ -65,6 +61,7 @@ redirect_from:
             {% endfor %}
           </div>
         </section>
+        {% endif %}
       {% endfor %}
     </div>
 

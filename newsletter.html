@@ -46,25 +46,31 @@ sitemap: false
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;text-align:center;padding:12px;">Inscrever-se</button>
       </form>
+      <div id="newsletter-feedback" class="newsletter-feedback" role="status" aria-live="polite" hidden></div>
       <p style="font-size:0.75rem;color:var(--text-light);margin-top:14px;">Seus dados não serão compartilhados. Você pode cancelar a qualquer momento.</p>
     </div>
     <div class="calculator-result" style="display:block;">
       <h3>Por que assinar?</h3>
-      <ul style="list-style:none;padding:0;">
-        <li style="padding:10px 0;border-bottom:1px solid var(--border-card);font-size:0.88rem;">
-          <i class="bi bi-bar-chart" aria-hidden="true" style="color:var(--accent-dark);"></i> Dados exclusivos da base TheBiker Blog
+      <ul class="newsletter-benefits">
+        <li>
+          <i class="bi bi-bar-chart" aria-hidden="true"></i>
+          <span>Dados exclusivos da base TheBiker Blog</span>
         </li>
-        <li style="padding:10px 0;border-bottom:1px solid var(--border-card);font-size:0.88rem;">
-          <strong style="color:var(--accent-dark);">🏷️</strong> Alertas de preço e promoções
+        <li>
+          <i class="bi bi-tag" aria-hidden="true"></i>
+          <span>Alertas de preço e promoções</span>
         </li>
-        <li style="padding:10px 0;border-bottom:1px solid var(--border-card);font-size:0.88rem;">
-          <strong style="color:var(--accent-dark);">🔍</strong> Comparativos que você não encontra em blogs comuns
+        <li>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span>Comparativos que você não encontra em blogs comuns</span>
         </li>
-        <li style="padding:10px 0;border-bottom:1px solid var(--border-card);font-size:0.88rem;">
-          <i class="bi bi-bicycle" aria-hidden="true" style="color:var(--accent-dark);"></i> Conteúdo feito por ciclistas, para ciclistas
+        <li>
+          <i class="bi bi-bicycle" aria-hidden="true"></i>
+          <span>Conteúdo feito por ciclistas, para ciclistas</span>
         </li>
-        <li style="padding:10px 0;font-size:0.88rem;">
-          <strong style="color:var(--accent-dark);">🎯</strong> Recomendações personalizadas por perfil
+        <li>
+          <i class="bi bi-bullseye" aria-hidden="true"></i>
+          <span>Recomendações personalizadas por perfil</span>
         </li>
       </ul>
     </div>
@@ -77,13 +83,15 @@ document.getElementById('newsletter-form').addEventListener('submit', function(e
 
   var email = document.getElementById('newsletter-email').value
   var profile = document.getElementById('newsletter-profile').value
+  var feedback = document.getElementById('newsletter-feedback')
 
-  if (typeof TheBikerBlog.track === 'function') {
+  if (typeof TheBikerBlog !== 'undefined' && typeof TheBikerBlog.track === 'function') {
     TheBikerBlog.track('newsletter', 'newsletter_interest', 'formulario-newsletter', null, {
       profile: profile
     })
   }
 
-  alert('📬 Inscrição registrada! Assim que o sistema de newsletter estiver pronto, você receberá nossas atualizações no e-mail ' + email + '. Fique ligado!')
+  feedback.textContent = 'Interesse registrado para ' + email + '. Assim que o envio semanal for ativado, você receberá nossas atualizações.'
+  feedback.hidden = false
 })
 </script>

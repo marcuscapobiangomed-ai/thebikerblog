@@ -1,13 +1,11 @@
 ---
-layout: default
+layout: legal
 title: "Termos de uso"
 description: "Termos de uso do TheBiker Blog, incluindo regras de acesso, conteúdo e responsabilidades."
 permalink: /legal/terms-of-use/
 robots: noindex,follow
 sitemap: false
 ---
-
-# Termos de Uso — TheBikerBlog
 
 ## 1. Aceitação
 Ao acessar ou usar o TheBikerBlog, você aceita estes termos.

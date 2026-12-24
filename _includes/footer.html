@@ -1,41 +1,38 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-col">
-        <img class="footer-logo-img" src="{{ site.baseurl }}/assets/img/brand/the-biker-blog-logo.svg" alt="TheBiker Blog" width="210" height="59">
+      <div class="footer-col footer-brand">
+        <img class="footer-logo-img" src="{{ site.baseurl }}/assets/img/brand/the-biker-blog-logo.png" alt="TheBiker Blog" width="575" height="170">
         <p>O editorial oficial da TheBiker. Reviews técnicos, comparativos e lançamentos para ciclistas exigentes.</p>
+        <div class="footer-brand-links">
+          <a class="footer-shop-link" href="https://thebikershop.com.br/" target="_blank" rel="noopener">Loja oficial <span aria-hidden="true">→</span></a>
+          <a class="footer-social-link" href="https://www.instagram.com/thebikerbrasil" target="_blank" rel="noopener" aria-label="Instagram oficial da TheBiker"><i class="bi bi-instagram" aria-hidden="true"></i> @thebikerbrasil</a>
+        </div>
       </div>
       <div class="footer-col">
-        <h4>Navegue</h4>
-        <a href="{{ site.baseurl }}/">Início</a>
+        <h4>Conteúdo</h4>
+        <a href="{{ site.baseurl }}/categorias/">Artigos e Categorias</a>
         <a href="{{ site.baseurl }}/lancamentos/">Lançamentos 2026/2027</a>
-        <a href="{{ site.baseurl }}/bikes/">Bicicletas</a>
-        <a href="{{ site.baseurl }}/comparar/">Comparador</a>
-        <a href="{{ site.baseurl }}/calculadoras/">Calculadoras</a>
+        <a href="{{ site.baseurl }}/bikes/">Catálogo de Bikes</a>
         <a href="{{ site.baseurl }}/rio-de-janeiro/">Ciclismo no RJ</a>
-        <a href="{{ site.baseurl }}/rio-de-janeiro/subidas-e-rotas/">Simulador Subidas RJ</a>
-        <a href="{{ site.baseurl }}/estudos/mercado-bikes-brasil/">Estudo de Preços e Peso</a>
-        <a href="{{ site.baseurl }}/categorias/">Categorias</a>
-        <a href="https://thebikershop.com.br/" target="_blank" rel="noopener">Loja oficial</a>
+        <a href="{{ site.baseurl }}/estudos/mercado-bikes-brasil/">Estudo de Mercado</a>
       </div>
       <div class="footer-col">
         <h4>Ferramentas</h4>
-        <a href="{{ site.baseurl }}/calculadoras/tamanho-road-bike/">Calculadora de Tamanho</a>
-        <a href="{{ site.baseurl }}/calculadoras/relacao-marchas/">Calculadora de Marchas</a>
-        <a href="{{ site.baseurl }}/calculadoras/pressao-pneus/">Calculadora de Pressão de Pneus</a>
-        <a href="{{ site.baseurl }}/search/">Buscar</a>
+        <a href="{{ site.baseurl }}/comparar/">Comparador de Bikes</a>
+        <a href="{{ site.baseurl }}/calculadoras/">Calculadoras</a>
+        <a href="{{ site.baseurl }}/search/">Buscar no blog</a>
         <a href="{{ site.baseurl }}/sobre/">Sobre a TheBiker</a>
         <a href="mailto:{{ site.email }}">Contato</a>
       </div>
-      <div class="footer-col">
-        <h4>Privacidade</h4>
-        <a href="{{ '/legal/privacidade/' | relative_url }}">Política de privacidade</a>
-        <a href="{{ '/legal/cookies/' | relative_url }}">Política de cookies</a>
-        <button class="footer-privacy-button" type="button" data-open-privacy-preferences>Preferências de analytics</button>
-      </div>
     </div>
     <div class="footer-bottom">
-      &copy; {{ site.time | date: "%Y" }} TheBiker — Todos os direitos reservados.
+      <span>&copy; {{ site.time | date: "%Y" }} TheBiker — Todos os direitos reservados.</span>
+      <div class="footer-legal-links">
+        <a href="{{ '/legal/privacidade/' | relative_url }}">Privacidade</a>
+        <a href="{{ '/legal/cookies/' | relative_url }}">Cookies</a>
+        <button class="footer-privacy-button" type="button" data-open-privacy-preferences>Preferências de analytics</button>
+      </div>
     </div>
   </div>
 </footer>
