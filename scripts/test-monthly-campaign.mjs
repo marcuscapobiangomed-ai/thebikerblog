@@ -52,10 +52,12 @@ delete activeToday.items[retainedIndex].failure
 const fixtureStart = activeToday.items[retainedIndex].publishDate
 const fixtureNextDay = activeToday.items[retainedIndex + 1].publishDate
 const blockedTomorrow = activeToday.items.find((item) => item.publishDate === fixtureNextDay)
+blockedTomorrow.id = 'pauta-antiga-planejada-do-teste'
+blockedTomorrow.title = 'Pauta antiga planejada que deve ser substituída na renovação'
 blockedTomorrow.status = 'blocked'
 blockedTomorrow.blockReason = 'Falha permanente usada pelo teste de renovação'
 const scheduledFixtureId = activeToday.items.find((item) => item.publishDate === fixtureStart).id
-const plannedFixtureId = activeToday.items.find((item) => item.publishDate === fixtureNextDay).id
+const plannedFixtureId = blockedTomorrow.id
 const staleReserveId = 'reserva-antiga-do-teste'
 activeToday.reserves.unshift({
   id: staleReserveId,

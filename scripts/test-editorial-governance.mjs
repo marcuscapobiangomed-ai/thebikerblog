@@ -59,7 +59,8 @@ try {
     delete item.editorialReceipt;
     delete item.failure;
   }
-  const item = campaign.items.find((candidate) => candidate.publishDate >= "2026-08-11");
+  const item = campaign.items[0];
+  const auditNow = new Date(`${item.publishDate}T12:00:00Z`);
   item.status = "scheduled";
   item.postPath = `_posts/drafts/${item.publishDate}-${item.id}.md`;
   item.aiReview = structuredClone(aiReview);
@@ -83,12 +84,12 @@ try {
   await fs.writeFile(path.join(root, "bot/editorial-campaign.json"), `${JSON.stringify(campaign, null, 2)}\n`);
   await fs.writeFile(path.join(root, item.postPath), content);
 
-  const approved = await auditCampaignShadow({ root, now: new Date("2026-08-11T12:00:00Z") });
+  const approved = await auditCampaignShadow({ root, now: auditNow });
   assert.equal(approved.errors, 0);
   assert.equal(approved.warnings, 0);
 
   await fs.writeFile(path.join(root, item.postPath), `${content}\nEste produto é imbatível.\n`);
-  const rejected = await auditCampaignShadow({ root, now: new Date("2026-08-11T12:00:00Z") });
+  const rejected = await auditCampaignShadow({ root, now: auditNow });
   assert.ok(rejected.errors >= 2);
   assert.ok(rejected.findings.some((finding) => finding.code === EditorialFailureCode.POLICY_MARKETING_LANGUAGE));
   assert.ok(rejected.findings.some((finding) => finding.code === EditorialFailureCode.CONTENT_HASH_MISMATCH));
@@ -96,7 +97,7 @@ try {
   campaign.items[item.day - 1].status = "blocked";
   campaign.items[item.day - 1].blockReason = "Falha editorial induzida pelo teste de quarentena";
   await fs.writeFile(path.join(root, "bot/editorial-campaign.json"), `${JSON.stringify(campaign, null, 2)}\n`);
-  const quarantined = await auditCampaignShadow({ root, now: new Date("2026-08-11T12:00:00Z") });
+  const quarantined = await auditCampaignShadow({ root, now: auditNow });
   assert.equal(quarantined.errors, 0);
   assert.ok(quarantined.warnings >= 1);
 } finally {

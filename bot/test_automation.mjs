@@ -256,7 +256,15 @@ conceptualComparison.items[0] = {
   postPath: '_posts/drafts/fixture-comparativo.md',
   productIds: [],
   heroImage: { mode: 'conceptual' },
-  aiReview: { ...conceptualComparison.items[0].aiReview, contentHash: `sha256:${'a'.repeat(64)}` },
+  aiReview: {
+    score: 95,
+    finalScore: 95,
+    finalBlockers: 0,
+    premiumEditUsed: false,
+    providers: { fixture: 'fixture' },
+    generatedAt: '2026-08-20T12:00:00.000Z',
+    contentHash: `sha256:${'a'.repeat(64)}`,
+  },
 };
 assert.doesNotThrow(() => CampaignSchema.parse(conceptualComparison));
 const reviewWithoutProduct = structuredClone(campaign);
@@ -670,10 +678,14 @@ const finalizeCampaign = structuredClone(campaign);
 finalizeCampaign.items[0].status = "validation";
 finalizeCampaign.items[0].productIds = [testProduct.id];
 finalizeCampaign.items[0].heroImage = { mode: "real-context", productId: testProduct.id, relationship: "platform-example", rationale: "Produto real usado como plataforma visual do teste deterministico de finalizacao." };
-finalizeCampaign.items[0].aiReview.finalScore = 95;
-finalizeCampaign.items[0].aiReview.finalBlockers = 0;
-delete finalizeCampaign.items[0].aiReview.deterministicFullArticleFallbackUsed;
-delete finalizeCampaign.items[0].aiReview.deterministicFullArticleFallbackTrigger;
+finalizeCampaign.items[0].aiReview = {
+  score: 95,
+  finalScore: 95,
+  finalBlockers: 0,
+  premiumEditUsed: false,
+  providers: { fixture: "fixture" },
+  generatedAt: "2026-08-05T08:00:00.000Z",
+};
 finalizeCampaign.items[0].postPath = `_posts/drafts/${finalizeCampaign.items[0].publishDate}-${finalizeCampaign.items[0].id}.md`;
 await fs.writeFile(path.join(finalizeRoot, "bot/editorial-campaign.json"), JSON.stringify(finalizeCampaign));
 await fs.writeFile(path.join(finalizeRoot, "content/research/campaign", `${finalizeCampaign.items[0].id}.json`), JSON.stringify({
