@@ -13,7 +13,7 @@
   "aiGenerated": false,
   "assetId": "thebiker-bicicleta-scott-scale-920-2026-white-4f30d81a3d",
   "sha256": "4f30d81a3daca5e1b03f2d43fabdfe815346bb8ed5fd7ac16157074323d37336",
-  "perceptualHash": "1010010101101001010110101001011001101001101001010101101010010110",
+  "perceptualHash": "1101111111111111100110010001100001001000000000100001100010011101",
   "preserveFullProduct": true,
   "outputFormat": "webp",
   "qualityTier": "standard",
@@ -86,6 +86,6 @@
     "sourceWidth": 1024,
     "sourceHeight": 1024,
     "subjectWidth": 974,
-    "subjectHeight": 716
+    "subjectHeight": 528
   }
 }

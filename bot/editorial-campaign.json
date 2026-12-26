@@ -49,21 +49,21 @@
           "editorialReview": "human-local-review",
           "gates": "local-evidence-suite"
         },
-        "generatedAt": "2026-12-25T15:00:00.000Z",
-        "contentHash": "sha256:fd44c018aeb1ce56ae81cceef75ba615c7df72a79fefbbd6ae42591358d2cb03"
+        "generatedAt": "2026-12-26T02:00:00.000Z",
+        "contentHash": "sha256:f196be84267f0d7e149cef5e1e0bc5d4d88e3079f9adef947bdb47ae14698dbe"
       },
       "editorialReceipt": {
         "schemaVersion": 1,
         "policyVersion": "thebiker-editorial-2026-08-v3",
         "origin": "pipeline",
-        "reviewedContentHash": "sha256:fd44c018aeb1ce56ae81cceef75ba615c7df72a79fefbbd6ae42591358d2cb03",
-        "scheduledContentHash": "sha256:fd44c018aeb1ce56ae81cceef75ba615c7df72a79fefbbd6ae42591358d2cb03",
+        "reviewedContentHash": "sha256:f196be84267f0d7e149cef5e1e0bc5d4d88e3079f9adef947bdb47ae14698dbe",
+        "scheduledContentHash": "sha256:f196be84267f0d7e149cef5e1e0bc5d4d88e3079f9adef947bdb47ae14698dbe",
         "researchHash": null,
         "sourceHash": null,
         "finalScore": 95,
         "finalBlockers": 0,
-        "issuedAt": "2026-12-25T15:00:00.000Z",
-        "publishedContentHash": "sha256:fd44c018aeb1ce56ae81cceef75ba615c7df72a79fefbbd6ae42591358d2cb03"
+        "issuedAt": "2026-12-26T02:00:00.000Z",
+        "publishedContentHash": "sha256:f196be84267f0d7e149cef5e1e0bc5d4d88e3079f9adef947bdb47ae14698dbe"
       },
       "visualDecision": {
         "schemaVersion": 1,

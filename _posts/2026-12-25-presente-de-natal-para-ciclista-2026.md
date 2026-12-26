@@ -119,7 +119,7 @@ Em **25/12/2026**, selecionamos **10 presentes em estoque na TheBiker Shop**, or
 | Faixa | Produto | Preço (25/12/2026) | Modalidade | Risco de erro de medida |
 | :--- | :--- | :--- | :--- | :--- |
 | Até R$ 150 | Caramanhola Elite FLY TEX 550 ml | **R$ 89,00** | Todas | Baixo (universal) |
-| Até R$ 150 | <a href="https://thebikershop.com.br/produtos/combo-2-pares-de-meias-scott/" class="thebiker-product-link" target="_blank" rel="noopener">Combo 2 Pares de Meias Scott No ShortCuts</a> | **R$ 132,00** | Todas | Baixo (faixa de calçado) |
+| Até R$ 150 | [Combo 2 Pares de Meias Scott No ShortCuts](https://thebikershop.com.br/produtos/combo-2-pares-de-meias-scott-preta/) | **R$ 132,00** | Todas | Baixo (faixa de calçado) |
 | Até R$ 150 | <a href="https://thebikershop.com.br/produtos/manopla-syncros-foam-preta/" class="thebiker-product-link" target="_blank" rel="noopener">Manopla Syncros Foam Preta</a> | **R$ 139,00** | MTB / XC | Baixo (<a href="https://thebikershop.com.br/componentes/guidao/" class="thebiker-product-link" target="_blank" rel="noopener">guidão</a> reto) |
 | R$ 151–500 | <a href="https://thebikershop.com.br/produtos/luva-scott-endurance-cinza/" class="thebiker-product-link" target="_blank" rel="noopener">Luva Scott RC Endurance</a> | **R$ 249,90** | Estrada / Gravel / MTB | Médio (medir palma) |
 | R$ 151–500 | <a href="https://thebikershop.com.br/produtos/pedal-shimano-m520/" class="thebiker-product-link" target="_blank" rel="noopener">Pedal Shimano MTB M520</a> | **R$ 397,00** | MTB / Gravel / Urbano | Baixo (exige <a href="https://thebikershop.com.br/vestuario/sapatilhas/" class="thebiker-product-link" target="_blank" rel="noopener">sapatilha</a> SPD) |
@@ -127,7 +127,7 @@ Em **25/12/2026**, selecionamos **10 presentes em estoque na TheBiker Shop**, or
 | R$ 501–1.000 | Bomba Elétrica Session | **R$ 599,00** | Todas | Nenhum (universal) |
 | R$ 501–1.000 | Sensor Cardíaco Garmin HRM-200 | **R$ 899,00** | Todas | Baixo (cinta ajustável) |
 | Acima de R$ 1.000 | Radar Garmin Varia RTL515 | **R$ 1.749,00** | Estrada / Gravel / Urbano | Baixo (suporte incluso) |
-| Acima de R$ 1.000 | Capacete Scott Centric | **R$ 1.799,00** | Estrada / XC / Gravel | Médio (medir cabeça) |
+| Acima de R$ 1.000 | <a href="https://thebikershop.com.br/produtos/capacete-scott-centric-preto/" class="thebiker-product-link" target="_blank" rel="noopener">Capacete Scott Centric</a> | **R$ 1.799,00** | Estrada / XC / Gravel | Médio (medir cabeça) |
 
 ## Até R$ 150: presentes práticos de uso imediato
 
