@@ -664,6 +664,14 @@
 
         if (isNatal) drawNatalAtmosphere(ctx, w, h)
 
+        // Subtle top-left scrim so the white logo stays readable over bright skies
+        var topVig = ctx.createLinearGradient(0, 0, w * 0.65, isStory ? 460 : 280)
+        topVig.addColorStop(0, 'rgba(8, 8, 8, 0.72)')
+        topVig.addColorStop(0.55, 'rgba(8, 8, 8, 0.28)')
+        topVig.addColorStop(1, 'rgba(8, 8, 8, 0)')
+        ctx.fillStyle = topVig
+        ctx.fillRect(0, 0, w, isStory ? 460 : 280)
+
         // Top bar
         drawLogo(ctx, logoImg, pad, isStory ? 250 : 62, isStory ? 62 : 56)
         if (!isStory) {
@@ -684,10 +692,18 @@
           })
         }
 
-        // Bottom glass card geometry (Story respects IG safe zones: ~250px top / ~340px bottom)
+        // Measure title & meta before sizing card so there is no blank void
         var cardX = pad
         var cardW = w - pad * 2
-        var cardH = isStory ? 520 : 495
+        var innerPadX = 52
+        var cw = cardW - innerPadX * 2
+        var titleStr = String(slide.title || config.title || '').toUpperCase()
+        var tFontSize = isStory ? 62 : 56
+        var tLineH = isStory ? 68 : 62
+        ctx.font = '700 ' + tFontSize + 'px ' + BRAND.fontHeading
+        var tLines = wrapLines(ctx, titleStr, cw, 3)
+        var metaTxt = String(slide.meta || (config.readingTime ? config.readingTime + ' MIN DE LEITURA' : '')).toUpperCase()
+        var cardH = 52 + 72 + tLines.length * tLineH + (metaTxt ? 54 : 24) + 36 + 86
         var cardY = h - cardH - (isStory ? 400 : 68)
 
         // Offscreen snapshot of cover backdrop so glass card blurs cleanly without self-draw
@@ -703,8 +719,7 @@
           drawRealisticSantaHat(ctx, santaHatImg, cardX, cardY, cardW, cardH, 34, isStory ? 236 : 225, 34)
         }
 
-        var cx = cardX + 52
-        var cw = cardW - 104
+        var cx = cardX + innerPadX
         var cy = cardY + 52
 
         // Category badge
@@ -720,19 +735,15 @@
         cy += 72
 
         // Title in Oswald
-        var titleStr = String(slide.title || config.title || '').toUpperCase()
         ctx.fillStyle = '#ffffff'
         ctx.textBaseline = 'top'
-        ctx.font = '700 ' + (isStory ? 62 : 56) + 'px ' + BRAND.fontHeading
-        var tLines = wrapLines(ctx, titleStr, cw, 3)
-        var tLineH = isStory ? 68 : 62
+        ctx.font = '700 ' + tFontSize + 'px ' + BRAND.fontHeading
         tLines.forEach(function (line, i) {
           ctx.fillText(line, cx, cy + i * tLineH)
         })
         cy += tLines.length * tLineH + 22
 
         // Meta line
-        var metaTxt = String(slide.meta || (config.readingTime ? config.readingTime + ' MIN DE LEITURA' : '')).toUpperCase()
         if (metaTxt) {
           ctx.font = '600 22px ' + BRAND.fontMono
           ctx.fillStyle = 'rgba(255, 255, 255, 0.78)'
@@ -751,7 +762,7 @@
         ctx.font = '500 22px ' + BRAND.fontBody
         ctx.fillStyle = 'rgba(255, 255, 255, 0.80)'
         ctx.textBaseline = 'middle'
-        ctx.fillText('thebikerblog.com.br', cx, divY + 42)
+        ctx.fillText('blog.thebiker.com.br', cx, divY + 42)
 
         ctx.font = '700 23px ' + BRAND.fontMono
         ctx.fillStyle = BRAND.accentLight
@@ -1136,6 +1147,8 @@
 
   function renderActiveStory() {
     if (!storyCanvas) return Promise.resolve()
+    var box = storyCanvas.parentNode
+    if (box) box.classList.add('is-rendering')
     var cover = slides[0] || {
       type: 'cover',
       eyebrow: config.categoryLabel,
@@ -1146,6 +1159,8 @@
     return renderSlideToCanvas(storyCanvas, cover, 0, slides.length, {
       width: 1080,
       height: 1920
+    }).finally(function () {
+      if (box) box.classList.remove('is-rendering')
     })
   }
 
@@ -1153,12 +1168,15 @@
     if (!carouselCanvas || !slides.length) return Promise.resolve()
     if (isRendering) return Promise.resolve()
     isRendering = true
+    var box = carouselCanvas.parentNode
+    if (box) box.classList.add('is-rendering')
     var slide = slides[currentSlideIdx]
     return renderSlideToCanvas(carouselCanvas, slide, currentSlideIdx, slides.length, {
       width: 1080,
       height: 1350
     }).finally(function () {
       isRendering = false
+      if (box) box.classList.remove('is-rendering')
     })
   }
 

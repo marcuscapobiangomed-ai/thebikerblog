@@ -40,6 +40,8 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
       <p>Os dois primeiros campos são obrigatórios. A terceira bicicleta é opcional.</p>
     </div>
 
+    <div id="comparison-presets" class="comparison-presets" aria-label="Duelos prontos" hidden></div>
+
     <div id="comparison-slots" class="comparison-slots" aria-label="Bicicletas selecionadas"></div>
 
     <div id="compare-command" class="compare-command" aria-label="Painel de comando da comparação">
@@ -99,6 +101,10 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
         </div>
         <div class="comparison-heading-aside">
           <p>Campos sem confirmação aparecem como “Não informado”.</p>
+          <button id="toggle-diff-only" class="diff-only-toggle" type="button" aria-pressed="false" hidden>
+            <i class="bi bi-funnel" aria-hidden="true"></i>
+            <span>Só diferenças</span>
+          </button>
           <button id="share-comparison-button" class="share-comparison-button" type="button" disabled>
             <i class="bi bi-instagram" aria-hidden="true"></i>
             <span>
@@ -140,4 +146,4 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
 </div>
 
 <script src="{{ site.baseurl }}/assets/js/catalog.js"></script>
-<script src="{{ site.baseurl }}/assets/js/comparator.js?v=6"></script>
+<script src="{{ site.baseurl }}/assets/js/comparator.js?v=7"></script>

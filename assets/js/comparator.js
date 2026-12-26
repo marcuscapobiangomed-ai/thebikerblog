@@ -2,7 +2,7 @@
   'use strict'
 
   const BASE = window.location.pathname.includes('/thebikerblog') ? '/thebikerblog' : ''
-  const SHARE_SCRIPT_URL = `${BASE}/assets/js/post-share.js?v=4`
+  const SHARE_SCRIPT_URL = `${BASE}/assets/js/post-share.js?v=7`
   const CATEGORY_LABELS = {
     'road-endurance': 'Estrada endurance',
     'road-race': 'Estrada performance',
@@ -30,6 +30,7 @@
     if (!container) return
 
     const slotsEl = document.getElementById('comparison-slots')
+    const presetsEl = document.getElementById('comparison-presets')
     const catalogEl = document.getElementById('comparison-catalog')
     const searchEl = document.getElementById('catalog-search')
     const brandEl = document.getElementById('brand-filter')
@@ -60,15 +61,23 @@
     const commandCountEl = document.getElementById('command-count')
     const commandLeds = commandEl ? Array.prototype.slice.call(commandEl.querySelectorAll('.command-led')) : []
     const shareBtnEl = document.getElementById('share-comparison-button')
+    const diffToggleEl = document.getElementById('toggle-diff-only')
     const tableEl = document.querySelector('.comparison-table')
     const SHARE_COVER_IMAGE = '/assets/img/brand/story-aero-bike-1200x675.webp'
+    const PRESET_DUELS = [
+      { label: 'Addict RC 20 Di2 vs Addict 50', ids: ['scott-addict-rc-20-di2-2026-thebiker-br', 'scott-addict-50-2026-thebiker-br'] },
+      { label: 'Scale 910 vs Scale 940', ids: ['scott-scale-910-2026-thebiker-br', 'scott-scale-940-2026-thebiker-br'] },
+      { label: 'Spark RC Expert vs World Cup', ids: ['scott-spark-rc-expert-2027-thebiker-br', 'scott-spark-rc-world-cup-2027-thebiker-br'] }
+    ]
 
     let catalog
     const selectedIds = [null, null, null]
     let activeSlot = 0
-    let visibleLimit = 10
+    let visibleLimit = 12
     let lastComparedIds = null
     let shareScriptPromise = null
+    let diffOnly = false
+    let resultsInView = true
 
     try {
       catalog = await TheBikerBlog.utils.loadCatalog()
@@ -89,6 +98,23 @@
     function imageUrl(bike) {
       if (!bike.image) return ''
       return bike.image.startsWith('http') ? bike.image : `${BASE}${bike.image}`
+    }
+
+    function displayModel(bike) {
+      const model = String(bike && bike.model || '').trim()
+      const year = bike && bike.year ? String(bike.year) : ''
+      if (year && model.endsWith(` ${year}`)) return model.slice(0, -(year.length + 1)).trim()
+      return model
+    }
+
+    function safeHttpUrl(value) {
+      if (!value) return ''
+      try {
+        const parsed = new URL(String(value))
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.toString() : ''
+      } catch (error) {
+        return ''
+      }
     }
 
     function categoryLabel(category) {
@@ -207,10 +233,10 @@
         }
         return `<article class="comparison-slot comparison-slot-selected${active}" data-slot="${index}">
           <span class="slot-label">Bicicleta ${index + 1} <b>${optional ? 'Opcional' : 'Selecionada'}</b></span>
-          <button class="slot-remove" type="button" data-remove-slot="${index}" aria-label="Remover ${escapeHtml(bike.brand)} ${escapeHtml(bike.model)}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-          <img src="${escapeHtml(imageUrl(bike))}" alt="${escapeHtml(bike.brand)} ${escapeHtml(bike.model)}" width="320" height="200">
+          <button class="slot-remove" type="button" data-remove-slot="${index}" aria-label="Remover ${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <img src="${escapeHtml(imageUrl(bike))}" alt="${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}" width="320" height="200">
           <span class="product-brand">${escapeHtml(bike.brand)}</span>
-          <strong>${escapeHtml(bike.model)}</strong>
+          <strong>${escapeHtml(displayModel(bike))}</strong>
           <small>${escapeHtml(bike.year)} · ${escapeHtml(categoryLabel(bike.category))}</small>
         </article>`
       }).join('')
@@ -243,7 +269,8 @@
     function renderCatalog() {
       const visible = filteredBikes()
       countEl.textContent = `(${visible.length})`
-      const rendered = visible.slice(0, visibleLimit)
+      const effectiveLimit = (visible.length - visibleLimit <= 2) ? visible.length : visibleLimit
+      const rendered = visible.slice(0, effectiveLimit)
       showMoreEl.hidden = visible.length <= rendered.length
       showMoreEl.textContent = `Mostrar mais modelos (${visible.length - rendered.length})`
       if (!visible.length) {
@@ -253,12 +280,13 @@
       catalogEl.innerHTML = rendered.map(bike => {
         const selectedIndex = selectedIds.indexOf(bike.id)
         const selected = selectedIndex >= 0
+        const modelName = displayModel(bike)
         return `<article class="catalog-bike-card${selected ? ' is-selected' : ''}">
-          <button type="button" data-bike-id="${escapeHtml(bike.id)}" aria-pressed="${selected}" aria-label="${selected ? 'Remover' : 'Selecionar'} ${escapeHtml(bike.brand)} ${escapeHtml(bike.model)}">
+          <button type="button" data-bike-id="${escapeHtml(bike.id)}" aria-pressed="${selected}" aria-label="${selected ? 'Remover' : 'Selecionar'} ${escapeHtml(bike.brand)} ${escapeHtml(modelName)}">
             <span class="catalog-card-check"><i class="bi ${selected ? 'bi-check-lg' : 'bi-plus-lg'}" aria-hidden="true"></i></span>
             <span class="catalog-image"><img src="${escapeHtml(imageUrl(bike))}" alt="" width="360" height="220" loading="lazy"></span>
             <span class="product-brand">${escapeHtml(bike.brand)}</span>
-            <strong>${escapeHtml(bike.model)}</strong>
+            <strong>${escapeHtml(modelName)}</strong>
             <span class="catalog-meta">${escapeHtml(bike.year)} · ${escapeHtml(categoryLabel(bike.category))}</span>
             <span class="verified-label"><i class="bi bi-check-circle" aria-hidden="true"></i> Dados verificados</span>
             <span class="catalog-price">${escapeHtml(formatPrice(bike.priceLowest))}<small>Preço observado</small></span>
@@ -267,6 +295,30 @@
       }).join('')
       catalogEl.querySelectorAll('[data-bike-id]').forEach(button => {
         button.addEventListener('click', () => toggleBike(button.dataset.bikeId))
+      })
+    }
+
+    function renderPresets() {
+      if (!presetsEl) return
+      const hasAny = selectedIds.some(Boolean)
+      const valid = PRESET_DUELS.filter(duel => duel.ids.every(id => Boolean(bikeById(id))))
+      presetsEl.hidden = hasAny || !valid.length
+      if (presetsEl.hidden) {
+        presetsEl.innerHTML = ''
+        return
+      }
+      presetsEl.innerHTML = `<span class="comparison-presets__label">Duelos prontos:</span>` +
+        valid.map((duel, idx) => `<button type="button" class="comparison-preset-chip" data-preset="${idx}">${escapeHtml(duel.label)} <i class="bi bi-arrow-right" aria-hidden="true"></i></button>`).join('')
+      presetsEl.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const duel = valid[Number(btn.dataset.preset)]
+          if (!duel) return
+          selectedIds.fill(null)
+          duel.ids.forEach((id, index) => { selectedIds[index] = id })
+          activeSlot = 2
+          renderAll()
+          buildComparison()
+        })
       })
     }
 
@@ -340,11 +392,23 @@
             ? 'Seleção alterada: atualize a comparação.'
             : `${count} bicicletas prontas para comparação.`
 
-      mobileBarEl.hidden = count === 0 || freshResults
+      mobileBarEl.hidden = count === 0 || (freshResults && resultsInView)
       mobileCountEl.textContent = `${count} de 3 selecionadas`
-      mobileStatusEl.textContent = count < 2 ? 'Escolha mais uma bike' : stale ? 'Seleção alterada' : 'Pronto para comparar'
+      mobileStatusEl.textContent = count < 2
+        ? 'Escolha mais uma bike'
+        : stale
+          ? 'Seleção alterada'
+          : (freshResults && !resultsInView)
+            ? 'Comparação pronta abaixo'
+            : 'Pronto para comparar'
       mobileCompareEl.disabled = count < 2
-      mobileCompareEl.textContent = count < 2 ? 'Comparar' : stale ? 'Atualizar' : `Comparar ${count}`
+      mobileCompareEl.textContent = count < 2
+        ? 'Comparar'
+        : stale
+          ? 'Atualizar'
+          : (freshResults && !resultsInView)
+            ? 'Ver tabela ↓'
+            : `Comparar ${count}`
       mobileSelectedEl.innerHTML = selected.map(bike => `<img src="${escapeHtml(imageUrl(bike))}" alt="" width="42" height="42" loading="lazy">`).join('')
 
       if (staleNoteEl) staleNoteEl.hidden = !stale || resultsEl.hidden
@@ -459,18 +523,44 @@
         shiftingDetail = shifting.map(item => `${item.label} (${item.count})`).join(' • ')
       }
 
-      let weightValue = 'Não informado'
-      let weightDetail = 'Peso ainda não confirmado no catálogo'
+      let thirdKpi
       if (weight.min) {
-        weightValue = formatWeight(weight.min.weight)
-        weightDetail = `Declarado por ${weight.min.bike.brand} ${weight.min.bike.model}`
+        thirdKpi = {
+          label: 'Menor peso declarado',
+          value: formatWeight(weight.min.weight),
+          detail: `Declarado por ${weight.min.bike.brand} ${displayModel(weight.min.bike)}`
+        }
+      } else {
+        const groups = selected.map(bike => confirmedText(bike.groupset))
+        const knownGroups = groups.filter(value => value !== 'Não informado')
+        const uniqueGroups = [...new Set(knownGroups)]
+        if (uniqueGroups.length === 1 && knownGroups.length === selected.length) {
+          thirdKpi = {
+            label: 'Grupo',
+            value: uniqueGroups[0],
+            detail: 'Mesmo grupo nas bikes selecionadas'
+          }
+        } else if (uniqueGroups.length > 1) {
+          thirdKpi = {
+            label: 'Grupo',
+            value: uniqueGroups.map(g => truncateText(g, 20)).join(' × '),
+            detail: selected.map((bike, i) => `${displayModel(bike)}: ${truncateText(groups[i], 28)}`).join(' • ')
+          }
+        } else {
+          const cats = [...new Set(selected.map(bike => categoryLabel(bike.category)))]
+          thirdKpi = {
+            label: 'Categoria',
+            value: cats.join(' × '),
+            detail: cats.length === 1 ? 'Mesma categoria' : 'Categorias distintas'
+          }
+        }
       }
 
       const gauge = rows.map(row => `<span class="gauge-seg${row.different ? ' is-diff' : ''}"></span>`).join('')
       const diagnostics = [
         { label: 'Δ Preço', value: priceValue, detail: priceDetail },
         { label: 'Transmissão', value: shiftingValue, detail: shiftingDetail },
-        { label: 'Menor peso declarado', value: weightValue, detail: weightDetail }
+        thirdKpi
       ]
 
       return `<div class="scorecard-top">
@@ -509,7 +599,7 @@
         const deltaMarkup = delta
           ? `<small class="mobile-delta${row.deltas[index] === 0 ? ' is-base' : ''}">${escapeHtml(delta)}</small>`
           : ''
-        return `<p${missing ? ' class="is-missing"' : ''}><span>${escapeHtml(selected[index].brand)} ${escapeHtml(selected[index].model)}</span><strong>${escapeHtml(value)}${deltaMarkup}</strong></p>`
+        return `<p${missing ? ' class="is-missing"' : ''}><span>${escapeHtml(selected[index].brand)} ${escapeHtml(displayModel(selected[index]))}</span><strong>${escapeHtml(value)}${deltaMarkup}</strong></p>`
       }).join('')
       return `<section class="mobile-criteria-card${row.different ? ' has-difference' : ''}">
         <h3><span><i class="bi ${row.spec.icon}" aria-hidden="true"></i>${escapeHtml(row.spec.label)}</span>${row.different ? '<b class="criteria-flag" aria-label="Difere entre os modelos">Δ</b>' : ''}</h3>
@@ -529,7 +619,14 @@
             <div>${sameRows.map(row => renderMobileCard(selected, row)).join('')}</div>
           </details>`
         : ''
-      return `<div class="mobile-criteria-head"><span>O que difere (${diffRows.length})</span><small>${diffRows.length ? 'Critérios iguais ficam recolhidos abaixo' : 'Fichas iguais nos critérios conferidos'}</small></div>${diffMarkup}${equalMarkup}`
+      const storeBikes = selected.filter(bike => Boolean(safeHttpUrl(bike.storeProductUrl)))
+      const storeMarkup = storeBikes.length
+        ? `<section class="mobile-criteria-card mobile-store-links">
+            <h3><span><i class="bi bi-bag-check" aria-hidden="true"></i>Loja oficial</span></h3>
+            <div>${storeBikes.map(bike => `<p><span>${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}</span><a class="store-cta-link" href="${escapeHtml(safeHttpUrl(bike.storeProductUrl))}" target="_blank" rel="noopener">Ver na loja <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>`).join('')}</div>
+          </section>`
+        : ''
+      return `<div class="mobile-criteria-head"><span>O que difere (${diffRows.length})</span><small>${diffRows.length ? 'Critérios iguais ficam recolhidos abaixo' : 'Fichas iguais nos critérios conferidos'}</small></div>${diffMarkup}${equalMarkup}${storeMarkup}`
     }
 
     function buildComparison(options) {
@@ -537,6 +634,7 @@
       const selected = selectedIds.map(bikeById).filter(Boolean)
       if (selected.length < 2) return
       const rows = computeRows(selected)
+      const diffCount = rows.filter(row => row.different).length
 
       headerEl.innerHTML = `<tr>
         <th class="criteria-col" scope="col"><span class="th-kicker">Ficha técnica</span>Critério</th>
@@ -545,16 +643,24 @@
             <span class="th-bike-image"><img src="${escapeHtml(imageUrl(bike))}" alt="" width="160" height="100"></span>
             <div class="th-bike-copy">
               <span>${escapeHtml(bike.brand)}</span>
-              <strong>${escapeHtml(bike.model)}</strong>
+              <strong>${escapeHtml(displayModel(bike))}</strong>
               <small>${escapeHtml(bike.year)} · ${escapeHtml(categoryLabel(bike.category))}</small>
             </div>
           </div>
         </th>`).join('')}
       </tr>`
 
+      diffOnly = false
       if (tableEl) {
         tableEl.classList.toggle('is-two', selected.length === 2)
         tableEl.classList.toggle('is-three', selected.length === 3)
+        tableEl.classList.remove('is-diff-only')
+      }
+      if (diffToggleEl) {
+        diffToggleEl.hidden = diffCount === 0 || diffCount === rows.length
+        diffToggleEl.setAttribute('aria-pressed', 'false')
+        const label = diffToggleEl.querySelector('span')
+        if (label) label.textContent = `Só diferenças (${diffCount})`
       }
 
       let bodyHtml = ''
@@ -566,13 +672,24 @@
         groupRows.forEach(row => {
           bodyHtml += `<tr class="comparison-row ${row.different ? 'is-different' : 'is-same'} row-${row.spec.key.toLowerCase()}" tabindex="0">
             <th scope="row" class="criteria-col">
-              <span class="criteria-main"><i class="bi ${row.spec.icon}" aria-hidden="true"></i>${escapeHtml(row.spec.label)}</span>
-              ${row.different ? '<span class="criteria-flag" aria-label="Difere entre os modelos">Δ</span>' : ''}
+              <span class="criteria-wrap">
+                <span class="criteria-main"><i class="bi ${row.spec.icon}" aria-hidden="true"></i>${escapeHtml(row.spec.label)}</span>
+                ${row.different ? '<span class="criteria-flag" aria-label="Difere entre os modelos">Δ</span>' : ''}
+              </span>
             </th>
             ${row.values.map((_, index) => renderCell(row, index)).join('')}
           </tr>`
         })
       })
+      if (selected.some(bike => Boolean(safeHttpUrl(bike.storeProductUrl)))) {
+        bodyHtml += `<tr class="comparison-store-row">
+          <th scope="row" class="criteria-col"><span class="criteria-wrap"><span class="criteria-main"><i class="bi bi-bag-check" aria-hidden="true"></i>Loja oficial</span></span></th>
+          ${selected.map(bike => {
+            const url = safeHttpUrl(bike.storeProductUrl)
+            return `<td>${url ? `<a class="store-cta-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">Ver na loja <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : '<span class="cell-value is-missing">—</span>'}</td>`
+          }).join('')}
+        </tr>`
+      }
       bodyEl.innerHTML = bodyHtml
       scorecardEl.innerHTML = buildScorecard(selected, rows)
       mobileResultsEl.innerHTML = renderMobileCards(selected, rows)
@@ -776,6 +893,7 @@
     }
 
     function renderAll() {
+      renderPresets()
       renderSlots()
       renderCatalog()
       updateAction()
@@ -789,7 +907,7 @@
     document.getElementById('verified-date').textContent = formatDate(catalog.verifiedAt)
 
     function refreshFilters() {
-      visibleLimit = 10
+      visibleLimit = 12
       const activeCount = [brandEl.value, categoryEl.value, yearEl.value].filter(Boolean).length
       activeFilterCountEl.hidden = activeCount === 0
       activeFilterCountEl.textContent = activeCount
@@ -803,7 +921,7 @@
       filterToggleEl.setAttribute('aria-expanded', String(open))
     })
     showMoreEl.addEventListener('click', () => {
-      visibleLimit += 10
+      visibleLimit += 12
       renderCatalog()
     })
     clearEl.addEventListener('click', () => {
@@ -812,12 +930,34 @@
       lastComparedIds = null
       resultsEl.hidden = true
       scorecardEl.innerHTML = ''
+      if (diffToggleEl) diffToggleEl.hidden = true
       syncUrl([])
       renderAll()
     })
     compareEl.addEventListener('click', () => buildComparison())
-    mobileCompareEl.addEventListener('click', () => buildComparison())
+    mobileCompareEl.addEventListener('click', () => {
+      const freshResults = hasComparison() && !resultsEl.hidden && !isStale()
+      if (freshResults && !resultsInView) {
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      } else {
+        buildComparison()
+      }
+    })
+    if (diffToggleEl && tableEl) {
+      diffToggleEl.addEventListener('click', () => {
+        diffOnly = !diffOnly
+        tableEl.classList.toggle('is-diff-only', diffOnly)
+        diffToggleEl.setAttribute('aria-pressed', String(diffOnly))
+      })
+    }
     if (shareBtnEl) shareBtnEl.addEventListener('click', () => openComparisonShare('share'))
+    if ('IntersectionObserver' in window) {
+      const resultsObserver = new IntersectionObserver(entries => {
+        resultsInView = Boolean(entries[0] && entries[0].isIntersecting)
+        updateAction()
+      }, { threshold: 0.06 })
+      resultsObserver.observe(resultsEl)
+    }
 
     const sharedIds = readSharedSelection()
     if (sharedIds.length >= 2) {
