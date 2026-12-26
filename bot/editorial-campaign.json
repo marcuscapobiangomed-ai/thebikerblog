@@ -82,7 +82,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-25T15:00:00.000Z"
+        "issuedAt": "2026-12-26T13:08:00.124Z"
       }
     },
     {
@@ -93,13 +93,75 @@
       "summary": "Sequência prática de inspeção de pneus, transmissão, freios e fixadores antes de transportar ou viajar com a bicicleta.",
       "category": "manutencao-ajustes",
       "freshness": "evergreen",
-      "status": "planned",
-      "productIds": [],
+      "status": "published",
+      "productIds": [
+        "torquimetro-syncros-2-0",
+        "maquina-limpa-corrente-de-bicicleta-muc-off-x3-dirty",
+        "pastilha-shimano-g05s-resina",
+        "kit-reparo-tubeless-muc-off",
+        "capa-protetora-para-disco-de-freio-muc-off-par",
+        "selante-muc-off-road-e-gravel-puncture-hassle-500ml",
+        "medidor-de-corrente-park-tool-cc-4",
+        "bomba-eletrica-session"
+      ],
       "heroImage": {
-        "mode": "conceptual"
+        "mode": "exact-product",
+        "productId": "torquimetro-syncros-2-0"
       },
-      "imageAssetIds": [],
-      "attempts": 0
+      "imageAssetIds": [
+        "thebiker-torquimetro-syncros-2-0-af26fd5292"
+      ],
+      "attempts": 1,
+      "postPath": "_posts/2026-12-26-revisao-bike-viagens-fim-de-ano.md",
+      "imageManifestPath": "assets/img/posts/revisao-bike-viagens-fim-de-ano/image-manifest.json",
+      "imageStatus": "approved",
+      "imageValidatedAt": "2026-12-26T15:00:00.000Z",
+      "publishedAt": "2026-12-26T15:00:00.000Z",
+      "lastAttemptAt": "2026-12-26T15:00:00.000Z",
+      "aiReview": {
+        "score": 95,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "premiumEditUsed": false,
+        "providers": {
+          "editorialReview": "human-local-review",
+          "gates": "local-evidence-suite"
+        },
+        "generatedAt": "2026-12-26T13:07:40.924Z",
+        "contentHash": "sha256:4ae4f8edfac51860d70829e30ae9919d051ca544d35a1f1dd55e2ec0b85c8573"
+      },
+      "editorialReceipt": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-editorial-2026-08-v3",
+        "origin": "pipeline",
+        "reviewedContentHash": "sha256:4ae4f8edfac51860d70829e30ae9919d051ca544d35a1f1dd55e2ec0b85c8573",
+        "scheduledContentHash": "sha256:4ae4f8edfac51860d70829e30ae9919d051ca544d35a1f1dd55e2ec0b85c8573",
+        "researchHash": null,
+        "sourceHash": null,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "issuedAt": "2026-12-26T13:07:40.924Z",
+        "publishedContentHash": "sha256:4ae4f8edfac51860d70829e30ae9919d051ca544d35a1f1dd55e2ec0b85c8573"
+      },
+      "visualDecision": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-visual-autonomy-v1",
+        "inputHash": "sha256:90cd1325eeea87a1a8537cb070df157807bba7fd840a4492ba6531855ea21049",
+        "mode": "exact-product",
+        "productId": "torquimetro-syncros-2-0",
+        "score": 100,
+        "hardGates": {
+          "semanticMatch": true,
+          "realAsset": true,
+          "explicitProduct": true,
+          "officialSource": true,
+          "approvedRights": true,
+          "publishableResolution": true,
+          "uniqueAsset": true
+        },
+        "blockers": [],
+        "issuedAt": "2026-12-26T13:08:00.243Z"
+      }
     },
     {
       "day": 3,
