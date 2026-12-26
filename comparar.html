@@ -3,7 +3,7 @@ layout: default
 title: "Comparador de Bicicletas Lado a Lado"
 description: "Compare até 3 bicicletas verificadas lado a lado: geometria, peso declarado, grupo de transmissão, freios e custo-benefício no Brasil."
 permalink: /comparar/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 image: "/assets/img/brand/story-aero-bike-1200x675.webp"
 image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
 ---
@@ -42,6 +42,22 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
 
     <div id="comparison-slots" class="comparison-slots" aria-label="Bicicletas selecionadas"></div>
 
+    <div id="compare-command" class="compare-command" aria-label="Painel de comando da comparação">
+      <div class="compare-command__status">
+        <span class="compare-command__eyebrow">Painel de comando // seleção</span>
+        <span class="compare-command__meter" aria-hidden="true">
+          <i class="command-led"></i><i class="command-led"></i><i class="command-led"></i>
+        </span>
+        <strong id="command-count" class="compare-command__count">0/3</strong>
+        <p id="selection-status" role="status" aria-live="polite">Nenhuma bicicleta selecionada.</p>
+      </div>
+      <div class="compare-command__actions">
+        <button id="compare-button" class="compare-button" type="button" disabled>
+          Selecione duas bicicletas
+        </button>
+      </div>
+    </div>
+
     <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="catalog-filters">
       <i class="bi bi-sliders" aria-hidden="true"></i>
       Filtrar modelos
@@ -75,26 +91,35 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
     <div id="comparison-catalog" class="comparison-catalog" aria-live="polite"></div>
     <button id="show-more-bikes" class="show-more-bikes" type="button" hidden>Mostrar mais modelos</button>
 
-    <div class="comparison-action">
-      <button id="compare-button" class="compare-button" type="button" disabled>
-        Selecione duas bicicletas
-      </button>
-      <p id="selection-status" role="status" aria-live="polite">Nenhuma bicicleta selecionada.</p>
-    </div>
-
     <div id="comparator-results" class="comparator-results" hidden tabindex="-1">
       <div class="comparison-results-heading">
         <div>
           <span class="comparator-kicker">Comparação técnica</span>
           <h2>Diferenças entre os modelos</h2>
         </div>
-        <p>Campos sem confirmação aparecem como “Não informado”.</p>
+        <div class="comparison-heading-aside">
+          <p>Campos sem confirmação aparecem como “Não informado”.</p>
+          <button id="share-comparison-button" class="share-comparison-button" type="button" disabled>
+            <i class="bi bi-instagram" aria-hidden="true"></i>
+            <span>
+              <strong>Compartilhar &amp; carrossel IG</strong>
+              <small>Link pronto ou slides 4:5</small>
+            </span>
+          </button>
+        </div>
       </div>
-      <div class="comparison-table-scroll">
-        <table class="comparison-table">
-          <thead id="comparison-header"></thead>
-          <tbody id="comparison-body"></tbody>
-        </table>
+      <p id="comparison-stale-note" class="comparison-stale-note" role="status" hidden>
+        <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+        Seleção alterada — use “Atualizar comparação” para recalcular.
+      </p>
+      <div id="comparison-scorecard" class="comparison-scorecard" aria-label="Resumo das diferenças"></div>
+      <div class="comparison-panel-chrome">
+        <div class="comparison-table-scroll" tabindex="0" aria-label="Tabela de comparação técnica entre os modelos">
+          <table class="comparison-table">
+            <thead id="comparison-header"></thead>
+            <tbody id="comparison-body"></tbody>
+          </table>
+        </div>
       </div>
       <div id="comparison-mobile-cards" class="comparison-mobile-cards" aria-label="Comparação por critério"></div>
       <div id="comparison-veredict" class="comparison-veredict"></div>
@@ -115,4 +140,4 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
 </div>
 
 <script src="{{ site.baseurl }}/assets/js/catalog.js"></script>
-<script src="{{ site.baseurl }}/assets/js/comparator.js?v=5"></script>
+<script src="{{ site.baseurl }}/assets/js/comparator.js?v=6"></script>

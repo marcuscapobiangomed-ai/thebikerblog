@@ -4,13 +4,13 @@
   if (window.TheBikerShare && window.TheBikerShare._initialized) return
 
   var dataEl = document.getElementById('thebiker-share-data')
-  if (!dataEl) return
-
   var config = {}
-  try {
-    config = JSON.parse(dataEl.textContent || '{}')
-  } catch (e) {
-    return
+  if (dataEl) {
+    try {
+      config = JSON.parse(dataEl.textContent || '{}')
+    } catch (e) {
+      config = {}
+    }
   }
 
   var BRAND = {
@@ -38,6 +38,7 @@
   var carouselCaption = ''
   var isRendering = false
   var toastTimer = null
+  var keydownBound = false
 
   function resolveUrl(path) {
     if (!path) return ''
@@ -1198,6 +1199,13 @@
     var natalBadge = carouselTheme === 'natal'
       ? '<span class="tb-share-badge-natal">Edição Especial de Natal</span>'
       : ''
+    var isComparison = config.shareVariant === 'comparison'
+    var shareHint = isComparison
+      ? 'Pronto para mandar em grupos de pedal ou postar nos Stories com a comparação.'
+      : 'Pronto para mandar em grupos de pedal ou postar direto nos Stories da loja.'
+    var copyLinkLabel = isComparison ? 'Copiar link da comparação' : 'Copiar link do artigo'
+    var copyLinkSub = isComparison ? 'Link com UTM para abrir esta comparação' : 'Com UTM para rastrear no Analytics'
+    var captionSub = isComparison ? 'Resumo das diferenças + link + hashtags' : 'Resumo + CTA TheBiker Shop + hashtags'
 
     modalEl = document.createElement('div')
     modalEl.id = 'tb-share-modal'
@@ -1226,7 +1234,7 @@
       '          <canvas id="tb-story-canvas" width="1080" height="1920"></canvas>',
       '        </div>',
       '        <div class="tb-share-actions">',
-      '          <p class="tb-share-hint">Pronto para mandar em grupos de pedal ou postar direto nos Stories da loja.</p>',
+      '          <p class="tb-share-hint">' + shareHint + '</p>',
       '          <button type="button" class="tb-share-action tb-share-action--wa" id="tb-btn-whatsapp">',
       '            <span><strong>WhatsApp Inteligente</strong><small>Mensagem pronta + resumo + link medido</small></span>',
       '          </button>',
@@ -1234,7 +1242,7 @@
       '            <span><strong>Stories do Instagram (9:16)</strong><small>Copia o link com UTM e gera a arte PNG</small></span>',
       '          </button>',
       '          <button type="button" class="tb-share-action" id="tb-btn-copy">',
-      '            <span><strong>Copiar link do artigo</strong><small>Com UTM para rastrear no Analytics</small></span>',
+      '            <span><strong>' + copyLinkLabel + '</strong><small>' + copyLinkSub + '</small></span>',
       '          </button>',
       '          <button type="button" class="tb-share-action" id="tb-btn-native">',
       '            <span><strong>Mais aplicativos</strong><small>Abrir menu nativo do dispositivo</small></span>',
@@ -1273,7 +1281,7 @@
       '            <span><strong>Baixar apenas este slide</strong><small>Salva o PNG exibido acima</small></span>',
       '          </button>',
       '          <button type="button" class="tb-share-action" id="tb-btn-copy-caption">',
-      '            <span><strong>Copiar legenda pronta</strong><small>Resumo + CTA TheBiker Shop + hashtags</small></span>',
+      '            <span><strong>Copiar legenda pronta</strong><small>' + captionSub + '</small></span>',
       '          </button>',
       '        </div>',
       '      </div>',
@@ -1297,9 +1305,12 @@
     modalEl.querySelectorAll('[data-tb-close]').forEach(function (el) {
       el.addEventListener('click', closeModal)
     })
-    document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && modalEl.classList.contains('is-open')) closeModal()
-    })
+    if (!keydownBound) {
+      keydownBound = true
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && modalEl && modalEl.classList.contains('is-open')) closeModal()
+      })
+    }
 
     // Tabs
     modalEl.querySelectorAll('[data-tb-tab]').forEach(function (btn) {
@@ -1447,6 +1458,27 @@
     return modalEl
   }
 
+  function applyConfig(nextConfig) {
+    if (!nextConfig || typeof nextConfig !== 'object') return
+    config = nextConfig
+    if (modalEl && modalEl.parentNode) modalEl.parentNode.removeChild(modalEl)
+    modalEl = null
+    storyCanvas = null
+    carouselCanvas = null
+    activeTab = 'share'
+    currentSlideIdx = 0
+    slides = []
+    carouselTheme = ''
+    carouselCaption = ''
+    isRendering = false
+  }
+
+  function openModalWithConfig(nextConfig, initialTab) {
+    applyConfig(nextConfig)
+    activeTab = initialTab || 'share'
+    openModal(activeTab)
+  }
+
   function openModal(initialTab) {
     buildModal()
     modalEl.classList.add('is-open')
@@ -1463,6 +1495,7 @@
   window.TheBikerShare = {
     _initialized: true,
     open: openModal,
+    openWith: openModalWithConfig,
     close: closeModal,
     renderSlideToCanvas: renderSlideToCanvas
   }

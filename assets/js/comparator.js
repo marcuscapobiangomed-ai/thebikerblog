@@ -2,6 +2,7 @@
   'use strict'
 
   const BASE = window.location.pathname.includes('/thebikerblog') ? '/thebikerblog' : ''
+  const SHARE_SCRIPT_URL = `${BASE}/assets/js/post-share.js?v=4`
   const CATEGORY_LABELS = {
     'road-endurance': 'Estrada endurance',
     'road-race': 'Estrada performance',
@@ -10,6 +11,18 @@
     'e-mtb': 'E-MTB',
     gravel: 'Gravel',
     triathlon: 'Triathlon'
+  }
+  const GROUP_META = {
+    conjunto: {
+      index: '01',
+      label: 'Conjunto',
+      hint: 'Categoria, quadro, grupo, transmissão e freios'
+    },
+    numeros: {
+      index: '02',
+      label: 'Números',
+      hint: 'Peso declarado e preço observado'
+    }
   }
 
   document.addEventListener('DOMContentLoaded', async function() {
@@ -29,6 +42,8 @@
     const resultsEl = document.getElementById('comparator-results')
     const headerEl = document.getElementById('comparison-header')
     const bodyEl = document.getElementById('comparison-body')
+    const scorecardEl = document.getElementById('comparison-scorecard')
+    const staleNoteEl = document.getElementById('comparison-stale-note')
     const conclusionEl = document.getElementById('comparison-veredict')
     const errorEl = document.getElementById('comparator-error')
     const filterToggleEl = document.getElementById('filter-toggle')
@@ -41,11 +56,19 @@
     const mobileStatusEl = document.getElementById('mobile-selection-status')
     const mobileCompareEl = document.getElementById('mobile-compare-button')
     const mobileResultsEl = document.getElementById('comparison-mobile-cards')
+    const commandEl = document.getElementById('compare-command')
+    const commandCountEl = document.getElementById('command-count')
+    const commandLeds = commandEl ? Array.prototype.slice.call(commandEl.querySelectorAll('.command-led')) : []
+    const shareBtnEl = document.getElementById('share-comparison-button')
+    const tableEl = document.querySelector('.comparison-table')
+    const SHARE_COVER_IMAGE = '/assets/img/brand/story-aero-bike-1200x675.webp'
 
     let catalog
     const selectedIds = [null, null, null]
     let activeSlot = 0
     let visibleLimit = 10
+    let lastComparedIds = null
+    let shareScriptPromise = null
 
     try {
       catalog = await TheBikerBlog.utils.loadCatalog()
@@ -72,14 +95,37 @@
       return CATEGORY_LABELS[category] || String(category || 'Categoria não informada').replace(/-/g, ' ')
     }
 
+    function numericValue(value) {
+      if (value == null || value === '') return null
+      const number = Number(value)
+      return Number.isFinite(number) ? number : null
+    }
+
     function formatPrice(price) {
-      return price ? `R$ ${Number(price).toLocaleString('pt-BR')}` : 'Preço não informado'
+      const value = numericValue(price)
+      return value == null ? 'Preço não informado' : `R$ ${value.toLocaleString('pt-BR')}`
+    }
+
+    function formatWeight(kg) {
+      const value = numericValue(kg)
+      return value == null ? 'Não informado' : `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg`
+    }
+
+    function formatDateNumeric(date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return 'data não informada'
+      const parts = date.split('-')
+      return `${parts[2]}/${parts[1]}/${parts[0]}`
+    }
+
+    function formatDate(date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return 'Data de verificação não informada'
+      return `Dados conferidos em ${new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))}`
     }
 
     function confirmedText(value) {
       if (!value) return 'Não informado'
       const normalized = String(value).toLowerCase()
-    return normalized.includes('não confirmado') || normalized.includes('não informado') || normalized.includes('pendente')
+      return normalized.includes('não confirmado') || normalized.includes('não informado') || normalized.includes('pendente')
         ? 'Não informado'
         : value
     }
@@ -90,13 +136,53 @@
       return translations[String(confirmed).toLowerCase()] || confirmed
     }
 
-    function formatDate(date) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return 'Data de verificação não informada'
-      return `Dados conferidos em ${new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))}`
+    function frameLabel(value) {
+      return translateValue(value, { carbon: 'Carbono', aluminum: 'Alumínio', aluminium: 'Alumínio' })
+    }
+
+    function shiftingLabel(value) {
+      return translateValue(value, { mechanical: 'Mecânica', electronic: 'Eletrônica', wireless: 'Eletrônica sem fio' })
+    }
+
+    function isMissingValue(value) {
+      return /não informado|preço não informado/i.test(String(value == null ? '' : value))
+    }
+
+    function normalizeValue(value) {
+      return isMissingValue(value) ? 'Não informado' : String(value)
+    }
+
+    function truncateText(value, max) {
+      const text = String(value == null ? '' : value).replace(/\s+/g, ' ').trim()
+      if (text.length <= max) return text
+      return text.slice(0, max - 1).replace(/\s+\S*$/, '') + '…'
+    }
+
+    function slugify(value) {
+      return String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
     }
 
     function bikeById(id) {
       return bikes.find(bike => bike.id === id)
+    }
+
+    function sameSelection(a, b) {
+      if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false
+      return a.every((id, index) => id === b[index])
+    }
+
+    function hasComparison() {
+      return Array.isArray(lastComparedIds) && lastComparedIds.length >= 2
+    }
+
+    function isStale() {
+      if (!hasComparison()) return false
+      return !sameSelection(selectedIds.filter(Boolean), lastComparedIds)
     }
 
     function populateFilter(select, values, prefix) {
@@ -141,7 +227,6 @@
           const index = Number(button.dataset.removeSlot)
           selectedIds[index] = null
           activeSlot = index
-          resultsEl.hidden = true
           renderAll()
         })
       })
@@ -198,59 +283,496 @@
         const bike = bikeById(id)
         if (bike && typeof TheBikerBlog.trackCompareAdd === 'function') TheBikerBlog.trackCompareAdd(bike.id, bike.brand, bike.model)
       }
-      resultsEl.hidden = true
       renderAll()
+    }
+
+    function syncUrl(ids) {
+      if (!window.history || typeof window.history.replaceState !== 'function') return
+      try {
+        const url = new URL(window.location.href)
+        if (Array.isArray(ids) && ids.length >= 2) url.searchParams.set('bikes', ids.join(','))
+        else url.searchParams.delete('bikes')
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash)
+      } catch (error) {}
+    }
+
+    function readSharedSelection() {
+      try {
+        const raw = new URLSearchParams(window.location.search).get('bikes')
+        if (!raw) return []
+        const ids = []
+        raw.split(',').forEach(part => {
+          const id = part.trim()
+          if (id && bikeById(id) && ids.indexOf(id) < 0 && ids.length < 3) ids.push(id)
+        })
+        return ids
+      } catch (error) {
+        return []
+      }
     }
 
     function updateAction() {
       const count = selectedIds.filter(Boolean).length
       const selected = selectedIds.map(bikeById).filter(Boolean)
+      const stale = isStale()
+      const freshResults = hasComparison() && !resultsEl.hidden && !stale
+
       clearEl.hidden = count === 0
+      if (commandEl) {
+        commandEl.classList.toggle('is-ready', count >= 2)
+        commandEl.classList.toggle('is-stale', stale)
+      }
+      if (commandCountEl) commandCountEl.textContent = `${count}/3`
+      commandLeds.forEach((led, index) => {
+        led.classList.toggle('is-on', index < count)
+        led.classList.toggle('is-next', index === count && count < 3)
+      })
+
       compareEl.disabled = count < 2
-      compareEl.textContent = count < 2 ? 'Selecione duas bicicletas' : `Comparar ${count} bicicletas selecionadas`
-      statusEl.textContent = count === 0 ? 'Nenhuma bicicleta selecionada.' : count === 1 ? 'Selecione mais uma bicicleta para comparar.' : `${count} bicicletas prontas para comparação.`
-      mobileBarEl.hidden = count === 0
+      compareEl.textContent = count < 2
+        ? (count === 1 ? 'Selecione mais uma bike' : 'Selecione duas bicicletas')
+        : stale ? 'Atualizar comparação →' : `Comparar ${count} bikes →`
+      statusEl.textContent = count === 0
+        ? 'Nenhuma bicicleta selecionada.'
+        : count === 1
+          ? 'Selecione mais uma bicicleta para comparar.'
+          : stale
+            ? 'Seleção alterada: atualize a comparação.'
+            : `${count} bicicletas prontas para comparação.`
+
+      mobileBarEl.hidden = count === 0 || freshResults
       mobileCountEl.textContent = `${count} de 3 selecionadas`
-      mobileStatusEl.textContent = count < 2 ? 'Escolha mais uma bike' : 'Pronto para comparar'
+      mobileStatusEl.textContent = count < 2 ? 'Escolha mais uma bike' : stale ? 'Seleção alterada' : 'Pronto para comparar'
       mobileCompareEl.disabled = count < 2
-      mobileCompareEl.textContent = count < 2 ? 'Comparar' : `Comparar ${count}`
+      mobileCompareEl.textContent = count < 2 ? 'Comparar' : stale ? 'Atualizar' : `Comparar ${count}`
       mobileSelectedEl.innerHTML = selected.map(bike => `<img src="${escapeHtml(imageUrl(bike))}" alt="" width="42" height="42" loading="lazy">`).join('')
+
+      if (staleNoteEl) staleNoteEl.hidden = !stale || resultsEl.hidden
+      if (shareBtnEl) {
+        shareBtnEl.disabled = !freshResults
+        shareBtnEl.title = freshResults
+          ? 'Gerar link e carrossel do Instagram com esta comparação'
+          : stale
+            ? 'Atualize a comparação para compartilhar'
+            : 'Gere uma comparação para compartilhar'
+      }
     }
 
     const LABELS = {
-      category: { label: 'Categoria', fn: bike => categoryLabel(bike.category) },
-      frameMaterial: { label: 'Material do quadro', fn: bike => translateValue(bike.frameMaterial, { carbon: 'Carbono', aluminum: 'Alumínio', aluminium: 'Alumínio' }) },
-      groupset: { label: 'Grupo', fn: bike => confirmedText(bike.groupset) },
-      speeds: { label: 'Velocidades', fn: bike => bike.speeds ? `${bike.speeds}v` : 'Não informado' },
-      shifting: { label: 'Transmissão', fn: bike => translateValue(bike.shifting, { mechanical: 'Mecânica', electronic: 'Eletrônica', wireless: 'Eletrônica sem fio' }) },
-      brakeType: { label: 'Freios', fn: bike => translateValue(bike.brakeType, { 'hydraulic-disc': 'Disco hidráulico', 'mechanical-disc': 'Disco mecânico', rim: 'Aro' }) },
-      weightKg: { label: 'Peso declarado', fn: bike => bike.weightKg ? `${bike.weightKg} kg` : 'Não informado' },
-      price: { label: 'Preço observado', fn: bike => formatPrice(bike.priceLowest) }
+      category: { group: 'conjunto', icon: 'bi-signpost-split', label: 'Categoria', fn: bike => categoryLabel(bike.category) },
+      frameMaterial: { group: 'conjunto', icon: 'bi-hexagon', label: 'Material do quadro', fn: bike => frameLabel(bike.frameMaterial) },
+      groupset: { group: 'conjunto', icon: 'bi-gear-wide-connected', label: 'Grupo', fn: bike => confirmedText(bike.groupset) },
+      speeds: { group: 'conjunto', icon: 'bi-sliders', label: 'Velocidades', fn: bike => bike.speeds ? `${bike.speeds}v` : 'Não informado' },
+      shifting: { group: 'conjunto', icon: 'bi-lightning-charge', label: 'Transmissão', fn: bike => shiftingLabel(bike.shifting) },
+      brakeType: { group: 'conjunto', icon: 'bi-record-circle', label: 'Freios', fn: bike => translateValue(bike.brakeType, { 'hydraulic-disc': 'Disco hidráulico', 'mechanical-disc': 'Disco mecânico', rim: 'Aro' }) },
+      weightKg: { group: 'numeros', icon: 'bi-speedometer2', label: 'Peso declarado', fn: bike => formatWeight(bike.weightKg), numeric: bike => numericValue(bike.weightKg), kind: 'weight' },
+      price: { group: 'numeros', icon: 'bi-tag', label: 'Preço observado', fn: bike => formatPrice(bike.priceLowest), numeric: bike => numericValue(bike.priceLowest), kind: 'price' }
+    }
+    const CRITERIA = Object.keys(LABELS).map(key => Object.assign({ key }, LABELS[key]))
+
+    function computeRows(selected) {
+      return CRITERIA.map(spec => {
+        const values = selected.map(bike => normalizeValue(spec.fn(bike)))
+        const different = new Set(values).size > 1
+        let deltas = null
+        if (typeof spec.numeric === 'function') {
+          const numeric = selected.map(spec.numeric)
+          const present = numeric.filter(value => value != null)
+          if (present.length >= 2 && new Set(present).size > 1) {
+            const min = Math.min.apply(null, present)
+            deltas = numeric.map(value => value == null ? null : value - min)
+          }
+        }
+        return { spec, values, different, deltas }
+      })
     }
 
-    function buildComparison() {
+    function deltaTextFor(row, index) {
+      if (!row.deltas) return ''
+      const delta = row.deltas[index]
+      if (delta == null) return ''
+      if (delta === 0) return row.spec.kind === 'weight' ? 'mais leve' : 'menor preço'
+      if (row.spec.kind === 'weight') return `+${delta.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg`
+      return `+R$ ${delta.toLocaleString('pt-BR')}`
+    }
+
+    function priceStats(selected) {
+      const entries = selected
+        .map(bike => ({ bike, price: numericValue(bike.priceLowest) }))
+        .filter(entry => entry.price != null)
+        .sort((a, b) => a.price - b.price)
+      if (!entries.length) return { entries, min: null, max: null, delta: null }
+      const min = entries[0]
+      const max = entries[entries.length - 1]
+      return { entries, min, max, delta: max.price - min.price }
+    }
+
+    function shiftingStats(selected) {
+      const counts = new Map()
+      selected.forEach(bike => {
+        const label = shiftingLabel(bike.shifting)
+        const current = counts.get(label) || { label, count: 0 }
+        current.count += 1
+        counts.set(label, current)
+      })
+      return Array.from(counts.values())
+    }
+
+    function weightStats(selected) {
+      const entries = selected
+        .map(bike => ({ bike, weight: numericValue(bike.weightKg) }))
+        .filter(entry => entry.weight != null)
+        .sort((a, b) => a.weight - b.weight)
+      if (!entries.length) return { entries, min: null }
+      return { entries, min: entries[0] }
+    }
+
+    function buildScorecard(selected, rows) {
+      const diffCount = rows.filter(row => row.different).length
+      const sameCount = rows.length - diffCount
+      const price = priceStats(selected)
+      const shifting = shiftingStats(selected)
+      const weight = weightStats(selected)
+
+      let priceValue = 'Não informado'
+      let priceDetail = 'Preço ainda não confirmado no catálogo'
+      if (price.entries.length >= 2) {
+        if (price.delta === 0) {
+          priceValue = 'Sem diferença'
+          priceDetail = `Todos os modelos em ${formatPrice(price.min.price)}`
+        } else {
+          priceValue = `R$ ${price.delta.toLocaleString('pt-BR')}`
+          priceDetail = `${price.min.bike.model}: ${formatPrice(price.min.price)} → ${price.max.bike.model}: ${formatPrice(price.max.price)}`
+        }
+      } else if (price.entries.length === 1) {
+        priceValue = formatPrice(price.min.price)
+        priceDetail = `Só ${price.min.bike.model} tem preço confirmado`
+      }
+
+      let shiftingValue = 'Não informado'
+      let shiftingDetail = 'Transmissão ainda não confirmada'
+      if (shifting.length === 1) {
+        shiftingValue = shifting[0].label
+        shiftingDetail = 'Mesma transmissão em todas as bikes'
+      } else if (shifting.length > 1) {
+        shiftingValue = shifting.map(item => item.label).join(' × ')
+        shiftingDetail = shifting.map(item => `${item.label} (${item.count})`).join(' • ')
+      }
+
+      let weightValue = 'Não informado'
+      let weightDetail = 'Peso ainda não confirmado no catálogo'
+      if (weight.min) {
+        weightValue = formatWeight(weight.min.weight)
+        weightDetail = `Declarado por ${weight.min.bike.brand} ${weight.min.bike.model}`
+      }
+
+      const gauge = rows.map(row => `<span class="gauge-seg${row.different ? ' is-diff' : ''}"></span>`).join('')
+      const diagnostics = [
+        { label: 'Δ Preço', value: priceValue, detail: priceDetail },
+        { label: 'Transmissão', value: shiftingValue, detail: shiftingDetail },
+        { label: 'Menor peso declarado', value: weightValue, detail: weightDetail }
+      ]
+
+      return `<div class="scorecard-top">
+        <div class="scorecard-gauge" style="grid-template-columns:repeat(${rows.length},minmax(0,1fr))" role="img" aria-label="${diffCount} de ${rows.length} critérios diferentes">${gauge}</div>
+        <div class="scorecard-stats">
+          <div class="scorecard-stat"><small>Critérios</small><strong>${String(rows.length).padStart(2, '0')}</strong></div>
+          <div class="scorecard-stat is-diff"><small>Diferenças</small><strong>${String(diffCount).padStart(2, '0')}</strong></div>
+          <div class="scorecard-stat"><small>Iguais</small><strong>${String(sameCount).padStart(2, '0')}</strong></div>
+        </div>
+      </div>
+      <p class="scorecard-kicker">Comparação técnica // ${String(rows.length).padStart(2, '0')} critérios · Preços observados · Dados conferidos em ${formatDateNumeric(catalog.verifiedAt)}</p>
+      <div class="scorecard-deltas">
+        ${diagnostics.map(item => `<div class="scorecard-delta"><small>${escapeHtml(item.label)}</small><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.detail)}</span></div>`).join('')}
+      </div>`
+    }
+
+    function renderCell(row, index) {
+      const value = row.values[index]
+      const missing = isMissingValue(value)
+      const delta = deltaTextFor(row, index)
+      const classes = [
+        row.different ? 'diff-cell' : '',
+        typeof row.spec.numeric === 'function' ? 'cell-numeric' : '',
+        missing ? 'is-missing' : ''
+      ].filter(Boolean).join(' ')
+      const deltaMarkup = typeof row.spec.numeric === 'function' && delta
+        ? `<span class="cell-delta${row.deltas[index] === 0 ? ' is-base' : ''}">${escapeHtml(delta)}</span>`
+        : ''
+      return `<td${classes ? ` class="${classes}"` : ''}><span class="cell-value${missing ? ' is-missing' : ''}">${escapeHtml(value)}</span>${deltaMarkup}</td>`
+    }
+
+    function renderMobileCard(selected, row) {
+      const values = row.values.map((value, index) => {
+        const missing = isMissingValue(value)
+        const delta = deltaTextFor(row, index)
+        const deltaMarkup = delta
+          ? `<small class="mobile-delta${row.deltas[index] === 0 ? ' is-base' : ''}">${escapeHtml(delta)}</small>`
+          : ''
+        return `<p${missing ? ' class="is-missing"' : ''}><span>${escapeHtml(selected[index].brand)} ${escapeHtml(selected[index].model)}</span><strong>${escapeHtml(value)}${deltaMarkup}</strong></p>`
+      }).join('')
+      return `<section class="mobile-criteria-card${row.different ? ' has-difference' : ''}">
+        <h3><span><i class="bi ${row.spec.icon}" aria-hidden="true"></i>${escapeHtml(row.spec.label)}</span>${row.different ? '<b class="criteria-flag" aria-label="Difere entre os modelos">Δ</b>' : ''}</h3>
+        <div>${values}</div>
+      </section>`
+    }
+
+    function renderMobileCards(selected, rows) {
+      const diffRows = rows.filter(row => row.different)
+      const sameRows = rows.filter(row => !row.different)
+      const diffMarkup = diffRows.length
+        ? diffRows.map(row => renderMobileCard(selected, row)).join('')
+        : '<p class="mobile-no-diff">Nenhuma diferença nos critérios conferidos: as fichas estão iguais.</p>'
+      const equalMarkup = sameRows.length
+        ? `<details class="mobile-equal-details">
+            <summary>Critérios iguais (${sameRows.length}) <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+            <div>${sameRows.map(row => renderMobileCard(selected, row)).join('')}</div>
+          </details>`
+        : ''
+      return `<div class="mobile-criteria-head"><span>O que difere (${diffRows.length})</span><small>${diffRows.length ? 'Critérios iguais ficam recolhidos abaixo' : 'Fichas iguais nos critérios conferidos'}</small></div>${diffMarkup}${equalMarkup}`
+    }
+
+    function buildComparison(options) {
+      options = options || {}
       const selected = selectedIds.map(bikeById).filter(Boolean)
       if (selected.length < 2) return
-      headerEl.innerHTML = `<tr><th class="criteria-col">Critério</th>${selected.map(bike => `<th><img src="${escapeHtml(imageUrl(bike))}" alt="" width="160" height="100"><span>${escapeHtml(bike.brand)}</span><strong>${escapeHtml(bike.model)}</strong></th>`).join('')}</tr>`
-      bodyEl.innerHTML = Object.values(LABELS).map(spec => {
-        const values = selected.map(spec.fn)
-        const different = new Set(values).size > 1
-        return `<tr><th scope="row" class="criteria-col">${escapeHtml(spec.label)}</th>${values.map(value => `<td${different ? ' class="diff-cell"' : ''}>${escapeHtml(value)}</td>`).join('')}</tr>`
-      }).join('')
-      mobileResultsEl.innerHTML = Object.values(LABELS).map(spec => {
-        const values = selected.map(spec.fn)
-        const different = new Set(values).size > 1
-        return `<section class="mobile-criteria-card${different ? ' has-difference' : ''}">
-          <h3>${escapeHtml(spec.label)}</h3>
-          <div>${selected.map((bike, index) => `<p><span>${escapeHtml(bike.brand)} ${escapeHtml(bike.model)}</span><strong>${escapeHtml(values[index])}</strong></p>`).join('')}</div>
-        </section>`
-      }).join('')
+      const rows = computeRows(selected)
+
+      headerEl.innerHTML = `<tr>
+        <th class="criteria-col" scope="col"><span class="th-kicker">Ficha técnica</span>Critério</th>
+        ${selected.map(bike => `<th scope="col" class="bike-col">
+          <div class="th-bike">
+            <span class="th-bike-image"><img src="${escapeHtml(imageUrl(bike))}" alt="" width="160" height="100"></span>
+            <div class="th-bike-copy">
+              <span>${escapeHtml(bike.brand)}</span>
+              <strong>${escapeHtml(bike.model)}</strong>
+              <small>${escapeHtml(bike.year)} · ${escapeHtml(categoryLabel(bike.category))}</small>
+            </div>
+          </div>
+        </th>`).join('')}
+      </tr>`
+
+      if (tableEl) {
+        tableEl.classList.toggle('is-two', selected.length === 2)
+        tableEl.classList.toggle('is-three', selected.length === 3)
+      }
+
+      let bodyHtml = ''
+      Object.keys(GROUP_META).forEach(groupId => {
+        const group = GROUP_META[groupId]
+        const groupRows = rows.filter(row => row.spec.group === groupId)
+        if (!groupRows.length) return
+        bodyHtml += `<tr class="comparison-group-row"><th colspan="${selected.length + 1}" scope="colgroup"><span class="group-index">${group.index}</span><span class="group-name">${escapeHtml(group.label)}</span><small>${escapeHtml(group.hint)}</small></th></tr>`
+        groupRows.forEach(row => {
+          bodyHtml += `<tr class="comparison-row ${row.different ? 'is-different' : 'is-same'} row-${row.spec.key.toLowerCase()}" tabindex="0">
+            <th scope="row" class="criteria-col">
+              <span class="criteria-main"><i class="bi ${row.spec.icon}" aria-hidden="true"></i>${escapeHtml(row.spec.label)}</span>
+              ${row.different ? '<span class="criteria-flag" aria-label="Difere entre os modelos">Δ</span>' : ''}
+            </th>
+            ${row.values.map((_, index) => renderCell(row, index)).join('')}
+          </tr>`
+        })
+      })
+      bodyEl.innerHTML = bodyHtml
+      scorecardEl.innerHTML = buildScorecard(selected, rows)
+      mobileResultsEl.innerHTML = renderMobileCards(selected, rows)
       conclusionEl.innerHTML = `<div class="veredict-container"><i class="bi bi-info-circle" aria-hidden="true"></i><div><h3>Leitura responsável</h3><p>As diferenças acima usam somente dados confirmados no catálogo. “Não informado” significa que a informação ainda não foi integrada ou validada — não representa ausência do componente.</p></div></div>`
+
+      lastComparedIds = selected.map(bike => bike.id)
       resultsEl.hidden = false
-      mobileBarEl.hidden = true
-      resultsEl.focus({ preventScroll: true })
-      resultsEl.scrollIntoView({ behavior: 'auto', block: 'start' })
-      if (typeof TheBikerBlog.trackCompareComplete === 'function') TheBikerBlog.trackCompareComplete(selected.map(bike => bike.id))
+      updateAction()
+      syncUrl(lastComparedIds)
+
+      if (options.scroll !== false) {
+        resultsEl.focus({ preventScroll: true })
+        resultsEl.scrollIntoView({ behavior: 'auto', block: 'start' })
+      }
+      if (options.track !== false && typeof TheBikerBlog.trackCompareComplete === 'function') {
+        TheBikerBlog.trackCompareComplete(selected.map(bike => bike.id))
+      }
+    }
+
+    function priceSummaryText(price) {
+      if (!price.entries.length) return 'não informado'
+      if (price.entries.length === 1) return `${formatPrice(price.min.price)} (${price.min.bike.model})`
+      if (price.delta === 0) return `${formatPrice(price.min.price)} (todos)`
+      return `${formatPrice(price.min.price)} a ${formatPrice(price.max.price)}`
+    }
+
+    function shiftingSummaryText(shifting) {
+      if (!shifting.length) return 'não informado'
+      return shifting.map(item => item.count > 1 ? `${item.label} (${item.count})` : item.label).join(' × ')
+    }
+
+    function weightSummaryText(weight) {
+      if (!weight.min) return 'não informado'
+      return `${formatWeight(weight.min.weight)} (${weight.min.bike.model})`
+    }
+
+    function buildShareConfig(selected, rows) {
+      const diffCount = rows.filter(row => row.different).length
+      const total = rows.length
+      const price = priceStats(selected)
+      const shifting = shiftingStats(selected)
+      const weight = weightStats(selected)
+      const priceText = priceSummaryText(price)
+      const shiftingText = shiftingSummaryText(shifting)
+      const weightText = weightSummaryText(weight)
+
+      const shareUrl = new URL(window.location.href)
+      shareUrl.hash = ''
+      shareUrl.search = ''
+      shareUrl.searchParams.set('bikes', selected.map(bike => bike.id).join(','))
+      const url = shareUrl.toString()
+
+      const models = selected.map(bike => bike.model)
+      const names = selected.map(bike => `${bike.brand} ${bike.model}`)
+      const slides = []
+
+      slides.push({
+        type: 'cover',
+        eyebrow: `COMPARAÇÃO TÉCNICA • ${selected.length} BIKES`,
+        title: models.join(' VS '),
+        meta: `${String(total).padStart(2, '0')} CRITÉRIOS • ${String(diffCount).padStart(2, '0')} DIFERENÇAS`,
+        footer: 'DESLIZE →',
+        image: SHARE_COVER_IMAGE,
+        focus_x: 0.5
+      })
+
+      slides.push({
+        type: 'list',
+        eyebrow: 'AS BIKES EM JOGO',
+        title: 'FICHA RÁPIDA DE CADA MODELO',
+        footer: 'VER O QUE MUDA →',
+        items: selected.map(bike => ({
+          tag: numericValue(bike.priceLowest) == null ? 's/ preço' : formatPrice(bike.priceLowest),
+          label: `${bike.brand} ${bike.model}`,
+          desc: [
+            categoryLabel(bike.category),
+            frameLabel(bike.frameMaterial),
+            truncateText(shiftingLabel(bike.shifting), 24),
+            truncateText(confirmedText(bike.groupset), 28)
+          ].join(' • '),
+          image: bike.image
+        }))
+      })
+
+      const diffRows = rows.filter(row => row.different)
+      if (!diffRows.length) {
+        slides.push({
+          type: 'text',
+          eyebrow: 'FICHAS EQUIVALENTES',
+          title: 'NENHUMA DIFERENÇA NOS CRITÉRIOS CONFERIDOS',
+          body: `Os ${total} critérios comparados têm os mesmos valores confirmados entre as bikes selecionadas. Confira os detalhes no comparador do TheBiker.`,
+          footer: 'PRÓXIMO →'
+        })
+      } else {
+        const pageSize = 3
+        const pages = Math.ceil(diffRows.length / pageSize)
+        const maxName = selected.length > 2 ? 16 : 22
+        for (let page = 0; page < pages; page++) {
+          const chunk = diffRows.slice(page * pageSize, (page + 1) * pageSize)
+          slides.push({
+            type: 'list',
+            eyebrow: `DIFERENÇAS • ${String(page + 1).padStart(2, '0')}/${String(pages).padStart(2, '0')}`,
+            title: pages > 1 ? 'ONDE AS FICHAS MUDAM' : 'O QUE MUDA ENTRE AS BIKES',
+            footer: page === pages - 1 ? 'LEIA ANTES DE DECIDIR →' : 'MAIS DIFERENÇAS →',
+            items: chunk.map((row, index) => ({
+              tag: `Δ${String(page * pageSize + index + 1).padStart(2, '0')}`,
+              label: row.spec.label,
+              desc: row.values.map((value, bikeIndex) => `${truncateText(selected[bikeIndex].model, maxName)}: ${value}`).join(' • ')
+            }))
+          })
+        }
+      }
+
+      slides.push({
+        type: 'text',
+        eyebrow: 'LEITURA RESPONSÁVEL',
+        title: 'DADO CONFERIDO, NÃO ACHISMO',
+        body: `“Não informado” significa que o dado ainda não foi integrado ou validado no catálogo — não representa ausência do componente. Dados conferidos em ${formatDateNumeric(catalog.verifiedAt)}; preços observados podem mudar.`,
+        footer: 'MONTE A SUA →'
+      })
+
+      slides.push({
+        type: 'cta',
+        eyebrow: 'COMPARE VOCÊ TAMBÉM',
+        title: 'MONTE SUA PRÓPRIA COMPARAÇÃO',
+        body: 'Escolha 2 ou 3 bikes no comparador do TheBiker e veja as diferenças lado a lado, com dados conferidos.',
+        cta: 'BLOG.THEBIKER.COM.BR/COMPARAR',
+        sub: 'Salve este carrossel e mande para quem está escolhendo bike.'
+      })
+
+      const caption = [
+        `${names.join(' × ')} — comparação técnica 🚴`,
+        '',
+        `Das ${total} fichas conferidas, ${diffCount} ${diffCount === 1 ? 'critério muda' : 'critérios mudam'} entre as bikes.`,
+        `• Preço observado: ${priceText}`,
+        `• Transmissão: ${shiftingText}`,
+        `• Menor peso declarado: ${weightText}`,
+        '',
+        '“Não informado” significa dado ainda não confirmado no catálogo — não é ausência do componente.',
+        `Dados conferidos em ${formatDateNumeric(catalog.verifiedAt)}. Preços observados podem mudar.`,
+        '',
+        `🔗 Monte a sua comparação: ${url}`,
+        '',
+        '#thebiker #comparadordebikes #ciclismo #bikedestrada #gravelbike #mtb'
+      ].join('\n')
+
+      return {
+        title: `Comparação técnica: ${names.join(' vs ')}`,
+        slug: `comparador-${selected.map(bike => slugify(bike.model).slice(0, 18) || 'bike').join('-vs-')}`,
+        url,
+        categoryLabel: 'Comparador de Bikes',
+        shareVariant: 'comparison',
+        readingTime: 1,
+        directAnswer: `${models.join(' vs ')}: ${diffCount} de ${total} critérios diferentes. Preço observado: ${priceText}.`,
+        image: SHARE_COVER_IMAGE,
+        logoLight: '/assets/img/brand/the-biker-blog-logo-light.png',
+        santaHat: '/assets/img/system/santa-hat-realistic.png',
+        baseUrl: BASE,
+        carousel: {
+          theme: 'carbon',
+          footer_label: 'Comparador TheBiker',
+          caption,
+          slides
+        }
+      }
+    }
+
+    function loadShareScript() {
+      if (window.TheBikerShare && typeof window.TheBikerShare.openWith === 'function') return Promise.resolve()
+      if (shareScriptPromise) return shareScriptPromise
+      shareScriptPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = SHARE_SCRIPT_URL
+        script.async = true
+        script.onload = () => {
+          if (window.TheBikerShare && typeof window.TheBikerShare.openWith === 'function') resolve()
+          else reject(new Error('post-share.js carregou sem a API de comparação'))
+        }
+        script.onerror = () => {
+          shareScriptPromise = null
+          reject(new Error('Falha ao carregar post-share.js'))
+        }
+        document.head.appendChild(script)
+      })
+      return shareScriptPromise
+    }
+
+    function openComparisonShare(tab) {
+      const selected = selectedIds.map(bikeById).filter(Boolean)
+      if (selected.length < 2 || !hasComparison() || isStale()) return
+      const config = buildShareConfig(selected, computeRows(selected))
+      loadShareScript().then(() => {
+        window.TheBikerShare.openWith(config, tab || 'share')
+      }).catch(error => {
+        console.error(error)
+        if (shareBtnEl) {
+          shareBtnEl.classList.add('has-error')
+          window.setTimeout(() => shareBtnEl.classList.remove('has-error'), 2400)
+        }
+      })
     }
 
     function renderAll() {
@@ -287,11 +809,25 @@
     clearEl.addEventListener('click', () => {
       selectedIds.fill(null)
       activeSlot = 0
+      lastComparedIds = null
       resultsEl.hidden = true
+      scorecardEl.innerHTML = ''
+      syncUrl([])
       renderAll()
     })
-    compareEl.addEventListener('click', buildComparison)
-    mobileCompareEl.addEventListener('click', buildComparison)
-    renderAll()
+    compareEl.addEventListener('click', () => buildComparison())
+    mobileCompareEl.addEventListener('click', () => buildComparison())
+    if (shareBtnEl) shareBtnEl.addEventListener('click', () => openComparisonShare('share'))
+
+    const sharedIds = readSharedSelection()
+    if (sharedIds.length >= 2) {
+      selectedIds.fill(null)
+      sharedIds.forEach((id, index) => { selectedIds[index] = id })
+      activeSlot = sharedIds.length < 3 ? sharedIds.length : 2
+      renderAll()
+      buildComparison({ track: false, scroll: true })
+    } else {
+      renderAll()
+    }
   })
 })()
