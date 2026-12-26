@@ -104,7 +104,7 @@ function createStorage() {
   }
 }
 
-function runBrowserScenario({ url, referrer = '', webdriver = false, userAgent = 'Mozilla/5.0' }) {
+function runBrowserScenario({ url, referrer = '', webdriver = false, userAgent = 'Mozilla/5.0', links = [] }) {
   const parsed = new URL(url)
   const appendedScripts = []
   const gtagCalls = []
@@ -153,7 +153,7 @@ function runBrowserScenario({ url, referrer = '', webdriver = false, userAgent =
       return id === 'privacyBanner' ? banner : null
     },
     querySelector() { return null },
-    querySelectorAll() { return [] },
+    querySelectorAll(selector) { return selector === 'a[href]' ? links : [] },
     addEventListener() {}
   }
 
@@ -324,6 +324,38 @@ function runBrowserScenario({ url, referrer = '', webdriver = false, userAgent =
   expect(plainUrl.searchParams.get('utm_content') === 'article_body', 'UTM utm_content deve preservar placement')
   const explicitUrl = new URL(explicitLink.href)
   expect(explicitUrl.searchParams.get('utm_campaign') === 'custom-camp', 'UTM explícita não deve ser sobrescrita')
+}
+
+// Cenário 5: padronização de UTMs para links da loja
+{
+  const defaultLink = {
+    href: 'https://thebikershop.com.br/produtos/teste/',
+    dataset: {},
+    closest(sel) {
+      return sel.includes('post-content') ? {} : null
+    },
+    getAttribute() { return null }
+  }
+  const explicitLink = {
+    href: 'https://thebikershop.com.br/produtos/outro/?utm_source=thebikerblog&utm_medium=blog&utm_campaign=manual',
+    dataset: {},
+    closest(sel) {
+      return sel.includes('post-content') ? {} : null
+    },
+    getAttribute() { return null }
+  }
+  runBrowserScenario({
+    url: 'https://blog.thebiker.com.br/2026/12/teste/',
+    webdriver: false,
+    links: [defaultLink, explicitLink]
+  })
+  const dUrl = new URL(defaultLink.href)
+  expect(dUrl.searchParams.get('utm_source') === 'thebikerblog', 'UTM padrão: utm_source deve ser thebikerblog')
+  expect(dUrl.searchParams.get('utm_medium') === 'blog', 'UTM padrão: utm_medium deve ser blog')
+  expect(dUrl.searchParams.get('utm_campaign') === 'teste', 'UTM padrão: utm_campaign deve usar o slug do post')
+  expect(Boolean(dUrl.searchParams.get('utm_content')), 'UTM padrão: utm_content deve ser preenchido')
+  const eUrl = new URL(explicitLink.href)
+  expect(eUrl.searchParams.get('utm_campaign') === 'manual', 'UTM explícita não deve ser sobrescrita')
 }
 
 if (failures.length > 0) {
