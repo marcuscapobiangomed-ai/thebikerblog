@@ -1,0 +1,155 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="promo.css">
+<style>
+html,body{width:1080px;height:1350px;overflow:hidden}
+.slide{display:none;position:relative;width:1080px;height:1350px;padding:72px 72px 64px;flex-direction:column}
+.slide:target{display:flex}
+#s1{display:flex}
+.slide:target ~ #s1{display:none}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.top img{height:64px}
+.top .n{font:700 20px 'JetBrains Mono';letter-spacing:.14em;color:var(--muted)}
+.foot{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:700 20px 'JetBrains Mono';letter-spacing:.14em;color:var(--muted);border-top:1px solid var(--line);padding-top:26px}
+.foot b{color:#fff}
+.body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:132px}h2{font-size:104px}
+h1 em,h2 em{font-style:normal;color:var(--redlt)}
+.lead{font-size:34px;line-height:1.4;color:#d8d8d8;margin-top:34px;max-width:860px}
+.lead b{color:#fff}
+.kicker{align-self:flex-start;font-size:20px;margin-bottom:30px}
+/* cover */
+.pair{position:relative;height:560px;margin:10px -20px 0}
+.pair .card{position:absolute;width:600px;height:430px;box-shadow:0 40px 80px rgba(0,0,0,.65)}
+.pair .card img{margin-top:-90px}
+.pair .a{left:0;top:0;transform:rotate(-3deg)}.pair .b{right:0;top:130px;transform:rotate(3deg)}
+.pair .vs{position:absolute;left:440px;top:210px;z-index:3;width:130px;height:130px;font-size:54px}
+.pair .card::before{content:"";position:absolute;inset:auto 0 0 0;height:130px;z-index:1;background:linear-gradient(0deg,#e6e6e6 0%,rgba(230,230,230,.94) 42%,rgba(230,230,230,0) 100%)}
+.lab{position:absolute;z-index:2;left:24px;bottom:18px;color:#111;font:700 26px 'Oswald';text-transform:uppercase}
+.lab small{display:block;font:700 14px 'JetBrains Mono';color:#9e2339;letter-spacing:.12em}
+/* steps */
+.step{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;border:1px solid var(--line);background:rgba(18,18,18,.85);padding:34px 36px;margin-bottom:22px}
+.step .num{font:700 84px 'Oswald';color:var(--red);line-height:1}
+.step h3{font-size:46px;margin-bottom:8px}.step p{font-size:26px;color:#cfcfcf;line-height:1.35}
+/* table */
+.cmp{border:1px solid var(--line);background:rgba(14,14,14,.9);margin-top:36px}
+.cmp .h,.cmp .r{display:grid;grid-template-columns:230px 1fr 1fr}
+.cmp .h>div{background:#f1f1f1;padding:10px 12px 0;color:#111;position:relative;height:210px;overflow:hidden}
+.cmp .h>div:first-child{background:transparent}
+.cmp .h img{width:100%;margin-top:-34px;mix-blend-mode:multiply}
+.cmp .h>div:not(:first-child)::after{content:"";position:absolute;inset:auto 0 0 0;height:96px;background:linear-gradient(0deg,#f1f1f1 18%,rgba(241,241,241,0) 100%)}
+.cmp .h .lab{left:14px;bottom:10px;font-size:22px}
+.cmp .r>div{padding:22px 20px;border-top:1px solid var(--line);font-size:27px;font-weight:600}
+.cmp .r>div:first-child{font:700 18px 'JetBrains Mono';letter-spacing:.1em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center}
+.cmp .r .d{background:rgba(200,0,0,.16);box-shadow:inset 4px 0 0 var(--red)}
+.legend{margin-top:22px;font:700 18px 'JetBrains Mono';color:var(--redlt);letter-spacing:.1em}
+/* checks */
+.ck{display:flex;gap:26px;align-items:flex-start;margin-bottom:34px}
+.ck i{flex:0 0 64px;height:64px;display:grid;place-items:center;background:var(--red);font:700 34px 'Oswald';font-style:normal}
+.ck h3{font-size:44px;margin-bottom:8px}.ck p{font-size:27px;color:#cfcfcf;line-height:1.4}
+/* models */
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:40px}
+.grid3 .card{height:330px}.grid3 .card img{margin-top:-50px}
+.grid3 .lab{font-size:22px;left:16px;bottom:12px}
+.stats{display:flex;gap:20px;margin-top:26px}
+.stats div{flex:1;border:1px solid var(--line);padding:24px;background:rgba(18,18,18,.85)}
+.stats b{display:block;font:700 70px 'Oswald';color:var(--redlt);line-height:1}
+.stats span{font:700 17px 'JetBrains Mono';letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+/* cta */
+.btn{align-self:flex-start;margin-top:44px;background:var(--red);padding:26px 40px;font:700 36px 'Oswald';text-transform:uppercase;letter-spacing:.04em}
+.url{margin-top:24px;font:700 28px 'JetBrains Mono';color:var(--redlt)}
+</style>
+
+<section class="slide stage" id="s1">
+ <div class="top"><img src="logo.png"><span class="n">01/07</span></div>
+ <div class="body">
+  <span class="kicker">Novo na TheBiker</span>
+  <h1>Compare bikes <em>lado a lado</em></h1>
+  <div class="pair">
+   <div class="card a"><i class="brk tl"></i><i class="brk br"></i><img src="scott-addict-rc-20-di2-2026.webp"><div class="lab"><small>RACE · ULTEGRA DI2</small>Addict RC 20 Di2</div></div>
+   <div class="vs">VS</div>
+   <div class="card b"><i class="brk tr"></i><i class="brk bl"></i><img src="scott-addict-50-2026.webp"><div class="lab"><small>ENDURANCE · 105</small>Addict 50</div></div>
+  </div>
+ </div>
+ <div class="foot"><span>COMPARADOR DE BIKES</span><b>DESLIZE →</b></div>
+</section>
+
+<section class="slide stage" id="s2">
+ <div class="top"><img src="logo.png"><span class="n">02/07</span></div>
+ <div class="body">
+  <span class="kicker">O problema</span>
+  <h2>Ficha técnica solta <em>não decide nada</em></h2>
+  <p class="lead">Dez abas abertas, grupos com nomes parecidos, preços que mudam. Comparar bike no olho é a forma mais cara de errar.<br><br><b>A gente juntou tudo em uma tela só.</b></p>
+ </div>
+ <div class="foot"><span>COMPARADOR DE BIKES</span><b>DESLIZE →</b></div>
+</section>
+
+<section class="slide stage" id="s3">
+ <div class="top"><img src="logo.png"><span class="n">03/07</span></div>
+ <div class="body">
+  <span class="kicker">Como funciona</span>
+  <h2 style="margin-bottom:44px">3 passos. <em>Zero achismo.</em></h2>
+  <div class="step"><div class="num">01</div><div><h3>Escolha 2 ou 3 bikes</h3><p>Busque por marca, categoria ou ano no catálogo.</p></div></div>
+  <div class="step"><div class="num">02</div><div><h3>Veja o que muda</h3><p>As diferenças aparecem destacadas, critério por critério.</p></div></div>
+  <div class="step"><div class="num">03</div><div><h3>Decida com dados</h3><p>Grupo, transmissão, freios, material e preço observado.</p></div></div>
+ </div>
+ <div class="foot"><span>COMPARADOR DE BIKES</span><b>DESLIZE →</b></div>
+</section>
+
+<section class="slide stage" id="s4">
+ <div class="top"><img src="logo.png"><span class="n">04/07</span></div>
+ <div class="body">
+  <span class="kicker">Exemplo real</span>
+  <h2 style="font-size:84px">Addict RC 20 Di2 <em>vs</em> Addict 50</h2>
+  <div class="cmp">
+   <div class="h"><div></div>
+    <div><img src="scott-addict-rc-20-di2-2026.webp"><span class="lab">RC 20 Di2</span></div>
+    <div><img src="scott-addict-50-2026.webp"><span class="lab">Addict 50</span></div></div>
+   <div class="r"><div>Categoria</div><div class="d">Estrada race</div><div class="d">Estrada endurance</div></div>
+   <div class="r"><div>Quadro</div><div>Carbono</div><div>Carbono</div></div>
+   <div class="r"><div>Grupo</div><div class="d">Ultegra Di2</div><div class="d">105</div></div>
+   <div class="r"><div>Transmissão</div><div class="d">Eletrônica</div><div class="d">Mecânica</div></div>
+   <div class="r"><div>Freios</div><div>Disco hidráulico</div><div>Disco hidráulico</div></div>
+   <div class="r"><div>Preço observado</div><div class="d">R$ 59.990</div><div class="d">R$ 28.999</div></div>
+  </div>
+  <div class="legend">▌ DIFERENÇAS DESTACADAS EM VERMELHO</div>
+ </div>
+ <div class="foot"><span>PREÇOS OBSERVADOS EM 25/12/2026</span><b>DESLIZE →</b></div>
+</section>
+
+<section class="slide stage" id="s5">
+ <div class="top"><img src="logo.png"><span class="n">05/07</span></div>
+ <div class="body">
+  <span class="kicker">Dados confiáveis</span>
+  <h2 style="margin-bottom:56px">Aqui, dado é <em>conferido</em></h2>
+  <div class="ck"><i>✓</i><div><h3>Só o que foi verificado</h3><p>Cada modelo traz a data da última conferência no portfólio.</p></div></div>
+  <div class="ck"><i>?</i><div><h3>“Não informado” é honesto</h3><p>Se o dado não foi confirmado, a gente não inventa. Aparece como não informado.</p></div></div>
+  <div class="ck"><i>R$</i><div><h3>Preço observado</h3><p>Referência do momento. Preço e disponibilidade podem mudar.</p></div></div>
+ </div>
+ <div class="foot"><span>COMPARADOR DE BIKES</span><b>DESLIZE →</b></div>
+</section>
+
+<section class="slide stage" id="s6">
+ <div class="top"><img src="logo.png"><span class="n">06/07</span></div>
+ <div class="body">
+  <span class="kicker">No catálogo</span>
+  <h2>Estrada, gravel <em>e MTB</em></h2>
+  <div class="grid3">
+   <div class="card"><img src="scott-addict-gravel-30-2026.webp"><div class="lab"><small>GRAVEL</small>Addict Gravel 30</div></div>
+   <div class="card"><img src="scott-scale-940-2026.webp"><div class="lab"><small>MTB XC</small>Scale 940</div></div>
+   <div class="card"><img src="scott-addict-50-2026.webp"><div class="lab"><small>ESTRADA</small>Addict 50</div></div>
+  </div>
+  <div class="stats"><div><b>11</b><span>Modelos verificados</span></div><div><b>3</b><span>Bikes por comparação</span></div><div><b>0</b><span>Dado inventado</span></div></div>
+ </div>
+ <div class="foot"><span>E O CATÁLOGO VAI CRESCER</span><b>DESLIZE →</b></div>
+</section>
+
+<section class="slide stage" id="s7">
+ <div class="top"><img src="logo.png"><span class="n">07/07</span></div>
+ <div class="body">
+  <span class="kicker">Já está no ar</span>
+  <h1>Teste o <em>comparador</em></h1>
+  <p class="lead">Monte sua comparação em segundos e escolha a bike com dados na mão.</p>
+  <div class="btn">Link na bio →</div>
+  <div class="url">blog.thebiker.com.br/comparar</div>
+ </div>
+ <div class="foot"><span>THEBIKER BLOG</span><b>SALVE E COMPARTILHE</b></div>
+</section>

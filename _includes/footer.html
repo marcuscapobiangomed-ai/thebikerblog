@@ -108,3 +108,6 @@
   window.addEventListener('load', function() { measure(); requestUpdate(); });
 })();
 </script>
+{% if page.url == '/' or page.url == '/index.html' %}
+<script src="{{ site.baseurl }}/assets/js/hero-carousel.js?v=1" defer></script>
+{% endif %}

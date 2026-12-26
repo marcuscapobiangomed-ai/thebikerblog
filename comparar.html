@@ -8,13 +8,21 @@ image: "/assets/img/brand/story-aero-bike-1200x675.webp"
 image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
 ---
 
+<div class="comparator-carbon">
 <section class="page-header comparator-page-header">
   <div class="container comparator-heading-row">
-    <div>
-      <h1>Comparador de Bicicletas</h1>
-      <p class="page-subtitle">Escolha 2 ou 3 modelos e compare os dados confirmados lado a lado.</p>
+    <div class="comparator-hero-copy">
+      <span class="comparator-hero-kicker"><i class="bi bi-cpu" aria-hidden="true"></i> Painel técnico · TheBiker</span>
+      <h1>Comparador de<br><span>bicicletas</span></h1>
+      <p class="page-subtitle">Escolha 2 ou 3 modelos e compare os dados confirmados lado a lado — sem achismo, com as diferenças destacadas critério por critério.</p>
+      <ul class="comparator-hero-chips" aria-label="Recursos do comparador">
+        <li><i class="bi bi-columns-gap" aria-hidden="true"></i> 2 ou 3 bikes</li>
+        <li><i class="bi bi-highlighter" aria-hidden="true"></i> Diferenças em destaque</li>
+        <li><i class="bi bi-shield-check" aria-hidden="true"></i> Dados conferidos</li>
+      </ul>
     </div>
     <div class="comparator-trust" aria-label="Situação dos dados do catálogo">
+      <span class="comparator-trust-tag">Status do catálogo</span>
       <strong><i class="bi bi-shield-check" aria-hidden="true"></i> <span id="verified-count">Modelos verificados</span></strong>
       <span id="verified-date">Dados verificados recentemente</span>
       <small>Preços e disponibilidade podem mudar.</small>
@@ -103,6 +111,7 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
     <span id="mobile-selection-status">Selecione duas bicicletas</span>
   </div>
   <button id="mobile-compare-button" type="button" disabled>Comparar</button>
+</div>
 </div>
 
 <script src="{{ site.baseurl }}/assets/js/catalog.js"></script>
