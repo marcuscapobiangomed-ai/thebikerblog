@@ -1,6 +1,6 @@
 # Handoff & Plano de Continuidade — TheBiker Blog (Top 1 Brasil & RJ)
 
-**Última atualização:** 24/12/2026  
+**Última atualização:** 25/12/2026  
 **Objetivo:** Levar o **TheBiker Blog** (`https://blog.thebiker.com.br/`) ao **Top 1 do Brasil e do Rio de Janeiro** no Google, Bing e assistentes de IA (ChatGPT, Perplexity, Gemini, Copilot), mantendo **foco total no blog (zero alterações na loja `thebikershop.com.br`)** e cobrindo produtos reais e lançamentos 2026/2027.
 
 ---
@@ -10,7 +10,7 @@
 - **Blog principal:** `marcuscapobiangomed-ai/thebikerblog` (`branch main`, HEAD anterior a este commit: `61c8ac45`)
   - URL: `https://blog.thebiker.com.br/`
   - Loja oficial: `https://thebikershop.com.br/` (Volta Redonda, RJ — envio para todo o Brasil)
-- **Painel SEO do Marcus (executivo e compartilhável, `noindex,nofollow`):** `marcuscapobiangomed-ai/painel-seo-marcus` (`branch main`, atualizado em 24/12/2026)
+- **Painel SEO do Marcus (executivo e compartilhável, `noindex,nofollow`):** `marcuscapobiangomed-ai/painel-seo-marcus` (`branch main`, atualizado em 25/12/2026 — `v11`)
   - URL ao vivo: `https://marcuscapobiangomed-ai.github.io/painel-seo-marcus/`
   - Uso: visão executiva limpa com `Antes → Agora`, resumo semanal e área técnica recolhida no rodapé.
 - **Painel SEO da Aline (separado):** `marcuscapobiangomed-ai/painel-seo-aline` (`branch main`, HEAD: `0e92fcc`)
@@ -19,17 +19,28 @@
 
 ## 2. Contas & IDs de Monitoramento
 
-| Plataforma | Identificador / Conta | Status (20/12/2026) |
+| Plataforma | Identificador / Conta | Status (25/12/2026) |
 | :--- | :--- | :--- |
-| **Google Search Console** | `https://blog.thebiker.com.br/` (`marcuscapobiangomed@gmail.com`) | Ativo, 42 indexadas, 6 antigos 404 com redirect |
-| **Bing Webmaster Tools** | `https://blog.thebiker.com.br/` (`marcuscapobiangomed@gmail.com`) | Ativo via Google login, `83` imp., `1` clique, `8` citações IA |
+| **Google Search Console** | `https://blog.thebiker.com.br/` (`marcuscapobiangomed@gmail.com`) | Ativo, **54** indexadas, `/sitemap.xml` `Processado` (56 desc.), **12** cliques / **1.069** imp. (7d) |
+| **Bing Webmaster Tools** | `https://blog.thebiker.com.br/` (`marcuscapobiangomed@gmail.com`) | Ativo, **156** imp., **4** cliques, **57** indexadas, **41** citações IA em 8 páginas |
 | **IndexNow** | Chave `2fca965b5f2146e18601d88d367f7baa` | Automático no deploy |
-| **GA4** | Propriedade `546043157` / `G-DHD86P6XDZ` | Ativo, `5` `store_click` (90d), `2` `ai_referral_visit`; `ai_assistant_source` + `traffic_source_type` conferidos, detecção de DeepSeek/Grok/Mistral/You.com e bloqueio de tráfego de testes/interno (`?internal_traffic=1` ativo) |
-| **Microsoft Clarity** | Projeto `xyo6bi7k8g` | Ativo via Google login, `0%` erros de JS |
+| **GA4** | Propriedade `546043157` / `G-DHD86P6XDZ` | Ativo, **38** sessões / **32** usuários (90d), **6** `store_click`, **2** `ai_referral_visit`, **5** `size_calculator_complete` |
+| **Microsoft Clarity** | Projeto `xyo6bi7k8g` | Ativo, **8** sessões (7d, 0 bots), **12,5%** Quick Backs, **0%** dead clicks / erros JS |
 
 ---
 
-## 3. Onde paramos (Resumo de Resultados — corte 24/12/2026)
+## 3. Onde paramos (Resumo de Resultados — corte 25/12/2026)
+
+- **Relatório completo da semana:** [`docs/operations/seo-weekly-2026-12-25.md`](operations/seo-weekly-2026-12-25.md)
+- **Entregas de 25/12/2026 (Atualização Completa OpenSEO + Correções no Blog + Painel v11):**
+  1. **Coleta 4/4 plataformas ao vivo:** GSC (**54 indexadas**, 7d: **12 cliques / 1.069 imp. / pos. 7,5º**, 90d: **18 cliques / 2.446 imp.**, sitemap `Processado`), Bing/IA (**4 cliques / 156 imp. / 41 citações IA em 8 páginas**), GA4 (**38 sessões / 32 usuários 90d**, **6 `store_click`**, **2 `ai_referral_visit`**) e Clarity (7d: **Quick Backs 44,4% → 12,5%**, **0% dead clicks**).
+  2. **Auditoria Técnica OpenSEO ao vivo (57 URLs):** `57/57` `HTTP 200`, TTFB médio `221 ms`, `7/7` arquivos de descoberta/IA OK, `0` duplicatas, `0` erros JSON-LD, `46/46` `og:image` válidas. Pendências mapeadas: `0%` UTMs nos 825 links da loja, `8` hubs/calculadoras sem `og:image`, `14` títulos > 70 chars e `5` miniaturas da sidebar com `alt` vazio.
+  3. **Correções aplicadas no blog (25/12):**
+     - Link interno 404 corrigido em `2026-12-16-shimano-105-di2-vs-105-mecanico-12v.md` (`/2026/07/shimano-105-vs-ultegra/`).
+     - **Scott Addict RC Pro Di2** migrada da URL `2026` (`HTTP 404`) para **`2027`** (`.../bicicleta-scott-addict-rc-pro-di2-2027-pre-venda/`, `InStock`, **R$ 94.999**) em `_data/products/bikes/scott-addict-rc-pro-di2-2026-thebiker-br.json`, `lancamentos/index.html` e nos 3 posts ativos (`scott-addict-rc-pro-vs-rc-20-di2-2026`, `melhores-bikes-rio-de-janeiro-por-faixa-de-preco-2026`, `review-addict-rc-20`), mantendo intacto `2026-08-21-reserva-addict-rc-pro-ficha-oficial.md`.
+  4. **Revalidação read-only dos 11 lançamentos Scott (25/12):** `10/11` `HTTP 200` com preço idêntico (`7 InStock`, `3 OutOfStock`: Addict 50, Scale 910, Scale 935) + Addict RC Pro migrada para `2027` (`InStock`, R$ 94.999). Novos modelos `2027` avistados na loja (`Foil RC 20 2027` R$ 53.999, `Spark RC Team Issue 2027` R$ 81.999).
+  5. **Auditoria real de IAs (25/12 — regra permanente):** **Perplexity `6/8` (75%)** no blog (**`7/8` = 88%** c/ loja, **`4× #1`!**), **Google/Vertex `6/10` (60%)** nos 10 padrão (**`8/10`** c/ loja; `6/12` c/ 2 posts novos) e **ChatGPT `1/1`** no Prompt 1 (Prompts 2–8 interrompidos por timeout MCP). SoV motores completos: **`12/20` (60%)**.
+  6. **Próxima rotina semanal OpenSEO:** quinta-feira **31/12/2026**.
 
 - **Artigos publicados:** **32 artigos ativos** (100% com `author: "Equipe TheBiker"`, fotos oficiais em HD da loja, `direct_answer`, FAQs estruturadas e zero marcas concorrentes fora de cobertura — incluindo `2026-12-23-como-conferir-configuracao-exata-bike-antes-de-comprar`).
 - **Entregas de 24/12/2026 (Identidade Oficial + Auditoria Visual 20/20 + Rodapé Compacto — loja intocada):**

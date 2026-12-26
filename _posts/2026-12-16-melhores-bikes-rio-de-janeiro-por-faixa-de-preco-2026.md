@@ -5,7 +5,7 @@ published: true
 title: "Melhores Bikes no Rio de Janeiro por Faixa de Preço (2026)"
 slug: "melhores-bikes-rio-de-janeiro-por-faixa-de-preco-2026"
 date: 2026-12-16
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-25
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
 content_type: "guia-de-compra"
@@ -23,18 +23,18 @@ market: "Brasil"
 weight: "6,7 kg a 13,9 kg"
 weight_source: "TheBiker Shop (fichas oficiais 2026/2027)"
 price_min: 9999
-price_max: 94990
+price_max: 94999
 price_currency: "BRL"
-price_checked_at: "2026-12-16"
+price_checked_at: "2026-12-25"
 category: "guia-de-compra"
 tags: ["rio-de-janeiro", "scott", "estrada", "mtb", "lancamentos-2026"]
 description: "Guia de compra por faixa de preço no Rio de Janeiro (R$ 10 mil a R$ 95 mil): os 11 lançamentos Scott 2026/2027 ideais para Vista Chinesa, serras e trilhas."
-direct_answer: "De R$ 9.999 a R$ 94.990 na TheBiker Shop (Volta Redonda, RJ), a escolha ideal depende do terreno fluminense: até R$ 24 mil dominam as hardtails Scott Scale 2026 (940, 935, 920 e 910); entre R$ 25 mil e R$ 40 mil entram as versáteis Addict Gravel 30, Addict 50 e Addict 30 (105 Di2); e acima de R$ 57 mil estão as máquinas de competição Spark RC 2027 e Addict RC Di2."
+direct_answer: "De R$ 9.999 a R$ 94.999 na TheBiker Shop (Volta Redonda, RJ), a escolha ideal depende do terreno fluminense: até R$ 24 mil dominam as hardtails Scott Scale 2026 (940, 935, 920 e 910); entre R$ 25 mil e R$ 40 mil entram as versáteis Addict Gravel 30, Addict 50 e Addict 30 (105 Di2); e acima de R$ 57 mil estão as máquinas de competição Spark RC 2027 e Addict RC Di2."
 faq:
   - question: "Qual a melhor bike até R$ 15 mil para trilhas no Rio de Janeiro em 2026?"
     answer: "A Scott Scale 940 2026 (R$ 9.999) e a Scott Scale 935 2026 (R$ 12.499) lideram a faixa com quadro de alumínio 6061, Shimano Deore 12v, canote retrátil e pneus 29x2.4 tubeless ready. A 935 acrescenta suspensão RockShox Judy Solo Air de 110 mm com trava remota no guidão."
   - question: "Qual bike de estrada comprar para subir Vista Chinesa, Paineiras e Serra de Petrópolis?"
-    answer: "Entre R$ 28.999 e R$ 39.897, a Scott Addict 50 (105 mecânico) e a Addict 30 (105 Di2 com rodas de carbono) entregam conforto endurance e pneus até 38 mm. Para quem busca leveza competitiva em carbono HMX, a Addict RC 20 Di2 (R$ 59.990, 7,3 kg) e a RC Pro Di2 (R$ 94.990, 6,7 kg) são as referências."
+    answer: "Entre R$ 28.999 e R$ 39.897, a Scott Addict 50 (105 mecânico) e a Addict 30 (105 Di2 com rodas de carbono) entregam conforto endurance e pneus até 38 mm. Para quem busca leveza competitiva em carbono HMX, a Addict RC 20 Di2 (R$ 59.990, 7,3 kg) e a RC Pro Di2 (R$ 94.999 na vitrine 2027, 6,7 kg) são as referências."
   - question: "Onde comprar lançamentos Scott 2026 e 2027 com suporte técnico no Rio de Janeiro?"
     answer: "A TheBiker Shop, sediada em Volta Redonda (RJ), comercializa toda a linha ativa Scott 2026 e 2027 com atendimento especializado para o estado do Rio de Janeiro e envio seguro para todo o Brasil via thebikershop.com.br."
   - question: "Gravel funciona bem nas estradas do interior do Rio de Janeiro?"
@@ -78,9 +78,9 @@ sources:
 
 Pedalar no **estado do Rio de Janeiro** exige equipamentos capazes de lidar com três realidades muito distintas no mesmo fim de semana: o calor úmido e as rampas de 12% a 15% da **Vista Chinesa e Paineiras**, as escaladas longas da **Região Serrana (Petrópolis, Itaipava e Teresópolis)** e os estradões técnicos de terra batida do **Sul Fluminense (Volta Redonda, Penedo, Visconde de Mauá e Vale do Café)**.
 
-Este guia organiza todos os **11 lançamentos Scott 2026 e 2027** ativos na **TheBiker Shop** por **faixa de investimento real no Brasil (R$ 9.999 a R$ 94.990)**, cruzando especificações oficiais com o terreno fluminense para ajudar você a escolher sem desperdício de orçamento.
+Este guia organiza todos os **11 lançamentos Scott 2026 e 2027** ativos na **TheBiker Shop** por **faixa de investimento real no Brasil (R$ 9.999 a R$ 94.999)**, cruzando especificações oficiais com o terreno fluminense para ajudar você a escolher sem desperdício de orçamento.
 
-## Mapa rápido: os 11 lançamentos por faixa de preço (16/12/2026)
+## Mapa rápido: os 11 lançamentos por faixa de preço (25/12/2026)
 
 | Faixa de preço | Modelo ativo na loja | Modalidade | Peso aprox. | Melhor uso no RJ |
 | :--- | :--- | :--- | :--- | :--- |
@@ -94,7 +94,7 @@ Este guia organiza todos os **11 lançamentos Scott 2026 e 2027** ativos na **Th
 | **Acima de R$ 55 mil** | [Scott Spark RC Expert 2027](https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-expert-2027/) (R$ 57.999) | Full XC 120 mm | 11,8 kg | Trilhas técnicas de Mauá e maratonas XCM |
 | **Acima de R$ 55 mil** | [Scott Addict RC 20 Di2 2026](https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9/) (R$ 59.990) | Road Race HMX | 7,3 kg | Vista Chinesa, Paineiras e pelotão rápido |
 | **Acima de R$ 85 mil** | [Scott Spark RC World Cup 2027](https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-world-cup-20271/) (R$ 89.999) | Full XC HMX | 10,9 kg | Competição XC de elite com SRAM X01 AXS |
-| **Acima de R$ 85 mil** | [Scott Addict RC Pro Di2 2026](https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-pro-di2-2026-pre-venda/) (R$ 94.990) | Road Race HMX | 6,7 kg | Performance máxima em escalada (Dura-Ace Di2) |
+| **Acima de R$ 85 mil** | [Scott Addict RC Pro Di2 2027](https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-pro-di2-2027-pre-venda/) (R$ 94.999) | Road Race HMX | 6,7 kg | Performance máxima em escalada (Dura-Ace Di2) |
 
 ## Faixa 1 — De R$ 10 mil a R$ 24 mil: domínio das hardtails Scott Scale 2026
 
@@ -116,7 +116,7 @@ Quando o foco é baixar tempos em subidas icônicas do Rio de Janeiro ou disputa
 
 ![Bicicleta Scott Spark RC Expert 2027 em fotografia oficial da TheBiker Shop](/assets/img/products/comparator/scott-spark-rc-expert-2027.webp)
 
-No MTB full suspension de 120 mm, a **Spark RC Expert 2027** (R$ 57.999, Fox Factory + Shimano XT Di2) e a **Spark RC World Cup 2027** (R$ 89.999, quadro HMX + SRAM X01 Eagle AXS e 10,9 kg) absorvem raízes, pedras soltas e descidas técnicas mantendo eficiência de pedalada nas subidas. Na estrada pura, a **Addict RC 20 Di2** (R$ 59.990, 7,3 kg) e a **Addict RC Pro Di2** (R$ 94.990, 6,7 kg) entregam geometria race e resposta imediata — analisadas lado a lado em [Scott Addict RC Pro Di2 vs RC 20 Di2 (2026)](/2026/12/scott-addict-rc-pro-vs-rc-20-di2-2026/).
+No MTB full suspension de 120 mm, a **Spark RC Expert 2027** (R$ 57.999, Fox Factory + Shimano XT Di2) e a **Spark RC World Cup 2027** (R$ 89.999, quadro HMX + SRAM X01 Eagle AXS e 10,9 kg) absorvem raízes, pedras soltas e descidas técnicas mantendo eficiência de pedalada nas subidas. Na estrada pura, a **Addict RC 20 Di2** (R$ 59.990, 7,3 kg) e a **Addict RC Pro Di2** (R$ 94.999 na vitrine 2027, 6,7 kg) entregam geometria race e resposta imediata — analisadas lado a lado em [Scott Addict RC Pro Di2 vs RC 20 Di2 (2026)](/2026/12/scott-addict-rc-pro-vs-rc-20-di2-2026/).
 
 ## Ferramentas gratuitas para fechar a escolha certa no RJ
 

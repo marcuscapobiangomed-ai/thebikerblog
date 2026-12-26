@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-25",
   "language": "pt-BR",
   "publisher": "TheBiker Blog",
   "total": 11,
@@ -360,7 +360,7 @@
       "model": "Addict RC Pro Di2",
       "year": 2026,
       "category": "road-race",
-      "priceLowest": 94990,
+      "priceLowest": 94999,
       "weightKg": 6.7,
       "frameMaterial": "carbon",
       "groupset": "Dura-Ace Di2",
@@ -369,7 +369,7 @@
       "brakeType": "hydraulic-disc",
       "image": "/assets/img/products/comparator/scott-addict-rc-pro-di2-2026.webp",
       "slug": "scott/scott-addict-rc-pro-di2-2026-thebiker",
-      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-pro-di2-2026-pre-venda/",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-pro-di2-2027-pre-venda/",
       "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-addict-rc-pro-di2-2026-thebiker/",
       "sources": [
         {
@@ -377,7 +377,7 @@
           "name": "Scott Sports — Linha oficial Addict RC Pro Di2",
           "type": "manufacturer",
           "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-road",
-          "accessedAt": "2026-12-20"
+          "accessedAt": "2026-12-25"
         }
       ],
       "confirmedFacts": {
@@ -402,7 +402,7 @@
           "unit": null
         },
         "priceLowestBrl": {
-          "value": 94990,
+          "value": 94999,
           "unit": "BRL"
         },
         "weightKg": {

@@ -7,7 +7,7 @@ status: "published"
 title: "Scott Addict RC 20 2026: Ultegra Di2 e ficha"
 slug: "review-addict-rc-20"
 date: 2026-08-12
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-25
 author: "Equipe TheBiker"
 reviewed_by: "Equipe TheBiker"
 content_type: "review"
@@ -30,7 +30,7 @@ price_checked_at: "2026-12-14"
 category: "reviews"
 tags: ["ciclismo", "road", "scott", "addict-rc", "ultegra-di2", "review"]
 description: "Ficha técnica e posicionamento da Scott Addict RC 20 Di2 2026 no Brasil: quadro HMX, Ultegra Di2 12v, rodas Syncros de 40 mm, peso de 7,3 kg e comparativo."
-direct_answer: "A Scott Addict RC 20 Di2 2026 entrega o mesmo quadro Addict RC HMX Carbon da RC Pró, equipado com Shimano Ultegra Di2 12v, rodas Syncros Capital 1.0 40 e peso declarado de 7,3 kg por R$ 59.990 na TheBiker Shop — R$ 35.000 abaixo da versão topo de linha com Dura-Ace."
+direct_answer: "A Scott Addict RC 20 Di2 2026 entrega o mesmo quadro Addict RC HMX Carbon da RC Pró, equipado com Shimano Ultegra Di2 12v, rodas Syncros Capital 1.0 40 e peso declarado de 7,3 kg por R$ 59.990 na TheBiker Shop — R$ 35.009 abaixo da versão topo de linha com Dura-Ace (R$ 94.999 na vitrine 2027)."
 image: "/assets/img/posts/review-addict-rc-20/hero-1600.webp"
 image_mobile: "/assets/img/posts/review-addict-rc-20/hero-800.webp"
 thumbnail: "/assets/img/posts/review-addict-rc-20/card-640.webp"
@@ -56,10 +56,10 @@ sources:
     type: "manufacturer"
     url: "https://www.scott-sports.com/global/en/product/scott-addict-rc-20-bike"
     accessed_at: "2026-12-14"
-  - name: "TheBiker Shop — Scott Addict RC Pró Di2 2026"
+  - name: "TheBiker Shop — Scott Addict RC Pró Di2 2027"
     type: "store"
-    url: "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-pro-di2-2026-pre-venda/"
-    accessed_at: "2026-12-14"
+    url: "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-pro-di2-2027-pre-venda/"
+    accessed_at: "2026-12-25"
   - name: "Scott — manual oficial Addict 2026 (PT)"
     type: "manufacturer"
     url: "https://asset-misc.scott-sports.com/Add/Addict_Manual_A4_2026_Scott-Sports_PT_2267136.pdf"
@@ -77,7 +77,7 @@ faq:
 
 A Scott <a href="https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9/" class="thebiker-product-link" target="_blank" rel="noopener">Addict RC 20 Di2 2026</a> é o ponto de equilíbrio competitivo da família Addict RC no Brasil. Ela compartilha exatamente o mesmo quadro **Addict RC HMX Carbon** e o mesmo garfo da versão topo de linha ([Addict RC Pro Di2](/bikes/scott/scott-addict-rc-pro-di2-2026-thebiker/)), mas substitui o grupo Dura-Ace pelo **Shimano Ultegra Di2 12v** e adota rodas **Syncros Capital 1.0 40 Disc** no lugar das Capital 1.0S.
 
-Na prática comercial do Brasil (preços conferidos em 14/12/2026 na TheBiker Shop), a RC 20 custa **R$ 59.990** contra **R$ 94.990** da RC Pró Di2. São **R$ 35.000 de diferença** para uma diferença de apenas **600 gramas** no peso declarado (7,3 kg contra 6,7 kg), mantendo a mesma plataforma estrutural de competição.
+Na prática comercial do Brasil (RC 20 conferida em 25/12/2026 na TheBiker Shop), a RC 20 custa **R$ 59.990** contra **R$ 94.999** da RC Pró Di2 (lote 2027). São **R$ 35.009 de diferença** para uma diferença de apenas **600 gramas** no peso declarado (7,3 kg contra 6,7 kg), mantendo a mesma plataforma estrutural de competição.
 
 ## Ficha técnica completa da Scott Addict RC 20 Di2 2026
 
@@ -110,7 +110,7 @@ A restrição importante da ficha técnica é a folga máxima de **34 mm**. Isso
 |---|---|---|---|---|
 | **[Scott Addict 50 2026](/bikes/scott/scott-addict-50-2026-thebiker/)** | Carbono HMF (Endurance, até 38 mm) | Shimano 105 12v mecânico | 8,9 kg | R$ 28.999,00 |
 | **Scott Addict RC 20 Di2 2026** | Carbono HMX (Race, até 34 mm) | Shimano Ultegra Di2 12v | 7,3 kg | R$ 59.990,00 |
-| **[Scott Addict RC Pró Di2 2026](/bikes/scott/scott-addict-rc-pro-di2-2026-thebiker/)** | Carbono HMX (Race, até 34 mm) | Shimano Dura-Ace Di2 12v | 6,7 kg | R$ 94.990,00 |
+| **[Scott Addict RC Pró Di2](/bikes/scott/scott-addict-rc-pro-di2-2026-thebiker/)** | Carbono HMX (Race, até 34 mm) | Shimano Dura-Ace Di2 12v | 6,7 kg | R$ 94.999,00 (vitrine 2027) |
 
 Se você prioriza conforto em pedais acima de 120 km e folga para pneus de 34–38 mm, a [linha endurance](/categorias/endurance/) com a Addict 50 custa menos da metade. Se o objetivo é competição, subidas rápidas e trocas eletrônicas no mesmo chassi HMX da equipe principal, a Addict RC 20 entrega o melhor retorno técnico da família. Para aprofundar o material do quadro, veja também o comparativo entre [carbono HMF e HMX](/2026/08/hmf-hmx-carbono-scott/) e confira seu tamanho inicial na [calculadora de tamanho de road bike](/calculadoras/tamanho-road-bike/).
 
@@ -120,10 +120,10 @@ A **Scott Addict RC 20 Di2 2026** é indicada para ciclistas de estrada que comp
 
 - **Stack e Reach exatos por tamanho:** antes de fechar o tamanho entre XXS e XXL, confira a tabela geométrica oficial da Scott e faça um bike fit preventivo, já que a posição RC é baixa e alongada.
 - **Compatibilidade tubeless de fábrica:** os pneus GP TR são *Tubeless Ready*, mas confirme válvulas, fita de aro e selante com a loja no momento da montagem.
-- **Upgrade direto na bike:** a economia de R$ 35.000 frente à RC Pró abre margem folgada para adicionar um <a href="https://thebikershop.com.br/componentes/medidor-de-potencia/" class="thebiker-product-link" target="_blank" rel="noopener">medidor de potência</a> e ainda manter orçamento livre — avalie no [guia de sensores de potência](/guias/sensores-de-potencia/).
+- **Upgrade direto na bike:** a economia de R$ 35.009 frente à RC Pró abre margem folgada para adicionar um <a href="https://thebikershop.com.br/componentes/medidor-de-potencia/" class="thebiker-product-link" target="_blank" rel="noopener">medidor de potência</a> e ainda manter orçamento livre — avalie no [guia de sensores de potência](/guias/sensores-de-potencia/).
 
 ## Fontes e referências técnicas
 
 - [Scott Sports — Especificação oficial Addict RC 20](https://www.scott-sports.com/global/en/product/scott-addict-rc-20-bike) — quadro HMX, componentes Ultegra Di2 R8150, rodas Syncros Capital 1.0 40 e peso declarado de 7,3 kg.
 - [Scott Sports — Manual do Usuário Addict 2026 em português (PDF)](https://asset-misc.scott-sports.com/Add/Addict_Manual_A4_2026_Scott-Sports_PT_2267136.pdf) — limite de peso do sistema (120 kg) e largura máxima de pneu (34 mm).
-- [TheBiker Shop — Scott Addict RC 20 Di2 2026](https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9/) e [Scott Addict RC Pró Di2 2026](https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-pro-di2-2026-pre-venda/) — preços vigentes no Brasil conferidos em 14/12/2026.
+- [TheBiker Shop — Scott Addict RC 20 Di2 2026](https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9/) e [Scott Addict RC Pró Di2 2027](https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-pro-di2-2027-pre-venda/) — preços vigentes no Brasil conferidos em 25/12/2026.

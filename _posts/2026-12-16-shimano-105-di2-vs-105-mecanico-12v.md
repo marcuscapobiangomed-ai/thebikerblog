@@ -5,7 +5,7 @@ published: true
 title: "Shimano 105 Di2 vs 105 Mecânico 12v: Vale a Diferença no Brasil?"
 slug: "shimano-105-di2-vs-105-mecanico-12v"
 date: 2026-12-16
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-25
 author: "Equipe TheBiker"
 reviewed_by: "TheBiker AI Editorial Gate"
 content_type: "comparativo"
@@ -119,7 +119,7 @@ Outro ponto relevante no mercado brasileiro é a **liquidez de revenda**: bicicl
 
 ## Conexão com o restante do seu setup
 
-Para comparar também o degrau superior entre grupos eletrônicos, leia [Shimano 105 vs Ultegra: a diferença de preço justifica?](/2026/07/7-shimano-105-vs-ultegra-a-diferenca-de-preco-justifica/). Antes de fechar sua escolha, valide suas marchas no [simulador de subidas do Rio de Janeiro](/rio-de-janeiro/subidas-e-rotas/), o tamanho do quadro na [calculadora de tamanho de road bike](/calculadoras/tamanho-road-bike/) e compare todos os modelos ativos em [Lançamentos 2026 e 2027](/lancamentos/).
+Para comparar também o degrau superior entre grupos eletrônicos, leia [Shimano 105 vs Ultegra: a diferença de preço justifica?](/2026/07/shimano-105-vs-ultegra/). Antes de fechar sua escolha, valide suas marchas no [simulador de subidas do Rio de Janeiro](/rio-de-janeiro/subidas-e-rotas/), o tamanho do quadro na [calculadora de tamanho de road bike](/calculadoras/tamanho-road-bike/) e compare todos os modelos ativos em [Lançamentos 2026 e 2027](/lancamentos/).
 
 ## Para quem é indicado
 
