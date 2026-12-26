@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="{% if page.url == '/' or page.url == '/index.html' %}page-home{% else %}page-inner{% endif %}">
 <head>
   {% include head.html %}
 </head>
@@ -48,6 +48,10 @@
     </div>
   </nav>
   </header>
+
+  {% unless page.url == '/' or page.url == '/index.html' %}
+  {% include site-topbar.html %}
+  {% endunless %}
 
   {% include header.html %}
 
