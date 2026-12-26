@@ -1,0 +1,222 @@
+# Curated Instagram Carousel (4:5) & Story (9:16) configurations per post slug.
+# Posts not listed here fall back automatically to extracting H2 sections and direct_answer.
+
+presente-de-natal-para-ciclista-2026:
+  theme: "natal"
+  badge: "ESPECIAL DE NATAL • GUIA DE COMPRA"
+  meta: "10 ITENS DE R$ 89 A R$ 1.799 • EM ESTOQUE"
+  caption: |
+    Não sabe o número da luva ou do capacete? Dá pra acertar no presente de Natal do ciclista mesmo assim 🎄🚴
+
+    Separamos 10 opções verificadas em estoque na TheBiker Shop, em 4 faixas de preço — de R$ 89 a R$ 1.799:
+
+    • Até R$ 150: Caramanhola Elite FLY TEX, Meias Scott No ShortCuts e Manopla Syncros Foam
+    • R$ 151 a R$ 500: Luva Scott RC Endurance, Pedal Shimano M520 e Óculos HB Grinder
+    • R$ 501 a R$ 1.000: Bomba Elétrica Session e Sensor Cardíaco Garmin HRM-200
+    • Acima de R$ 1.000: Radar Garmin Varia RTL515 e Capacete Scott Centric
+
+    💡 Dica rápida: se não souber a numeração da pessoa, priorize itens de encaixe universal (caramanhola, bomba elétrica, HRM-200 ou radar Varia).
+
+    Preços conferidos em 25/12/2026 (sujeitos a alteração de estoque).
+
+    💾 Salve este post para consultar na hora da compra
+    📲 Mande para quem está montando a lista de presentes
+    🔗 Guia completo com dicas de medida no link da bio → thebikershop.com.br
+
+    #thebiker #thebikershop #presentedeciclista #natal #ciclismo #ciclismodeestrada #mtb #scott #garmin #shimano
+  slides:
+    - type: "cover"
+      eyebrow: "ESPECIAL DE NATAL • GUIA DE COMPRA"
+      title: "COMO ACERTAR NO PRESENTE DE NATAL DO CICLISTA"
+      meta: "10 ITENS • DE R$ 89 A R$ 1.799 • EM ESTOQUE"
+      footer: "DESLIZE →"
+      image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/hero-800.webp"
+    - type: "list"
+      eyebrow: "ZERO RISCO DE MEDIDA"
+      title: "NÃO SABE O NÚMERO? ESCOLHA UM DESSES"
+      footer: "VER OS 10 PRESENTES →"
+      items:
+        - tag: "R$ 89"
+          label: "Caramanhola Elite FLY"
+          desc: "Serve em qualquer suporte padrão"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/caramanhola-elite-fly.webp"
+        - tag: "R$ 599"
+          label: "Bomba Elétrica Session"
+          desc: "100% universal, sem número"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/bomba-eletrica-session.webp"
+        - tag: "R$ 899"
+          label: "Garmin HRM-200"
+          desc: "Cinta ajustável, serve em todos"
+          image: "/assets/img/posts/garmin-edge-varia-e-hrm200-2026/garmin-hrm200.webp"
+        - tag: "R$ 1.749"
+          label: "Radar Garmin Varia"
+          desc: "Suporte incluso, encaixe fácil"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/garmin-varia-rtl515.webp"
+    - type: "list"
+      eyebrow: "FAIXA 01 • ATÉ R$ 150"
+      title: "PRESENTES PRÁTICOS DE USO IMEDIATO"
+      footer: "VER FAIXA 02 →"
+      items:
+        - tag: "R$ 89"
+          label: "Caramanhola Elite FLY TEX 550 ml"
+          desc: "Encaixe universal (74 mm) e alto fluxo de água"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/caramanhola-elite-fly.webp"
+        - tag: "R$ 132"
+          label: "Combo 2 Pares Meias Scott"
+          desc: "Giro alto no treino, fácil de acertar o número"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/meias-scott.webp"
+        - tag: "R$ 139"
+          label: "Manopla Syncros Foam Preta"
+          desc: "Leveza e conforto para MTB e XC"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/manopla-syncros-foam.webp"
+    - type: "list"
+      eyebrow: "FAIXA 02 • R$ 151 A R$ 500"
+      title: "CONFORTO, PEDAL CLIP E PROTEÇÃO"
+      footer: "VER FAIXA 03 →"
+      items:
+        - tag: "R$ 249,90"
+          label: "Luva Scott RC Endurance"
+          desc: "Modelagem Slim Fit ventilada para pedais longos"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/card-640.webp"
+        - tag: "R$ 397"
+          label: "Pedal Shimano MTB M520"
+          desc: "Clássico SPD dupla face com tacos SM-SH51 inclusos"
+          image: "/assets/img/posts/pedal-shimano-m520-vs-xtr-m9100-e-tacos-2026/m520.webp"
+        - tag: "R$ 499"
+          label: "Óculos HB Grinder Gold Chrome"
+          desc: "Tamanho único esportivo — zero erro de medida"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/oculos-hb-grinder.webp"
+    - type: "list"
+      eyebrow: "FAIXA 03 • R$ 501 A R$ 1.000"
+      title: "PRATICIDADE E TELEMETRIA PRECISA"
+      footer: "VER FAIXA 04 →"
+      items:
+        - tag: "R$ 599"
+          label: "Bomba Elétrica Session"
+          desc: "100% universal — o presente sem risco de tamanho"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/bomba-eletrica-session.webp"
+        - tag: "R$ 899"
+          label: "Sensor Cardíaco Garmin HRM-200"
+          desc: "Cinta ajustável e telemetria precisa para treino"
+          image: "/assets/img/posts/garmin-edge-varia-e-hrm200-2026/garmin-hrm200.webp"
+    - type: "list"
+      eyebrow: "FAIXA 04 • ACIMA DE R$ 1.000"
+      title: "SEGURANÇA E PERFORMANCE DE TOPO"
+      footer: "PRÓXIMO PASSO →"
+      items:
+        - tag: "R$ 1.749"
+          label: "Radar Garmin Varia RTL515"
+          desc: "Aviso de veículos em tempo real (suporte incluso)"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/garmin-varia-rtl515.webp"
+        - tag: "R$ 1.799"
+          label: "Capacete Scott Centric"
+          desc: "Alta ventilação e ajuste giratório HALO 270"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/capacete-scott-centric-preto.webp"
+    - type: "cta"
+      eyebrow: "ESPECIAL DE NATAL"
+      title: "QUER ACERTAR NO PRESENTE SEM ERRAR O TAMANHO?"
+      body: "Veja o guia completo com dicas de medida e links diretos para os 10 produtos em estoque."
+      cta: "THEBIKERSHOP.COM.BR • LINK NA BIO"
+      sub: "Salve para consultar na hora da compra e mande no grupo do pedal."
+
+comparador-de-bicicletas-thebiker:
+  theme: "carbon"
+  footer_label: "Comparador TheBiker"
+  badge: "COMPARADOR DE BIKES • PAINEL TÉCNICO"
+  meta: "11 MODELOS VERIFICADOS • COMPARE 2 OU 3"
+  caption: |
+    Ficha técnica solta não decide nada. 🚴
+
+    Colocamos no ar o Comparador de Bikes do TheBiker: escolha 2 ou 3 modelos do catálogo e veja, critério por critério, onde as especificações realmente mudam.
+
+    Na tabela você compara:
+    ▪️ Categoria, quadro, grupo e transmissão
+    ▪️ Freios e número de velocidades
+    ▪️ Preço observado (referência de dezembro de 2026)
+
+    O que é diferente aparece destacado em vermelho. O que não foi confirmado aparece como "não informado" — sem achismo e sem dado inventado.
+
+    Exemplo real: Scott Addict RC 20 Di2 (Ultegra Di2, R$ 59.990) vs Scott Addict 50 (105 mecânico, R$ 28.999). Mesmo material de quadro e freio a disco hidráulico, categorias e transmissões diferentes.
+
+    São 11 modelos Scott verificados no catálogo, de R$ 9.999 a R$ 94.999, passando por estrada, gravel e MTB. Dados conferidos em 25/12/2026; preços e disponibilidade podem mudar.
+
+    🔗 Monte sua comparação: link na bio → blog.thebiker.com.br/comparar
+
+    💾 Salve este post para usar na próxima escolha
+    📲 Mande para quem está na dúvida entre duas bikes
+
+    #thebiker #comparadordebikes #ciclismo #bikedestrada #gravelbike #mtb #scott #shimano #ciclismobrasil #bikes
+  slides:
+    - type: "cover"
+      eyebrow: "COMPARADOR DE BIKES"
+      title: "COMPARE BIKES LADO A LADO"
+      meta: "11 MODELOS VERIFICADOS • ESCOLHA 2 OU 3"
+      footer: "DESLIZE →"
+      image: "/assets/img/posts/comparador-de-bicicletas-thebiker/hero-1600.webp"
+      focus_x: 0.74
+    - type: "text"
+      eyebrow: "O PROBLEMA"
+      title: "FICHA TÉCNICA SOLTA NÃO DECIDE NADA"
+      body: "Dez abas abertas, grupos com nomes parecidos, preços que mudam. Comparar bike no olho é a forma mais cara de errar. No comparador do TheBiker, você escolhe 2 ou 3 modelos e vê, critério por critério, onde as especificações mudam de verdade — com dados conferidos e preço observado."
+      footer: "DESLIZE →"
+    - type: "list"
+      eyebrow: "COMO FUNCIONA"
+      title: "3 PASSOS. ZERO ACHISMO."
+      footer: "DESLIZE →"
+      items:
+        - tag: "01"
+          label: "Escolha 2 ou 3 bikes"
+          desc: "Busque por marca, categoria ou ano no catálogo."
+        - tag: "02"
+          label: "Veja o que muda"
+          desc: "As diferenças aparecem destacadas, critério por critério."
+        - tag: "03"
+          label: "Decida com dados"
+          desc: "Grupo, transmissão, freios, material e preço observado."
+    - type: "list"
+      eyebrow: "EXEMPLO REAL"
+      title: "ADDICT RC 20 DI2 VS ADDICT 50"
+      footer: "PREÇOS OBSERVADOS EM 25/12/2026"
+      items:
+        - tag: "R$ 59.990"
+          label: "Scott Addict RC 20 Di2"
+          desc: "Estrada race • Ultegra Di2 eletrônico • quadro de carbono"
+          image: "/assets/img/products/comparator/scott-addict-rc-20-di2-2026.webp"
+        - tag: "R$ 28.999"
+          label: "Scott Addict 50"
+          desc: "Endurance • 105 mecânico • carbono • freio a disco hidráulico"
+          image: "/assets/img/products/comparator/scott-addict-50-2026.webp"
+    - type: "list"
+      eyebrow: "DADOS CONFIÁVEIS"
+      title: "AQUI, DADO É CONFERIDO"
+      footer: "DESLIZE →"
+      items:
+        - tag: "✓"
+          label: "Só o que foi verificado"
+          desc: "Cada modelo traz a data da última conferência no portfólio."
+        - tag: "?"
+          label: '"Não informado" é honesto'
+          desc: "Se o dado não foi confirmado, a gente não inventa."
+        - tag: "R$"
+          label: "Preço observado"
+          desc: "Referência do momento. Preço e disponibilidade podem mudar."
+    - type: "list"
+      eyebrow: "NO CATÁLOGO"
+      title: "ESTRADA, GRAVEL E MTB"
+      footer: "DE R$ 9.999 A R$ 94.999"
+      items:
+        - tag: "11"
+          label: "Modelos Scott verificados"
+          desc: "Estrada race e endurance, gravel e MTB cross-country."
+        - tag: "03"
+          label: "Bikes por comparação"
+          desc: "Escolha 2 ou 3 modelos e veja as diferenças lado a lado."
+        - tag: "00"
+          label: "Dado inventado"
+          desc: "O que não foi confirmado aparece como não informado."
+    - type: "cta"
+      eyebrow: "JÁ ESTÁ NO AR"
+      title: "TESTE O COMPARADOR"
+      body: "Monte sua comparação em segundos e escolha a bike com dados na mão."
+      cta: "BLOG.THEBIKER.COM.BR/COMPARAR"
+      sub: "Salve este post e mande para quem está escolhendo bike."

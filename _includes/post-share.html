@@ -1,0 +1,111 @@
+{% assign share_category = page.category | default: page.tags.first %}
+{% case share_category %}
+  {% when "reviews" %}{% assign share_category_label = "Reviews" %}
+  {% when "comparativo", "comparativos" %}{% assign share_category_label = "Comparativos" %}
+  {% when "guia-de-compra", "guias-de-compra" %}{% assign share_category_label = "Guias de Compra" %}
+  {% when "guia-tecnico", "guias-tecnicos" %}{% assign share_category_label = "Guias Técnicos" %}
+  {% when "guia-turistico" %}{% assign share_category_label = "Rotas e Estradas" %}
+  {% when "noticia", "noticias" %}{% assign share_category_label = "Notícias" %}
+  {% else %}{% assign share_category_label = share_category | replace: "-", " " | capitalize %}
+{% endcase %}
+{% assign share_words = content | number_of_words %}
+{% assign share_reading_time = share_words | divided_by: 200 %}
+{% if share_reading_time < 1 %}{% assign share_reading_time = 1 %}{% endif %}
+{% assign share_hero = page.image_mobile | default: page.image | default: site.logo %}
+{% assign share_carousel = site.data.carousels[page.slug] %}
+
+<button type="button" id="tb-share-fab" class="tb-share-fab" data-tb-share-trigger aria-label="Compartilhar este artigo e gerar carrossel para Instagram" aria-haspopup="dialog">
+  <span class="tb-share-fab__ring" aria-hidden="true">
+    <svg width="38" height="38" viewBox="0 0 38 38">
+      <circle class="tb-share-fab__track" cx="19" cy="19" r="16.5" fill="none" stroke-width="2.2" />
+      <circle class="tb-share-fab__progress" id="tb-share-progress" cx="19" cy="19" r="16.5" fill="none" stroke-width="2.2" stroke-dasharray="103.67" stroke-dashoffset="103.67" />
+    </svg>
+    <svg class="tb-share-fab__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3"/>
+      <circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="19" r="3"/>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+    </svg>
+  </span>
+  <span class="tb-share-fab__label">Compartilhar</span>
+</button>
+
+<script type="application/json" id="thebiker-share-data">
+{
+  "title": {{ page.title | jsonify }},
+  "slug": {{ page.slug | default: page.url | slugify | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "categoryLabel": {{ share_category_label | default: "Artigo" | jsonify }},
+  "readingTime": {{ share_reading_time | jsonify }},
+  "directAnswer": {{ page.direct_answer | default: page.description | jsonify }},
+  "image": {{ share_hero | prepend: site.baseurl | jsonify }},
+  "logoLight": {{ "/assets/img/brand/the-biker-blog-logo-light.png" | prepend: site.baseurl | jsonify }},
+  "santaHat": {{ "/assets/img/system/santa-hat-realistic.png" | prepend: site.baseurl | jsonify }},
+  "baseUrl": {{ site.baseurl | jsonify }},
+  "scriptUrl": {{ "/assets/js/post-share.js?v=3" | prepend: site.baseurl | jsonify }},
+  "carousel": {% if share_carousel %}{{ share_carousel | jsonify }}{% else %}null{% endif %}
+}
+</script>
+
+<script>
+(function() {
+  var ring = document.getElementById('tb-share-progress');
+  var fab = document.getElementById('tb-share-fab');
+  var dataEl = document.getElementById('thebiker-share-data');
+  if (!ring || !fab || !dataEl) return;
+
+  var C = 103.67;
+  var ticking = false;
+  function updateRing() {
+    var doc = document.documentElement;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    var p = Math.min(1, Math.max(0, window.scrollY / max));
+    ring.style.strokeDashoffset = (C * (1 - p)).toFixed(2);
+    fab.classList.toggle('is-near-end', p > 0.78);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateRing);
+    }
+  }, { passive: true });
+  updateRing();
+
+  var loading = false;
+  function openShare() {
+    if (window.TheBikerShare && typeof window.TheBikerShare.open === 'function') {
+      window.TheBikerShare.open();
+      return;
+    }
+    if (loading) return;
+    loading = true;
+    fab.classList.add('is-loading');
+    var cfg = {};
+    try { cfg = JSON.parse(dataEl.textContent || '{}'); } catch (e) {}
+    var s = document.createElement('script');
+    s.src = cfg.scriptUrl || '/assets/js/post-share.js?v=3';
+    s.async = true;
+    s.onload = function() {
+      loading = false;
+      fab.classList.remove('is-loading');
+      if (window.TheBikerShare && typeof window.TheBikerShare.open === 'function') {
+        window.TheBikerShare.open();
+      }
+    };
+    s.onerror = function() {
+      loading = false;
+      fab.classList.remove('is-loading');
+    };
+    document.head.appendChild(s);
+  }
+
+  document.addEventListener('click', function(ev) {
+    var trigger = ev.target.closest && ev.target.closest('[data-tb-share-trigger]');
+    if (!trigger) return;
+    ev.preventDefault();
+    openShare();
+  });
+})();
+</script>
