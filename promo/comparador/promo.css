@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500;600;700&display=swap');
+:root{--bg:#080808;--panel:#121212;--line:rgba(255,255,255,.12);--red:#c80000;--wine:#9e2339;--redlt:#ff4d4d;--muted:#a9a9a9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+.oswald,h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:-.01em;line-height:1.02}
+.mono{font-family:'JetBrains Mono',monospace}
+/* tech background */
+.stage{position:relative;overflow:hidden;background:
+ radial-gradient(900px 600px at 85% 20%,rgba(158,35,57,.55),transparent 60%),
+ radial-gradient(700px 500px at 0% 100%,rgba(200,0,0,.22),transparent 60%),var(--bg)}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;opacity:.35;-webkit-mask-image:linear-gradient(115deg,transparent 20%,#000 70%);mask-image:linear-gradient(115deg,transparent 20%,#000 70%)}
+.kicker{display:inline-block;background:var(--red);color:#fff;font:700 15px 'Inter';letter-spacing:.14em;text-transform:uppercase;padding:8px 14px}
+.tag{font:700 14px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--redlt)}
+.card{position:relative;background:linear-gradient(180deg,#f4f4f4,#dcdcdc);overflow:hidden}
+.card img{width:100%;display:block;mix-blend-mode:multiply}
+.card::after{content:"";position:absolute;inset:0;border:1px solid rgba(0,0,0,.08)}
+.brk{position:absolute;width:26px;height:26px;border:3px solid var(--red)}
+.brk.tl{top:12px;left:12px;border-right:0;border-bottom:0}.brk.tr{top:12px;right:12px;border-left:0;border-bottom:0}
+.brk.bl{bottom:12px;left:12px;border-right:0;border-top:0}.brk.br{bottom:12px;right:12px;border-left:0;border-top:0}
+.vs{display:grid;place-items:center;width:96px;height:96px;background:var(--red);color:#fff;font:700 40px 'Oswald';letter-spacing:.02em;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 0 6px rgba(200,0,0,.18)}
+.bar{height:10px;background:rgba(255,255,255,.12);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--wine),var(--redlt))}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "status": "approved",
+  "editorialUse": "publishable",
+  "assetType": "data-graphic",
+  "factualSubject": "conceptual",
+  "editorialScope": "portfolio",
+  "purpose": "Divulgar o comparador de bicicletas do TheBiker com duas bikes de estrada e um painel de comparação técnica.",
+  "alt": "Arte do comparador do TheBiker com duas bikes de estrada lado a lado e painel de comparação técnica",
+  "caption": "Arte de divulgação do comparador de bicicletas do TheBiker com as Scott Addict RC 20 Di2 e Addict 50 lado a lado.",
+  "credit": "TheBiker Blog",
+  "containsText": true,
+  "aiGenerated": false,
+  "assetId": "thebiker-comparador-hero-20261226",
+  "sha256": "fbdd0ad2b7d5b6a2df6b9759767e2aa1cb810568b494935465d6478a624599e3",
+  "perceptualHash": "0000000000011100000111100001111100000111000001110000000000000000",
+  "preserveFullProduct": false,
+  "outputFormat": "webp",
+  "qualityTier": "standard",
+  "focalPoint": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "source": {
+    "type": "own-production",
+    "name": "TheBiker Blog",
+    "url": "https://blog.thebiker.com.br/comparar/",
+    "obtainedAt": "2026-12-26",
+    "license": "Uso editorial no blog oficial TheBiker",
+    "licenseEvidence": "Arte produzida pela equipe TheBiker com fotos oficiais do portfólio TheBiker Shop.",
+    "rightsPolicyId": "thebiker-official-editorial-v1"
+  },
+  "files": {
+    "hero": {
+      "file": "hero-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "maxKB": 300
+    },
+    "mobile": {
+      "file": "hero-800.webp",
+      "width": 800,
+      "height": 450,
+      "maxKB": 160
+    },
+    "card": {
+      "file": "card-640.webp",
+      "width": 640,
+      "height": 360,
+      "maxKB": 100
+    }
+  },
+  "approval": {
+    "reviewedBy": "TheBiker deterministic image gate",
+    "approvedAt": "2026-12-26",
+    "method": "automated-editorial-gate",
+    "checks": [
+      "arte-editorial",
+      "portfolio-thebiker",
+      "webp-otimizado",
+      "dimensoes-padrao",
+      "sha256",
+      "hash-perceptual"
+    ]
+  }
+}

@@ -18,25 +18,54 @@ redirect_from:
 {% assign carbon_post = published_posts | where_exp: "p", "p.title contains 'Carbono vs Alumínio'" | first %}
 {% assign wheels_post = published_posts | where_exp: "p", "p.title contains 'Rodas de Carbono Custo-Benefício'" | first %}
 {% assign routes_post = published_posts | where_exp: "p", "p.title contains 'Melhores Estradas e Rotas'" | first %}
+{% assign comparator_catalog = site.data["catalog-public"] %}
 
 <div class="brand-home">
-  <section class="brand-hero" aria-labelledby="brand-hero-title">
-    <picture>
-      <source media="(max-width: 720px)" srcset="{{ site.baseurl }}/assets/img/brand/hero-road-culture-800x450.webp">
-      <img class="brand-hero-media" src="{{ site.baseurl }}/assets/img/brand/hero-road-culture-1600x900.webp" alt="Dois ciclistas de estrada descendo uma serra com vista para o litoral brasileiro" width="1600" height="900" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="brand-hero-shade" aria-hidden="true"></div>
-    <div class="container brand-hero-content">
-      <span class="brand-kicker">TheBiker Blog</span>
-      <h1 id="brand-hero-title">Conhecimento técnico<br>para quem leva<br>o ciclismo a sério.</h1>
-      <p>Reviews precisos, tecnologia, competição e equipamentos confirmados no portfólio da TheBiker.</p>
-      {% if hero_post %}
-        <a class="brand-primary-link" href="{{ site.baseurl }}{{ hero_post.url }}">Conhecer o compromisso editorial</a>
+<section class="brand-hero brand-carousel" role="region" aria-roledescription="carrossel" aria-label="Destaques do TheBiker Blog" data-hero-carousel>
+    <article class="brand-slide is-active" role="group" data-slide="0" aria-roledescription="slide" aria-label="Destaque 1 de 2: Compromisso editorial">
+      <picture>
+        <source media="(max-width: 720px)" srcset="{{ site.baseurl }}/assets/img/brand/hero-road-culture-800x450.webp">
+        <img class="brand-hero-media" src="{{ site.baseurl }}/assets/img/brand/hero-road-culture-1600x900.webp" alt="Dois ciclistas de estrada descendo uma serra com vista para o litoral brasileiro" width="1600" height="900" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="brand-hero-shade" aria-hidden="true"></div>
+      <div class="container brand-hero-content">
+        <span class="brand-kicker">TheBiker Blog</span>
+        <h1 id="brand-hero-title">Conhecimento técnico<br>para quem leva<br>o ciclismo a sério.</h1>
+        <p>Reviews precisos, tecnologia, competição e equipamentos confirmados no portfólio da TheBiker.</p>
+        {% if hero_post %}
+          <a class="brand-primary-link" href="{{ site.baseurl }}{{ hero_post.url }}">Conhecer o compromisso editorial</a>
+          <div class="brand-hero-meta">
+            <time datetime="{{ hero_post.date | date_to_xmlschema }}">{{ hero_post.date | date: "%d.%m.%Y" }}</time>
+            <span>Artigo</span>
+          </div>
+        {% endif %}
+      </div>
+    </article>
+    <article class="brand-slide brand-slide--comparador" role="group" data-slide="1" aria-roledescription="slide" aria-label="Destaque 2 de 2: Comparador de bicicletas" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 720px)" srcset="{{ site.baseurl }}/assets/img/brand/hero-comparador-800x450.webp">
+        <img class="brand-hero-media" src="{{ site.baseurl }}/assets/img/brand/hero-comparador-1600x900.webp" alt="Duas bicicletas de estrada lado a lado com painel de comparação técnica" width="1600" height="900" loading="lazy" decoding="async">
+      </picture>
+      <div class="brand-hero-shade" aria-hidden="true"></div>
+      <div class="container brand-hero-content">
+        <span class="brand-kicker">Ferramenta TheBiker</span>
+        <h2 id="brand-hero-comparador-title" class="brand-slide-title">Compare bikes<br>lado a lado.</h2>
+        <p>Coloque 2 ou 3 modelos frente a frente e veja, critério por critério, onde os dados confirmados realmente mudam.</p>
+        <a class="brand-primary-link" href="{{ site.baseurl }}/comparar/">Abrir o comparador</a>
         <div class="brand-hero-meta">
-          <time datetime="{{ hero_post.date | date_to_xmlschema }}">{{ hero_post.date | date: "%d.%m.%Y" }}</time>
-          <span>Artigo</span>
+          {% if comparator_catalog and comparator_catalog.totalBikes %}<span>{{ comparator_catalog.totalBikes }} modelos verificados</span>{% endif %}
+          <span>Ferramenta</span>
         </div>
-      {% endif %}
+      </div>
+    </article>
+    <div class="brand-carousel-controls">
+      <button class="brand-carousel-btn brand-carousel-pause" type="button" data-carousel-pause aria-label="Pausar destaque automático"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
+      <button class="brand-carousel-btn" type="button" data-carousel-prev aria-label="Destaque anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+      <div class="brand-carousel-dots" role="group" aria-label="Escolher destaque">
+        <button type="button" class="brand-carousel-dot is-active" data-carousel-dot="0" aria-label="Ver destaque 1: Compromisso editorial" aria-current="true"></button>
+        <button type="button" class="brand-carousel-dot" data-carousel-dot="1" aria-label="Ver destaque 2: Comparador de bicicletas"></button>
+      </div>
+      <button class="brand-carousel-btn" type="button" data-carousel-next aria-label="Próximo destaque"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
     </div>
   </section>
 
