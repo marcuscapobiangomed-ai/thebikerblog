@@ -3,6 +3,9 @@ layout: default
 title: "Melhores Bikes Endurance 2026: Guia e Catálogo"
 description: "Compare bicicletas road endurance verificadas no Brasil: geometria confortável, stack/reach, grupos, peso declarado e como escolher para pedais longos."
 permalink: /categorias/endurance/
+last_modified_at: 2026-12-25
+image: "/assets/img/brand/card-winter-training-1200x675.webp"
+image_alt: "Bicicleta de estrada endurance para longas distâncias e conforto no Brasil"
 ---
 
 {% assign catalog_bikes = site.data["catalog-public"].bikes %}

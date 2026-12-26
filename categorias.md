@@ -3,6 +3,9 @@ layout: default
 title: "Artigos e Categorias de Ciclismo Técnico"
 description: "Explore todos os guias técnicos, reviews verificados, comparativos e análises de equipamento do TheBiker Blog organizados por categoria."
 permalink: /categorias/
+last_modified_at: 2026-12-25
+image: "/assets/img/brand/hero-road-culture-1600x900.webp"
+image_alt: "Guias técnicos, reviews e comparativos de ciclismo do TheBiker Blog"
 redirect_from:
   - /corridas/
   - /corridas/detalhes/
@@ -38,7 +41,7 @@ redirect_from:
                   <div class="news-thumb">
                     {% assign preview_image = post.thumbnail | default: post.image %}
                     {% if preview_image and preview_image != "/assets/img/logo.svg" %}
-                      <img src="{{ site.baseurl }}{{ preview_image }}" alt="" width="176" height="120" loading="lazy" decoding="async">
+                      <img src="{{ site.baseurl }}{{ preview_image }}" alt="{{ post.image_alt | default: post.title | escape }}" width="176" height="120" loading="lazy" decoding="async">
                     {% else %}
                       {% case post.category %}
                         {% when "reviews" %}{% assign fb = "reviews" %}

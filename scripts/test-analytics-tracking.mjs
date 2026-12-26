@@ -271,6 +271,61 @@ function runBrowserScenario({ url, referrer = '', webdriver = false, userAgent =
   expect(aiEvent && aiEvent[2].traffic_source_type === 'ai_assistant', 'ai_referral_visit deve registrar traffic_source_type=ai_assistant')
 }
 
+// Cenário 5: decorateStoreLink padroniza UTMs por página sem sobrescrever UTMs explícitas
+{
+  const plainLink = {
+    href: 'https://thebikershop.com.br/produtos/bicicleta-scott-addict-30/',
+    dataset: { placement: 'article_body' },
+    closest: () => null,
+    getAttribute: (name) => (name === 'href' ? 'https://thebikershop.com.br/produtos/bicicleta-scott-addict-30/' : null)
+  }
+  const explicitLink = {
+    href: 'https://thebikershop.com.br/produtos/capacete/?utm_source=thebikerblog&utm_medium=blog&utm_campaign=custom-camp',
+    dataset: { placement: 'article_body' },
+    closest: () => null,
+    getAttribute: (name) => (name === 'href' ? explicitLink.href : null)
+  }
+  const parsed = new URL('https://blog.thebiker.com.br/2026/12/teste/')
+  const doc = {
+    readyState: 'complete',
+    referrer: '',
+    title: 'Teste',
+    documentElement: { scrollHeight: 1000 },
+    head: { appendChild: (el) => el },
+    createElement: (tag) => ({ tagName: String(tag).toUpperCase() }),
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: (sel) => (sel === 'a[href]' ? [plainLink, explicitLink] : []),
+    addEventListener: () => {}
+  }
+  class MockCustomEvent { constructor(type, init = {}) { this.type = type; this.detail = init.detail } }
+  const win = {
+    location: { href: parsed.href, protocol: parsed.protocol, hostname: parsed.hostname, origin: parsed.origin, pathname: parsed.pathname, search: '', hash: '' },
+    history: { replaceState() {} },
+    document: doc,
+    localStorage: createStorage(),
+    sessionStorage: createStorage(),
+    dataLayer: [],
+    gtag() {},
+    TheBikerTrackingConfig: { measurementId: 'G-DHD86P6XDZ', clarityProjectId: 'xyo6bi7k8g', consentVersion: 1, pageType: 'post', contentId: 'scott-addict-30-guia' },
+    innerHeight: 800,
+    scrollY: 0,
+    addEventListener() {},
+    dispatchEvent() { return true },
+    CustomEvent: MockCustomEvent
+  }
+  const ctx = vm.createContext({ window: win, document: doc, navigator: { webdriver: false, userAgent: 'Mozilla/5.0' }, localStorage: win.localStorage, sessionStorage: win.sessionStorage, history: win.history, location: win.location, URL, URLSearchParams, CustomEvent: MockCustomEvent, console })
+  vm.runInContext(consent, ctx, { filename: 'assets/js/privacy-consent.js' })
+  vm.runInContext(events, ctx, { filename: 'assets/js/analytics-events.js' })
+  const plainUrl = new URL(plainLink.href)
+  expect(plainUrl.searchParams.get('utm_source') === 'thebikerblog', 'UTM utm_source deve ser thebikerblog')
+  expect(plainUrl.searchParams.get('utm_medium') === 'blog', 'UTM utm_medium deve ser blog')
+  expect(plainUrl.searchParams.get('utm_campaign') === 'scott-addict-30-guia', 'UTM utm_campaign deve usar slug da página')
+  expect(plainUrl.searchParams.get('utm_content') === 'article_body', 'UTM utm_content deve preservar placement')
+  const explicitUrl = new URL(explicitLink.href)
+  expect(explicitUrl.searchParams.get('utm_campaign') === 'custom-camp', 'UTM explícita não deve ser sobrescrita')
+}
+
 if (failures.length > 0) {
   failures.forEach((failure) => console.error(`ERRO: ${failure}`))
   process.exit(1)

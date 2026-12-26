@@ -1,9 +1,11 @@
 ---
 layout: default
-title: "Calculadora de Tamanho de Road Bike por Altura e Cavalo"
+title: "Calculadora de Tamanho de Road Bike e Cavalo"
 description: "Descubra o tamanho exato do quadro da sua road bike com altura, cavalo, flexibilidade e objetivo. Inclui tabela de medidas, stack/reach e guia de bike fit."
 permalink: /calculadoras/tamanho-road-bike/
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-25
+image: "/assets/img/brand/hero-road-culture-1600x900.webp"
+image_alt: "Ciclista em road bike ajustada com tamanho de quadro ideal por altura e cavalo"
 ---
 
 <section class="page-header">
@@ -76,6 +78,13 @@ last_modified_at: 2026-12-22
       <li>Meça com trena a distância vertical do chão até a borda superior do livro. Repita duas vezes para confirmar.</li>
     </ol>
 
+    <h2>Fórmula rápida pelo cavalo (quadro e altura do selim)</h2>
+    <p>Se você já mediu o seu cavalo em centímetros, duas fórmulas clássicas servem como ponto de partida imediato antes de cruzar com o Stack e o Reach da fabricante:</p>
+    <ul>
+      <li><strong>Tamanho inicial do quadro road (cm):</strong> <code>cavalo (cm) × 0,65</code> (ex.: cavalo de 83 cm → ~54 cm / tamanho M).</li>
+      <li><strong>Altura inicial do selim (método LeMond):</strong> <code>cavalo (cm) × 0,883</code>, medida do centro do movimento central até o topo central do selim (ex.: 83 × 0,883 ≈ 73,3 cm).</li>
+    </ul>
+
     <h2>Tabela de referência rápida: altura × tamanho de quadro Road Bike</h2>
     <div class="table-scroll" role="region" aria-label="Tabela de tamanho de road bike" tabindex="0">
       <table class="specs-table">
@@ -96,6 +105,19 @@ last_modified_at: 2026-12-22
     <p>Marcas como Scott, Specialized, Trek, Cannondale, Oggi e Soul medem o tubo superior de formas diferentes. Os dois números confiáveis para comparar quadros são o <strong>Stack</strong> (altura vertical do movimento central ao topo da caixa de direção) e o <strong>Reach</strong> (distância horizontal). Quadros <strong>endurance</strong> têm stack mais alto e reach mais curto; quadros <strong>race/aero</strong> têm stack mais baixo para postura aerodinâmica.</p>
     <p>Se você ficar exatamente entre dois tamanhos, a regra prática é clara: escolha o <strong>menor</strong> se prioriza agilidade, competição e facilidade de ajuste com mesa mais longa; escolha o <strong>maior</strong> se prioriza frente mais alta e conforto em pedais acima de 100 km.</p>
 
+    <h2>Perguntas frequentes sobre tamanho de road bike</h2>
+    <h3>Como escolher tamanho de road bike usando apenas altura e cavalo?</h3>
+    <p>Use a medida do cavalo como prioridade: multiplique o cavalo em centímetros por 0,65 para obter uma referência inicial de quadro (48, 52, 54, 56 cm) e confirme o ajuste final comparando Stack e Reach na tabela geométrica da marca.</p>
+
+    <h3>Qual o tamanho ideal de bike de estrada para cavalo de 83 cm?</h3>
+    <p>Com cavalo de 83 cm (comum entre 1,75 m e 1,80 m), a referência inicial fica entre quadro 54 cm (M) e 56 cm (L), dependendo da flexibilidade e se a geometria do modelo é endurance ou race.</p>
+
+    <h3>Se eu ficar entre dois tamanhos de quadro, qual escolher?</h3>
+    <p>Prefira o tamanho menor se busca postura esportiva, menor peso e facilidade de alongar com mesa maior; prefira o tamanho maior se prioriza frente mais alta e conforto em pedais longos acima de 100 km.</p>
+
+    <h3>A calculadora substitui um bike fit profissional?</h3>
+    <p>Não. Ela entrega uma referência técnica confiável para evitar erros graves na compra, mas não substitui avaliação biomecânica presencial para ajustar altura de selim, recuo, tacos e comprimento de mesa.</p>
+
     <h2>Próximos passos recomendados</h2>
     <ul>
       <li><a href="{{ site.baseurl }}/calculadoras/relacao-marchas/">Calculadora de relação de marchas</a> — defina coroas e cassete ideais para subidas.</li>
@@ -112,15 +134,56 @@ last_modified_at: 2026-12-22
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Calculadora de Tamanho de Road Bike — TheBiker Blog",
-  "url": {{ page.url | absolute_url | jsonify }},
-  "description": {{ page.description | jsonify }},
-  "applicationCategory": "SportsApplication",
-  "operatingSystem": "Web",
-  "inLanguage": "pt-BR",
-  "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
-  "publisher": { "@id": {{ site.url | append: site.baseurl | append: '/#organization' | jsonify }} }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Tamanho de Road Bike — TheBiker Blog",
+      "url": {{ page.url | absolute_url | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "publisher": { "@id": {{ site.url | append: site.baseurl | append: '/#organization' | jsonify }} }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como escolher tamanho de road bike usando apenas altura e cavalo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a medida do cavalo como prioridade: multiplique o cavalo em centímetros por 0,65 para obter uma referência inicial de quadro (48, 52, 54, 56 cm) e confirme o ajuste final comparando Stack e Reach na tabela geométrica da marca."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual o tamanho ideal de bike de estrada para cavalo de 83 cm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Com cavalo de 83 cm (comum entre 1,75 m e 1,80 m), a referência inicial fica entre quadro 54 cm (M) e 56 cm (L), dependendo da flexibilidade e se a geometria do modelo é endurance ou race."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Se eu ficar entre dois tamanhos de quadro, qual escolher?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prefira o tamanho menor se busca postura esportiva, menor peso e facilidade de alongar com mesa maior; prefira o tamanho maior se prioriza frente mais alta e conforto em pedais longos acima de 100 km."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A calculadora substitui um bike fit profissional?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Ela entrega uma referência técnica confiável para evitar erros graves na compra, mas não substitui avaliação biomecânica presencial para ajustar altura de selim, recuo, tacos e comprimento de mesa."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>

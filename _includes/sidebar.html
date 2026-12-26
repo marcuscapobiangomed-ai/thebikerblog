@@ -8,7 +8,7 @@
       {% for post in site.posts limit:5 %}
         <li class="recent-post-card{% if forloop.first %} recent-post-card-featured{% endif %}">
           <a class="recent-post-image" href="{{ site.baseurl }}{{ post.url }}" tabindex="-1" aria-hidden="true">
-            <img src="{{ site.baseurl }}{{ post.thumbnail | default: post.image | default: '/assets/img/brand/story-aero-bike-1200x675.webp' }}" alt="" width="86" height="76" loading="lazy" decoding="async">
+            <img src="{{ site.baseurl }}{{ post.thumbnail | default: post.image | default: '/assets/img/brand/story-aero-bike-1200x675.webp' }}" alt="{{ post.image_alt | default: post.title | escape }}" width="86" height="76" loading="lazy" decoding="async">
           </a>
           <div class="recent-post-content">
             <span class="recent-post-category">{{ post.category | default: post.content_type | default: 'Artigo' | replace: '-', ' ' }}</span>

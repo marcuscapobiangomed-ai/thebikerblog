@@ -278,13 +278,26 @@
     }
   }
 
+  function storeCampaignSlug() {
+    var raw = String(config.contentId || '').trim()
+    if (!raw || raw === '/') {
+      var parts = String(window.location.pathname || '/').split('/').filter(Boolean)
+      raw = parts.length ? parts[parts.length - 1] : 'home'
+    } else {
+      var idParts = raw.split('/').filter(Boolean)
+      raw = idParts.length ? idParts[idParts.length - 1] : 'home'
+    }
+    var slug = raw.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80)
+    return slug || 'editorial'
+  }
+
   function decorateStoreLink(link) {
     if (!isStoreLink(link)) return
     try {
       var url = new URL(link.href, window.location.href)
       if (!url.searchParams.has('utm_source')) url.searchParams.set('utm_source', 'thebikerblog')
-      if (!url.searchParams.has('utm_medium')) url.searchParams.set('utm_medium', 'referral')
-      if (!url.searchParams.has('utm_campaign')) url.searchParams.set('utm_campaign', 'editorial')
+      if (!url.searchParams.has('utm_medium')) url.searchParams.set('utm_medium', 'blog')
+      if (!url.searchParams.has('utm_campaign')) url.searchParams.set('utm_campaign', storeCampaignSlug())
       if (!url.searchParams.has('utm_content')) url.searchParams.set('utm_content', placementFor(link))
       link.href = url.toString()
     } catch {}
