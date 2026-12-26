@@ -39,7 +39,7 @@
 
 <script>
 (function() {
-  var menuToggle = document.getElementById('menuToggle');
+  var menuToggles = document.querySelectorAll('#menuToggle, [data-menu-toggle]');
   var menuClose  = document.getElementById('menuClose');
   var mobileMenu = document.getElementById('mobileMenu');
   var overlay    = document.getElementById('mobileOverlay');
@@ -50,15 +50,61 @@
     mobileMenu.setAttribute('aria-hidden', String(!open));
     if (overlay) overlay.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);
-    if (menuToggle) {
-      menuToggle.classList.toggle('active', open);
-      menuToggle.setAttribute('aria-expanded', String(open));
+    for (var i = 0; i < menuToggles.length; i++) {
+      menuToggles[i].classList.toggle('active', open);
+      menuToggles[i].setAttribute('aria-expanded', String(open));
     }
   }
 
-  if (menuToggle) menuToggle.addEventListener('click', function() { toggleMenu(true); });
+  for (var i = 0; i < menuToggles.length; i++) {
+    menuToggles[i].addEventListener('click', function() { toggleMenu(true); });
+  }
   if (menuClose)  menuClose.addEventListener('click',  function() { toggleMenu(false); });
   if (overlay)    overlay.addEventListener('click',    function() { toggleMenu(false); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') toggleMenu(false); });
+})();
+
+(function() {
+  var topbar = document.getElementById('siteTopbar');
+  var header = document.querySelector('.site-header');
+  if (!topbar || !header) return;
+
+  var showAt = 0;
+  var hideAt = 0;
+  var ticking = false;
+
+  function scrollY() {
+    return window.pageYOffset || document.documentElement.scrollTop || 0;
+  }
+
+  function measure() {
+    var rect = header.getBoundingClientRect();
+    var headerBottom = rect.height + rect.top + scrollY();
+    showAt = headerBottom - 16;
+    hideAt = headerBottom - 56;
+  }
+
+  function update() {
+    ticking = false;
+    var y = scrollY();
+    var visible = topbar.classList.contains('is-visible');
+    if (!visible && y > showAt) {
+      topbar.classList.add('is-visible');
+    } else if (visible && y < hideAt) {
+      topbar.classList.remove('is-visible');
+    }
+  }
+
+  function requestUpdate() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }
+
+  measure();
+  update();
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', function() { measure(); requestUpdate(); }, { passive: true });
+  window.addEventListener('load', function() { measure(); requestUpdate(); });
 })();
 </script>
