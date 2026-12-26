@@ -851,7 +851,11 @@ body.menu-open { overflow: hidden; }
 
 /* Tabelas */
 .post-content table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-collapse: collapse;
   margin: 22px 0;
   font-size: 0.88rem;
@@ -5540,6 +5544,7 @@ body.tb-share-lock {
 
 .tb-share-header {
   display: flex;
+  flex-shrink: 0;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
@@ -5564,8 +5569,8 @@ body.tb-share-lock {
   padding: 2px 8px;
   border-radius: 999px;
   background: rgba(200, 0, 0, 0.85);
-  color: #f3cf7a;
-  border: 1px solid rgba(243, 207, 122, 0.40);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   letter-spacing: 0.04em;
 }
 
@@ -5581,6 +5586,10 @@ body.tb-share-lock {
 }
 
 .tb-share-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 34px;
   height: 34px;
   border-radius: 999px;
@@ -5599,12 +5608,15 @@ body.tb-share-lock {
 
 .tb-share-tabs {
   display: flex;
+  flex-shrink: 0;
   gap: 8px;
   padding: 12px 22px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .tb-share-tab {
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 8px 14px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -5624,6 +5636,8 @@ body.tb-share-lock {
 }
 
 .tb-share-body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 18px 22px 22px;
   overflow-y: auto;
 }
@@ -5833,7 +5847,7 @@ body.tb-share-lock {
   padding: 9px 16px;
   border-radius: 999px;
   background: #111111;
-  border: 1px solid rgba(243, 207, 122, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
   font-size: 0.80rem;
   font-weight: 600;
@@ -5872,7 +5886,14 @@ body.tb-share-lock {
   }
   .tb-share-tabs {
     padding: 10px 16px;
-    overflow-x: auto;
+    gap: 6px;
+    overflow-x: hidden;
+  }
+  .tb-share-tab {
+    flex: 1 1 0;
+    padding: 8px 6px;
+    font-size: 0.76rem;
+    text-align: center;
   }
   .tb-share-header,
   .tb-share-body {

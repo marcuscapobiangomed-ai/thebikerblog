@@ -19,8 +19,6 @@
     accent: '#c80000',
     accentLight: '#ff4d4d',
     accentDark: '#990000',
-    gold: '#c80000',
-    goldSoft: '#ff4d4d',
     white: '#ffffff',
     fontHeading: "'Oswald', 'Bahnschrift Condensed', 'Arial Narrow', sans-serif",
     fontBody: "'Inter', 'Segoe UI', system-ui, sans-serif",
@@ -489,22 +487,45 @@
     ctx.restore()
   }
 
-  function drawRealisticSantaHat(ctx, hatImg, cardX, cardY, cardW, targetW, angleDeg) {
+  function drawRealisticSantaHat(ctx, hatImg, cardX, cardY, cardW, cardH, cardR, targetW, angleDeg) {
     var iw = hatImg.naturalWidth || 480
     var ih = hatImg.naturalHeight || 379
-    var drawW = targetW || 310
+    var drawW = targetW || 225
     var drawH = drawW * (ih / iw)
-    // Hat tumbles from BEHIND the card's top-right corner: drawn before the glass,
-    // so the part tucked behind shows blurred through the frosted card.
-    var cx = cardX + cardW - drawW * 0.30
-    var cy = cardY - drawH * 0.30
+    // Cuff center inside PNG is around (0.38, 0.78); natural cuff slope is ~12°.
+    // Extra +34° clockwise (~46° total) hugs the 45° top-right corner diagonal snugly.
+    var cuffU = drawW * 0.38
+    var cuffV = drawH * 0.78
+    var anchorX = cardX + cardW - 64
+    var anchorY = cardY + 38
+    var rad = ((typeof angleDeg === 'number' ? angleDeg : 34) * Math.PI) / 180
+
+    // Soft contact shadow cast by the white cuff onto the frosted glass card (clipped to card)
     ctx.save()
-    ctx.translate(cx, cy)
-    ctx.rotate((angleDeg || 16) * Math.PI / 180)
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.35)'
-    ctx.shadowBlur = 20
-    ctx.shadowOffsetY = 8
-    ctx.drawImage(hatImg, -drawW / 2, -drawH / 2, drawW, drawH)
+    drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardR)
+    ctx.clip()
+    ctx.translate(anchorX - 8, anchorY + 14)
+    ctx.rotate((42 * Math.PI) / 180)
+    ctx.scale(1, 0.28)
+    var sg = ctx.createRadialGradient(0, 0, 8, 0, 0, drawW * 0.46)
+    sg.addColorStop(0, 'rgba(0, 0, 0, 0.68)')
+    sg.addColorStop(0.55, 'rgba(0, 0, 0, 0.32)')
+    sg.addColorStop(1, 'rgba(0, 0, 0, 0)')
+    ctx.fillStyle = sg
+    ctx.beginPath()
+    ctx.arc(0, 0, drawW * 0.46, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+
+    // Hat drawn ON TOP of the glass corner so the cuff physically wraps over the card edge
+    ctx.save()
+    ctx.translate(anchorX, anchorY)
+    ctx.rotate(rad)
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.42)'
+    ctx.shadowBlur = 18
+    ctx.shadowOffsetX = -3
+    ctx.shadowOffsetY = 9
+    ctx.drawImage(hatImg, -cuffU, -cuffV, drawW, drawH)
     ctx.restore()
   }
 
@@ -669,18 +690,18 @@
         var cardH = isStory ? 520 : 495
         var cardY = h - cardH - (isStory ? 400 : 68)
 
-        // Santa hat falls from behind the card's top-right corner (drawn BEFORE the glass)
-        if (isNatal && santaHatImg) {
-          drawRealisticSantaHat(ctx, santaHatImg, cardX, cardY, cardW, isStory ? 340 : 310, 16)
-        }
-
-        // Offscreen snapshot (hat included) so the glass blurs what is behind it
+        // Offscreen snapshot of cover backdrop so glass card blurs cleanly without self-draw
         var coverSnap = document.createElement('canvas')
         coverSnap.width = w
         coverSnap.height = h
         coverSnap.getContext('2d').drawImage(canvas, 0, 0)
 
         drawGlassCard(ctx, coverSnap, cardX, cardY, cardW, cardH, 34, { isNatal: isNatal })
+
+        // Realistic Santa hat worn snugly over the top-right corner of the glass card
+        if (isNatal && santaHatImg) {
+          drawRealisticSantaHat(ctx, santaHatImg, cardX, cardY, cardW, cardH, 34, isStory ? 236 : 225, 34)
+        }
 
         var cx = cardX + 52
         var cw = cardW - 104
@@ -792,15 +813,10 @@
         var cX = pad
         var cY = Math.round((h - cH) / 2) + 12
 
-        var ctaBg = blurred
+        drawGlassCard(ctx, blurred, cX, cY, cW, cH, 36, { isNatal: isNatal })
         if (isNatal && santaHatImg) {
-          drawRealisticSantaHat(ctx, santaHatImg, cX, cY, cW, 310, 16)
-          ctaBg = document.createElement('canvas')
-          ctaBg.width = w
-          ctaBg.height = h
-          ctaBg.getContext('2d').drawImage(canvas, 0, 0)
+          drawRealisticSantaHat(ctx, santaHatImg, cX, cY, cW, cH, 36, 225, 34)
         }
-        drawGlassCard(ctx, ctaBg, cX, cY, cW, cH, 36, { isNatal: isNatal })
 
         // Centered logo inside CTA glass card
         var lH = 78
@@ -1383,7 +1399,14 @@
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
           navigator.share({ files: [file], title: config.title || 'TheBiker Blog' })
             .then(function () { showToast('Link copiado! Cole no sticker do Stories.') })
-            .catch(function () {})
+            .catch(function (err) {
+              if (err && err.name === 'AbortError') {
+                showToast('Link com UTM copiado!')
+              } else {
+                downloadCanvas(storyCanvas, fname)
+                showToast('Story baixado + link com UTM copiado!')
+              }
+            })
         } else {
           downloadCanvas(storyCanvas, fname)
           showToast('Story baixado + link com UTM copiado!')
