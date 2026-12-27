@@ -168,7 +168,7 @@
       '',
       summary,
       '',
-      'Leia o conteúdo completo no link da bio → thebikershop.com.br',
+      'Leia o conteúdo completo no link da bio → blog.thebiker.com.br',
       '',
       '#ciclismo #thebiker #mtb #ciclismodeestrada #bike'
     ].join('\n').trim()
