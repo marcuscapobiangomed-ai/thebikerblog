@@ -4451,7 +4451,7 @@ html.page-inner .site-header { position: static; }
   padding: 8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  background: radial-gradient(ellipse 84% 72% at 50% 58%, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 62%, rgba(8, 8, 10, 0.45) 100%);
+  background: radial-gradient(ellipse 84% 72% at 50% 58%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 62%, rgba(8, 8, 10, 0.45) 100%);
 }
 .comparator-carbon .catalog-image::after {
   content: "";
@@ -4774,7 +4774,11 @@ html.page-inner .site-header { position: static; }
     -webkit-backdrop-filter: blur(16px) saturate(130%);
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
   }
-  .comparator-carbon .mobile-selected-bikes img { border-color: #f1f1f1; background: #f1f1f1; }
+  .comparator-carbon .mobile-selected-bikes img {
+    padding: 3px;
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #18181b;
+  }
   .comparator-carbon .mobile-comparison-copy strong {
     color: #fff;
     font-family: var(--font-mono);
@@ -5208,7 +5212,7 @@ html.page-inner .site-header { position: static; }
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 2px;
   background:
-    radial-gradient(ellipse 76% 62% at 50% 60%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 56%, rgba(8, 8, 10, 0.62) 100%),
+    radial-gradient(ellipse 76% 62% at 50% 60%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.035) 56%, rgba(8, 8, 10, 0.62) 100%),
     linear-gradient(180deg, #16161b, #0c0c10);
   cursor: zoom-in;
   transition: border-color 0.18s ease, transform 0.18s ease;
@@ -5974,7 +5978,7 @@ body:has(.comparator-carbon) .site-footer .footer-privacy-button { color: #d4d4d
   aspect-ratio: 16 / 9;
   max-height: 460px;
   width: 100%;
-  padding: 24px 32px 14px;
+  padding: 24px 32px 30px;
   overflow: hidden;
   place-items: center;
   background:
@@ -6073,6 +6077,7 @@ body:has(.comparator-carbon) .site-footer .footer-privacy-button { color: #d4d4d
   .comparator-carbon .zoom-dialog-info { flex-direction: column; align-items: stretch; padding: 16px; }
 }
 @media (max-width: 600px) {
+  .comparator-carbon .mobile-criteria-head { padding-left: 12px; }
   .comparator-carbon .comparison-catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .comparator-carbon .catalog-bike-card button { padding: 8px; }
   .comparator-carbon .verified-label { font-size: 0.62rem; letter-spacing: 0.02em; }
