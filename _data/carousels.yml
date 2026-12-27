@@ -21,7 +21,8 @@ presente-de-natal-para-ciclista-2026:
 
     💾 Salve este post para consultar na hora da compra
     📲 Mande para quem está montando a lista de presentes
-    🔗 Guia completo com dicas de medida no link da bio → thebikershop.com.br
+    🔗 Guia completo com dicas de medida → blog.thebiker.com.br
+    🛒 Produtos em estoque na loja → thebikershop.com.br
 
     #thebiker #thebikershop #presentedeciclista #natal #ciclismo #ciclismodeestrada #mtb #scott #garmin #shimano
   slides:
@@ -220,3 +221,97 @@ comparador-de-bicicletas-thebiker:
       body: "Monte sua comparação em segundos e escolha a bike com dados na mão."
       cta: "BLOG.THEBIKER.COM.BR/COMPARAR"
       sub: "Salve este post e mande para quem está escolhendo bike."
+
+revisao-bike-viagens-fim-de-ano:
+  theme: "carbon"
+  footer_label: "Guia Técnico • TheBiker"
+  badge: "GUIA TÉCNICO • VIAGEM DE FIM DE ANO"
+  meta: "REVISÃO 3 A 7 DIAS ANTES • 5 ETAPAS"
+  caption: |
+    Vai viajar com a bike neste fim de ano? Não deixe um desgaste bobo estragar o pedal longe de oficina. 🔧🚴
+
+    Conclua este checklist de 3 a 7 dias antes de sair:
+    1️⃣ Pneus, pressão e selante tubeless (o calor acelera a secagem)
+    2️⃣ Corrente: troque ao atingir 0,5% (11/12v) ou 0,75% (até 10v), segundo a Park Tool
+    3️⃣ Freios a disco: pastilhas próximas de 0,5 mm exigem troca antes de descer serra
+    4️⃣ Torque em Nm: confira cockpit, canote, eixos e folgas com torquímetro
+    5️⃣ Transporte: use espaçador nas pinças e capa nos rotores
+
+    💡 Dica: faça um pedal curto depois da revisão para confirmar trocas de marcha, frenagem e ausência de ruídos.
+
+    Preços conferidos em 26/12/2026 (sujeitos a alteração de estoque).
+
+    💾 Salve este checklist para conferir antes da viagem
+    📲 Mande no grupo do pedal de fim de ano
+    🔗 Guia completo no link da bio → blog.thebiker.com.br
+
+    #thebiker #manutencaodebike #ciclismo #mtb #ciclismodeestrada #viagemdebike #revisaodebike #parktool #shimano #mucoff
+  slides:
+    - type: "cover"
+      eyebrow: "GUIA TÉCNICO • VIAGEM DE FIM DE ANO"
+      title: "VAI VIAJAR COM A BIKE? FAÇA ESSAS 5 CHECAGENS ANTES"
+      meta: "REVISÃO 3 A 7 DIAS ANTES • ZERO PERRENGUE"
+      footer: "DESLIZE →"
+      image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/hero-800.webp"
+    - type: "list"
+      eyebrow: "ETAPAS 01 E 02"
+      title: "PNEUS, SELANTE E DESGASTE DA CORRENTE"
+      footer: "VER ETAPAS 03 E 04 →"
+      items:
+        - tag: "ETAPA 01"
+          label: "Pneus, tubeless e câmara reserva"
+          desc: "Confira cortes, pressão e se o selante não secou no calor"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/kit-reparo-tubeless-muc-off.webp"
+        - tag: "ETAPA 02"
+          label: "Corrente limpa e medida"
+          desc: "Troque em 0,5% (11/12v) ou 0,75% (≤10v) segundo a Park Tool"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/maquina-limpa-corrente-muc-off-x3.webp"
+    - type: "list"
+      eyebrow: "ETAPAS 03 E 04"
+      title: "PASTILHAS, ROTORES E APERTO EM NM"
+      footer: "VER ETAPA 05 →"
+      items:
+        - tag: "ETAPA 03"
+          label: "Freios a disco e pastilhas"
+          desc: "Perto de 0,5 mm ou manete esponjoso? Resolva antes da viagem"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/pastilha-shimano-g05s.webp"
+        - tag: "ETAPA 04"
+          label: "Torque em Nm e folgas"
+          desc: "Use torquímetro em mesa, guidão, canote e eixos passantes"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/card-640.webp"
+    - type: "list"
+      eyebrow: "ETAPA 05 + KIT"
+      title: "TRANSPORTE SEM FECHAR OS PISTÕES"
+      footer: "VER ITENS DO GUIA →"
+      items:
+        - tag: "ETAPA 05"
+          label: "Espaçador e capa no rotor"
+          desc: "Impede o avanço dos pistões e protege o disco de impactos e óleo"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/capa-disco-freio-muc-off.webp"
+        - tag: "KIT"
+          label: "Bomba elétrica e câmara TPU"
+          desc: "Calibre rápido na estrada e leve reserva compacta na viagem"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/bomba-eletrica-session.webp"
+    - type: "list"
+      eyebrow: "ITENS DO GUIA"
+      title: "FERRAMENTAS PARA DEIXAR A BIKE ZERADA"
+      footer: "PRÓXIMO PASSO →"
+      items:
+        - tag: "R$ 119"
+          label: "Pastilha Shimano G05S Resina"
+          desc: "Confirme o código exato da sua pinça antes da troca"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/pastilha-shimano-g05s.webp"
+        - tag: "R$ 179"
+          label: "Kit Reparo Tubeless Muc-Off"
+          desc: "Plugues e aplicador para furos na estrada ou trilha"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/kit-reparo-tubeless-muc-off.webp"
+        - tag: "R$ 349"
+          label: "Limpa Corrente Muc-Off X3"
+          desc: "Limpeza completa da relação antes de lubrificar"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/maquina-limpa-corrente-muc-off-x3.webp"
+    - type: "cta"
+      eyebrow: "CHECKLIST COMPLETO"
+      title: "FAÇA A REVISÃO 3 A 7 DIAS ANTES E PEDALE TRANQUILO"
+      body: "Confira o passo a passo completo, links das peças e nossa calculadora de pressão de pneus."
+      cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
+      sub: "Salve este checklist e mande no grupo da viagem."
