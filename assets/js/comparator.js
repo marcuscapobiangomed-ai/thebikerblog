@@ -2,7 +2,7 @@
   'use strict'
 
   const BASE = window.location.pathname.includes('/thebikerblog') ? '/thebikerblog' : ''
-  const SHARE_SCRIPT_URL = `${BASE}/assets/js/post-share.js?v=8`
+  const SHARE_SCRIPT_URL = `${BASE}/assets/js/post-share.js?v=9`
   const CATEGORY_LABELS = {
     'road-endurance': 'Estrada endurance',
     'road-race': 'Estrada performance',
@@ -1015,8 +1015,8 @@
       shareUrl.searchParams.set('bikes', selected.map(bike => bike.id).join(','))
       const url = shareUrl.toString()
 
-      const models = selected.map(bike => bike.model)
-      const names = selected.map(bike => `${bike.brand} ${bike.model}`)
+      const models = selected.map(bike => displayModel(bike))
+      const names = selected.map(bike => `${bike.brand} ${displayModel(bike)}`)
       const slides = []
 
       slides.push({
@@ -1036,7 +1036,7 @@
         footer: 'VER O QUE MUDA →',
         items: selected.map(bike => ({
           tag: numericValue(bike.priceLowest) == null ? 's/ preço' : formatPrice(bike.priceLowest),
-          label: `${bike.brand} ${bike.model}`,
+          label: `${bike.brand} ${displayModel(bike)}`,
           desc: [
             categoryLabel(bike.category),
             frameLabel(bike.frameMaterial),

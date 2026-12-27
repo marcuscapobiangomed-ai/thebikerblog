@@ -577,15 +577,27 @@
     return pw
   }
 
-  function drawProductInset(ctx, img, x, y, w, h, radius, padPx) {
+  function drawProductInset(ctx, img, x, y, w, h, radius, padPx, dark) {
     var rad = radius || 24
     ctx.save()
     drawRoundedRect(ctx, x, y, w, h, rad)
     ctx.shadowColor = 'rgba(0,0,0,0.34)'
     ctx.shadowBlur = 18
     ctx.shadowOffsetY = 6
-    ctx.fillStyle = '#ffffff'
+    if (dark) {
+      var bg = ctx.createLinearGradient(x, y, x, y + h)
+      bg.addColorStop(0, '#22222a')
+      bg.addColorStop(1, '#101014')
+      ctx.fillStyle = bg
+    } else {
+      ctx.fillStyle = '#ffffff'
+    }
     ctx.fill()
+    if (dark) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)'
+      ctx.lineWidth = 1.5
+      ctx.stroke()
+    }
     ctx.restore()
 
     ctx.save()
@@ -961,7 +973,7 @@
             var thumbSize = Math.min(rowH - 28, 210)
             var thumbX = px + 18
             var thumbY = ry + Math.round((rowH - thumbSize) / 2)
-            drawProductInset(ctx, itemImgs[idx], thumbX, thumbY, thumbSize, thumbSize, 20, 12)
+            drawProductInset(ctx, itemImgs[idx], thumbX, thumbY, thumbSize, thumbSize, 20, 12, carouselTheme === 'carbon')
 
             var tx = thumbX + thumbSize + 28
             var tw = pw - (thumbSize + 18 + 28 + 24)
