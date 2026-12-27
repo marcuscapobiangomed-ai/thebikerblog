@@ -94,6 +94,7 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
     <button id="show-more-bikes" class="show-more-bikes" type="button" hidden>Mostrar mais modelos</button>
 
     <div id="comparator-results" class="comparator-results" hidden tabindex="-1">
+      <div id="comparison-sticky-bar" class="comparison-sticky-bar" aria-hidden="true" hidden></div>
       <div class="comparison-results-heading">
         <div>
           <span class="comparator-kicker">Comparação técnica</span>
@@ -119,6 +120,7 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
         Seleção alterada — use “Atualizar comparação” para recalcular.
       </p>
       <div id="comparison-scorecard" class="comparison-scorecard" aria-label="Resumo das diferenças"></div>
+      <div id="comparison-intent-bar" class="comparison-intent-bar" aria-label="Destacar por objetivo do pedal" hidden></div>
       <div class="comparison-panel-chrome">
         <div class="comparison-table-scroll" tabindex="0" aria-label="Tabela de comparação técnica entre os modelos">
           <table class="comparison-table">
@@ -143,7 +145,8 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
   </div>
   <button id="mobile-compare-button" type="button" disabled>Comparar</button>
 </div>
+<dialog id="bike-zoom-dialog" class="bike-zoom-dialog" aria-labelledby="zoom-dialog-title"></dialog>
 </div>
 
 <script src="{{ site.baseurl }}/assets/js/catalog.js"></script>
-<script src="{{ site.baseurl }}/assets/js/comparator.js?v=7"></script>
+<script src="{{ site.baseurl }}/assets/js/comparator.js?v=8"></script>

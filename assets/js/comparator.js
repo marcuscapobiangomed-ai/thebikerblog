@@ -2,7 +2,7 @@
   'use strict'
 
   const BASE = window.location.pathname.includes('/thebikerblog') ? '/thebikerblog' : ''
-  const SHARE_SCRIPT_URL = `${BASE}/assets/js/post-share.js?v=7`
+  const SHARE_SCRIPT_URL = `${BASE}/assets/js/post-share.js?v=8`
   const CATEGORY_LABELS = {
     'road-endurance': 'Estrada endurance',
     'road-race': 'Estrada performance',
@@ -62,8 +62,21 @@
     const commandLeds = commandEl ? Array.prototype.slice.call(commandEl.querySelectorAll('.command-led')) : []
     const shareBtnEl = document.getElementById('share-comparison-button')
     const diffToggleEl = document.getElementById('toggle-diff-only')
+    const stickyBarEl = document.getElementById('comparison-sticky-bar')
+    const intentBarEl = document.getElementById('comparison-intent-bar')
+    const zoomDialogEl = document.getElementById('bike-zoom-dialog')
     const tableEl = document.querySelector('.comparison-table')
     const SHARE_COVER_IMAGE = '/assets/img/brand/story-aero-bike-1200x675.webp'
+    const SPEC_GLOSSARY = [
+      { test: /105 di2/i, title: 'Shimano 105 Di2', text: 'Grupo eletrônico de 12v com trocas precisas e sem cabo mecânico; excelente entrada no universo eletrônico.', href: '/2026/12/shimano-105-di2-vs-105-mecanico-12v/', linkLabel: '105 Di2 vs 105 Mecânico' },
+      { test: /ultegra di2/i, title: 'Shimano Ultegra Di2', text: 'Mais leve que o 105 Di2, com resposta mais rápida e ergonomia voltada a performance e provas longas.', href: '/2026/07/shimano-105-vs-ultegra/', linkLabel: '105 vs Ultegra' },
+      { test: /dura-ace di2/i, title: 'Shimano Dura-Ace Di2', text: 'Topo de linha da Shimano em peso e rigidez, padrão das equipes profissionais no WorldTour.', href: '/2026/07/shimano-105-vs-ultegra/', linkLabel: 'Entender hierarquia Shimano' },
+      { test: /grx/i, title: 'Shimano GRX', text: 'Grupo dedicado a gravel, com relações mais leves para subidas soltas e ergonomia pensada para controle fora do asfalto.', href: '/2026/12/scott-addict-30-vs-addict-50-vs-gravel-30-2026/', linkLabel: 'Addict vs Addict Gravel' },
+      { test: /^carbono$/i, title: 'Quadro de carbono', text: 'Menor peso estrutural e melhor absorção de vibrações; nas linhas Scott, as camadas HMF e HMX mudam rigidez e massa.', href: '/2026/08/hmf-hmx-carbono-scott/', linkLabel: 'Carbono HMF vs HMX' },
+      { test: /^alumínio$/i, title: 'Quadro de alumínio', text: 'Ótimo custo-benefício, manutenção simples e maior resistência a impactos pontuais no uso diário ou trilhas.', href: '/2026/07/quadro-de-carbono-vs-aluminio-em-bikes-de-estrada/', linkLabel: 'Carbono vs Alumínio' },
+      { test: /disco hidráulico/i, title: 'Freio a disco hidráulico', text: 'Frenagem consistente em chuva e descidas longas, com modulação superior e menor esforço nos dedos.', href: '/2026/08/alinhamento-pinca-rotores/', linkLabel: 'Alinhamento de pinça e rotores' },
+      { test: /mtb cross-country/i, title: 'MTB Cross-Country (XC)', text: 'Geometria voltada à eficiência de subida e velocidade em trilhas rápidas; pode ser hardtail (Scale) ou full (Spark).', href: '/2026/12/scott-scale-910-vs-spark-rc-expert-2027-hardtail-ou-full/', linkLabel: 'Scale vs Spark: hardtail ou full' }
+    ]
     const PRESET_DUELS = [
       { label: 'Addict RC 20 Di2 vs Addict 50', ids: ['scott-addict-rc-20-di2-2026-thebiker-br', 'scott-addict-50-2026-thebiker-br'] },
       { label: 'Scale 910 vs Scale 940', ids: ['scott-scale-910-2026-thebiker-br', 'scott-scale-940-2026-thebiker-br'] },
@@ -77,7 +90,12 @@
     let lastComparedIds = null
     let shareScriptPromise = null
     let diffOnly = false
+    let activeIntent = null
     let resultsInView = true
+    let theadOutOfView = false
+    let tableInView = false
+    let stickyObservers = []
+    let tipCounter = 0
 
     try {
       catalog = await TheBikerBlog.utils.loadCatalog()
@@ -115,6 +133,31 @@
       } catch (error) {
         return ''
       }
+    }
+
+    function buildStoreUrl(bike) {
+      const safe = safeHttpUrl(bike && bike.storeProductUrl)
+      if (!safe) return ''
+      try {
+        const url = new URL(safe)
+        url.searchParams.set('utm_source', 'thebikerblog')
+        url.searchParams.set('utm_medium', 'blog')
+        url.searchParams.set('utm_campaign', 'comparar')
+        url.searchParams.set('utm_content', `compare_${slugify(bike.id || bike.model)}`)
+        return url.toString()
+      } catch (error) {
+        return safe
+      }
+    }
+
+    function bikeAlt(bike) {
+      return `Bicicleta ${bike.brand} ${displayModel(bike)} ${bike.year} — ${categoryLabel(bike.category)}, vista lateral`
+    }
+
+    function findGlossary(value) {
+      const text = String(value || '').trim()
+      if (!text || isMissingValue(text)) return null
+      return SPEC_GLOSSARY.find(entry => entry.test.test(text)) || null
     }
 
     function categoryLabel(category) {
@@ -574,7 +617,218 @@
       <p class="scorecard-kicker">Comparação técnica // ${String(rows.length).padStart(2, '0')} critérios · Preços observados · Dados conferidos em ${formatDateNumeric(catalog.verifiedAt)}</p>
       <div class="scorecard-deltas">
         ${diagnostics.map(item => `<div class="scorecard-delta"><small>${escapeHtml(item.label)}</small><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.detail)}</span></div>`).join('')}
+      </div>
+      ${buildPriceBars(selected)}`
+    }
+
+    function buildPriceBars(selected) {
+      const withPrice = selected.map((bike, index) => ({ bike, index, price: numericValue(bike.priceLowest) })).filter(entry => entry.price != null)
+      if (withPrice.length < 2) return ''
+      const maxPrice = Math.max.apply(null, withPrice.map(entry => entry.price))
+      const minPrice = Math.min.apply(null, withPrice.map(entry => entry.price))
+      const rows = withPrice.map(entry => {
+        const pct = maxPrice > 0 ? Math.max(12, Math.round((entry.price / maxPrice) * 100)) : 100
+        const isBest = entry.price === minPrice && minPrice !== maxPrice
+        const tags = [categoryLabel(entry.bike.category), shiftingLabel(entry.bike.shifting), frameLabel(entry.bike.frameMaterial)].filter(t => !isMissingValue(t))
+        return `<div class="price-bar-row${isBest ? ' is-best' : ''}">
+          <div class="price-bar-meta">
+            <strong>${escapeHtml(displayModel(entry.bike))}</strong>
+            <span>${escapeHtml(tags.join(' · '))}</span>
+          </div>
+          <div class="price-bar-track" aria-hidden="true"><i style="width:${pct}%"></i></div>
+          <strong class="price-bar-value">${escapeHtml(formatPrice(entry.price))}</strong>
+        </div>`
+      }).join('')
+      return `<div class="scorecard-price-bars" aria-label="Comparativo visual de preços observados">
+        <span class="price-bars-label">Escala proporcional de preço observado</span>
+        ${rows}
       </div>`
+    }
+
+    function computeIntents(selected) {
+      const intents = []
+      const priced = selected.map((bike, index) => ({ bike, index, price: numericValue(bike.priceLowest) })).filter(e => e.price != null)
+      if (priced.length >= 2) {
+        const min = Math.min.apply(null, priced.map(e => e.price))
+        const max = Math.max.apply(null, priced.map(e => e.price))
+        if (max > min) {
+          const winners = priced.filter(e => e.price === min).map(e => e.index)
+          const diff = max - min
+          intents.push({
+            id: 'budget',
+            icon: 'bi-piggy-bank',
+            label: 'Menor investimento',
+            indexes: winners,
+            reason: `${displayModel(selected[winners[0]])} tem o menor preço observado (${formatPrice(min)}, até R$ ${diff.toLocaleString('pt-BR')} abaixo).`
+          })
+        }
+      }
+      const elec = selected.map((bike, index) => (bike.shifting === 'electronic' || bike.shifting === 'wireless') ? index : -1).filter(i => i >= 0)
+      if (elec.length > 0 && elec.length < selected.length) {
+        intents.push({
+          id: 'electronic',
+          icon: 'bi-lightning-charge',
+          label: 'Troca eletrônica',
+          indexes: elec,
+          reason: `Destaque para ${elec.map(i => displayModel(selected[i])).join(' e ')} — únicas da seleção com transmissão eletrônica confirmada.`
+        })
+      }
+      const raceScore = selected.map((bike, index) => {
+        const catRace = bike.category === 'road-race' || bike.category === 'triathlon'
+        const elecFlag = bike.shifting === 'electronic' || bike.shifting === 'wireless'
+        const carbonFlag = String(bike.frameMaterial || '').toLowerCase() === 'carbon'
+        const score = (catRace ? 2 : 0) + (elecFlag ? 2 : 0) + (carbonFlag ? 1 : 0)
+        return { index, score, bike }
+      })
+      const maxScore = Math.max.apply(null, raceScore.map(e => e.score))
+      const raceWinners = raceScore.filter(e => e.score === maxScore).map(e => e.index)
+      if (maxScore >= 2 && raceWinners.length < selected.length) {
+        const w = selected[raceWinners[0]]
+        intents.push({
+          id: 'race',
+          icon: 'bi-speedometer2',
+          label: 'Foco performance',
+          indexes: raceWinners,
+          reason: `Combinação mais voltada à competição nos dados confirmados: ${raceWinners.map(i => `${displayModel(selected[i])} (${categoryLabel(selected[i].category)}, ${shiftingLabel(selected[i].shifting)})`).join(' · ')}.`
+        })
+      }
+      return intents
+    }
+
+    function applyIntentHighlight(intents) {
+      if (!tableEl) return
+      const active = intents.find(item => item.id === activeIntent) || null
+      const matchSet = new Set(active ? active.indexes : [])
+      tableEl.querySelectorAll('[data-bike-index]').forEach(cell => {
+        cell.classList.toggle('is-intent-match', active && matchSet.has(Number(cell.getAttribute('data-bike-index'))))
+      })
+      if (intentBarEl) {
+        intentBarEl.querySelectorAll('[data-intent]').forEach(btn => {
+          const on = active && btn.getAttribute('data-intent') === active.id
+          btn.setAttribute('aria-pressed', String(Boolean(on)))
+        })
+        const note = intentBarEl.querySelector('.intent-bar-reason')
+        if (note) {
+          note.textContent = active ? active.reason : ''
+          note.hidden = !active
+        }
+      }
+    }
+
+    function renderIntentBar(selected) {
+      if (!intentBarEl) return
+      const intents = computeIntents(selected)
+      activeIntent = null
+      if (!intents.length) {
+        intentBarEl.hidden = true
+        intentBarEl.innerHTML = ''
+        return
+      }
+      intentBarEl.hidden = false
+      intentBarEl.innerHTML = `<div class="intent-bar-row">
+        <span class="intent-bar-label">Qual é o seu pedal?</span>
+        <div class="intent-bar-pills">
+          ${intents.map(item => `<button type="button" class="intent-pill" data-intent="${item.id}" aria-pressed="false"><i class="bi ${item.icon}" aria-hidden="true"></i>${escapeHtml(item.label)}</button>`).join('')}
+        </div>
+      </div>
+      <p class="intent-bar-reason" hidden></p>`
+      intentBarEl.querySelectorAll('[data-intent]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-intent')
+          activeIntent = activeIntent === id ? null : id
+          applyIntentHighlight(intents)
+        })
+      })
+    }
+
+    function openZoomDialog(bike) {
+      if (!zoomDialogEl || !bike) return
+      const url = buildStoreUrl(bike)
+      const specs = [
+        ['Categoria', categoryLabel(bike.category)],
+        ['Quadro', frameLabel(bike.frameMaterial)],
+        ['Grupo', confirmedText(bike.groupset)],
+        ['Transmissão', shiftingLabel(bike.shifting)],
+        ['Freios', translateValue(bike.brakeType, { 'hydraulic-disc': 'Disco hidráulico', 'mechanical-disc': 'Disco mecânico', rim: 'Aro' })],
+        ['Preço observado', formatPrice(bike.priceLowest)]
+      ]
+      zoomDialogEl.innerHTML = `<div class="zoom-dialog-inner">
+        <button type="button" class="zoom-dialog-close" data-zoom-close aria-label="Fechar visualização"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <div class="zoom-dialog-stage" data-zoom-stage>
+          <img src="${escapeHtml(imageUrl(bike))}" alt="${escapeHtml(bikeAlt(bike))}" width="960" height="600">
+        </div>
+        <div class="zoom-dialog-info">
+          <div class="zoom-dialog-head">
+            <span>${escapeHtml(bike.brand)} · ${escapeHtml(bike.year)}</span>
+            <h2 id="zoom-dialog-title">${escapeHtml(displayModel(bike))}</h2>
+          </div>
+          <dl class="zoom-dialog-specs">
+            ${specs.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join('')}
+          </dl>
+          ${url ? `<a class="store-cta-link store-cta-link--lg" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(bike.id)}">Ver na TheBiker Shop <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : ''}
+        </div>
+      </div>`
+      const stage = zoomDialogEl.querySelector('[data-zoom-stage]')
+      const img = stage && stage.querySelector('img')
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (stage && img && !reduced) {
+        stage.addEventListener('pointermove', ev => {
+          const rect = stage.getBoundingClientRect()
+          const px = (ev.clientX - rect.left) / rect.width - 0.5
+          const py = (ev.clientY - rect.top) / rect.height - 0.5
+          img.style.transform = `translate3d(${(-px * 18).toFixed(1)}px, ${(-py * 10).toFixed(1)}px, 0) scale(1.06)`
+        })
+        stage.addEventListener('pointerleave', () => {
+          img.style.transform = ''
+        })
+      }
+      const closeBtn = zoomDialogEl.querySelector('[data-zoom-close]')
+      if (closeBtn) closeBtn.addEventListener('click', () => zoomDialogEl.close())
+      if (typeof zoomDialogEl.showModal === 'function') zoomDialogEl.showModal()
+      else zoomDialogEl.setAttribute('open', '')
+    }
+
+    function updateStickyBar() {
+      if (!stickyBarEl) return
+      const show = window.innerWidth > 720 && hasComparison() && !resultsEl.hidden && theadOutOfView && tableInView
+      stickyBarEl.hidden = !show
+      stickyBarEl.setAttribute('aria-hidden', String(!show))
+    }
+
+    function renderStickyBar(selected) {
+      if (!stickyBarEl) return
+      stickyBarEl.innerHTML = `<div class="sticky-bar-grid" style="grid-template-columns:214px repeat(${selected.length},minmax(0,1fr))">
+        <div class="sticky-bar-label">Comparando ${selected.length} bikes</div>
+        ${selected.map(bike => {
+          const url = buildStoreUrl(bike)
+          return `<div class="sticky-bar-bike">
+            <img src="${escapeHtml(imageUrl(bike))}" alt="" width="72" height="45">
+            <div class="sticky-bar-copy">
+              <strong>${escapeHtml(displayModel(bike))}</strong>
+              <span>${escapeHtml(formatPrice(bike.priceLowest))}</span>
+            </div>
+            ${url ? `<a class="store-cta-link store-cta-link--sm" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(bike.id)}">Loja <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : ''}
+          </div>`
+        }).join('')}
+      </div>`
+      stickyObservers.forEach(obs => obs.disconnect())
+      stickyObservers = []
+      const thead = tableEl && tableEl.querySelector('thead')
+      if ('IntersectionObserver' in window && thead && tableEl) {
+        const headObs = new IntersectionObserver(entries => {
+          const e = entries[0]
+          theadOutOfView = Boolean(e && !e.isIntersecting && e.boundingClientRect.bottom < 80)
+          updateStickyBar()
+        }, { threshold: 0, rootMargin: '-56px 0px 0px 0px' })
+        headObs.observe(thead)
+        const tableObs = new IntersectionObserver(entries => {
+          tableInView = Boolean(entries[0] && entries[0].isIntersecting)
+          updateStickyBar()
+        }, { threshold: 0.05 })
+        tableObs.observe(tableEl)
+        stickyObservers.push(headObs, tableObs)
+      }
+      updateStickyBar()
     }
 
     function renderCell(row, index) {
@@ -589,7 +843,14 @@
       const deltaMarkup = typeof row.spec.numeric === 'function' && delta
         ? `<span class="cell-delta${row.deltas[index] === 0 ? ' is-base' : ''}">${escapeHtml(delta)}</span>`
         : ''
-      return `<td${classes ? ` class="${classes}"` : ''}><span class="cell-value${missing ? ' is-missing' : ''}">${escapeHtml(value)}</span>${deltaMarkup}</td>`
+      const glossary = findGlossary(value)
+      let tipMarkup = ''
+      if (glossary) {
+        tipCounter += 1
+        const tipId = `spec-tip-${tipCounter}`
+        tipMarkup = ` <button type="button" class="spec-tip-btn" popovertarget="${tipId}" aria-label="Entender ${escapeHtml(glossary.title)}">?</button><div id="${tipId}" popover class="spec-tip-popover"><strong>${escapeHtml(glossary.title)}</strong><p>${escapeHtml(glossary.text)}</p><a href="${BASE}${escapeHtml(glossary.href)}">${escapeHtml(glossary.linkLabel)} →</a></div>`
+      }
+      return `<td data-bike-index="${index}"${classes ? ` class="${classes}"` : ''}><span class="cell-value${missing ? ' is-missing' : ''}">${escapeHtml(value)}${tipMarkup}</span>${deltaMarkup}</td>`
     }
 
     function renderMobileCard(selected, row) {
@@ -619,11 +880,11 @@
             <div>${sameRows.map(row => renderMobileCard(selected, row)).join('')}</div>
           </details>`
         : ''
-      const storeBikes = selected.filter(bike => Boolean(safeHttpUrl(bike.storeProductUrl)))
+      const storeBikes = selected.filter(bike => Boolean(buildStoreUrl(bike)))
       const storeMarkup = storeBikes.length
         ? `<section class="mobile-criteria-card mobile-store-links">
             <h3><span><i class="bi bi-bag-check" aria-hidden="true"></i>Loja oficial</span></h3>
-            <div>${storeBikes.map(bike => `<p><span>${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}</span><a class="store-cta-link" href="${escapeHtml(safeHttpUrl(bike.storeProductUrl))}" target="_blank" rel="noopener">Ver na loja <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>`).join('')}</div>
+            <div>${storeBikes.map(bike => `<p><span>${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}</span><a class="store-cta-link" href="${escapeHtml(buildStoreUrl(bike))}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(bike.id)}">Ver na loja <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>`).join('')}</div>
           </section>`
         : ''
       return `<div class="mobile-criteria-head"><span>O que difere (${diffRows.length})</span><small>${diffRows.length ? 'Critérios iguais ficam recolhidos abaixo' : 'Fichas iguais nos critérios conferidos'}</small></div>${diffMarkup}${equalMarkup}${storeMarkup}`
@@ -635,12 +896,16 @@
       if (selected.length < 2) return
       const rows = computeRows(selected)
       const diffCount = rows.filter(row => row.different).length
+      tipCounter = 0
 
       headerEl.innerHTML = `<tr>
         <th class="criteria-col" scope="col"><span class="th-kicker">Ficha técnica</span>Critério</th>
-        ${selected.map(bike => `<th scope="col" class="bike-col">
-          <div class="th-bike">
-            <span class="th-bike-image"><img src="${escapeHtml(imageUrl(bike))}" alt="" width="160" height="100"></span>
+        ${selected.map((bike, index) => `<th scope="col" class="bike-col" data-bike-index="${index}">
+          <div class="th-bike th-bike--studio">
+            <button type="button" class="th-bike-stage" data-zoom-bike="${escapeHtml(bike.id)}" aria-label="Ampliar foto de ${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}">
+              <img src="${escapeHtml(imageUrl(bike))}" alt="${escapeHtml(bikeAlt(bike))}" width="240" height="150" loading="eager">
+              <span class="th-bike-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+            </button>
             <div class="th-bike-copy">
               <span>${escapeHtml(bike.brand)}</span>
               <strong>${escapeHtml(displayModel(bike))}</strong>
@@ -649,6 +914,12 @@
           </div>
         </th>`).join('')}
       </tr>`
+      headerEl.querySelectorAll('[data-zoom-bike]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bike = bikeById(btn.getAttribute('data-zoom-bike'))
+          openZoomDialog(bike)
+        })
+      })
 
       diffOnly = false
       if (tableEl) {
@@ -681,22 +952,24 @@
           </tr>`
         })
       })
-      if (selected.some(bike => Boolean(safeHttpUrl(bike.storeProductUrl)))) {
+      if (selected.some(bike => Boolean(buildStoreUrl(bike)))) {
         bodyHtml += `<tr class="comparison-store-row">
           <th scope="row" class="criteria-col"><span class="criteria-wrap"><span class="criteria-main"><i class="bi bi-bag-check" aria-hidden="true"></i>Loja oficial</span></span></th>
-          ${selected.map(bike => {
-            const url = safeHttpUrl(bike.storeProductUrl)
-            return `<td>${url ? `<a class="store-cta-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">Ver na loja <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : '<span class="cell-value is-missing">—</span>'}</td>`
+          ${selected.map((bike, index) => {
+            const url = buildStoreUrl(bike)
+            return `<td data-bike-index="${index}">${url ? `<a class="store-cta-link" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(bike.id)}">Ver na TheBiker Shop <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : '<span class="cell-value is-missing">—</span>'}</td>`
           }).join('')}
         </tr>`
       }
       bodyEl.innerHTML = bodyHtml
       scorecardEl.innerHTML = buildScorecard(selected, rows)
+      renderIntentBar(selected)
       mobileResultsEl.innerHTML = renderMobileCards(selected, rows)
       conclusionEl.innerHTML = `<div class="veredict-container"><i class="bi bi-info-circle" aria-hidden="true"></i><div><h3>Leitura responsável</h3><p>As diferenças acima usam somente dados confirmados no catálogo. “Não informado” significa que a informação ainda não foi integrada ou validada — não representa ausência do componente.</p></div></div>`
 
       lastComparedIds = selected.map(bike => bike.id)
       resultsEl.hidden = false
+      renderStickyBar(selected)
       updateAction()
       syncUrl(lastComparedIds)
 
@@ -930,10 +1203,24 @@
       lastComparedIds = null
       resultsEl.hidden = true
       scorecardEl.innerHTML = ''
+      if (intentBarEl) { intentBarEl.hidden = true; intentBarEl.innerHTML = '' }
+      if (stickyBarEl) stickyBarEl.hidden = true
       if (diffToggleEl) diffToggleEl.hidden = true
       syncUrl([])
       renderAll()
     })
+    if (zoomDialogEl) {
+      zoomDialogEl.addEventListener('click', event => {
+        if (event.target === zoomDialogEl) zoomDialogEl.close()
+      })
+    }
+    container.addEventListener('click', event => {
+      const storeLink = event.target.closest && event.target.closest('[data-store-bike]')
+      if (storeLink && window.TheBikerBlog && typeof window.TheBikerBlog.track === 'function') {
+        window.TheBikerBlog.track('commerce', 'store_click', storeLink.getAttribute('data-store-bike'))
+      }
+    })
+    window.addEventListener('resize', updateStickyBar, { passive: true })
     compareEl.addEventListener('click', () => buildComparison())
     mobileCompareEl.addEventListener('click', () => {
       const freshResults = hasComparison() && !resultsEl.hidden && !isStale()

@@ -1192,6 +1192,19 @@
       }).join('')
     }
 
+    var prevBtn = modalEl.querySelector('#tb-slide-prev')
+    var nextBtn = modalEl.querySelector('#tb-slide-next')
+    var atStart = currentSlideIdx <= 0
+    var atEnd = currentSlideIdx >= slides.length - 1
+    if (prevBtn) {
+      prevBtn.disabled = atStart
+      prevBtn.setAttribute('aria-disabled', String(atStart))
+    }
+    if (nextBtn) {
+      nextBtn.disabled = atEnd
+      nextBtn.setAttribute('aria-disabled', String(atEnd))
+    }
+
     var slide = slides[currentSlideIdx] || {}
     var titleInput = modalEl.querySelector('#tb-edit-title')
     var bodyInput = modalEl.querySelector('#tb-edit-body')
@@ -1203,6 +1216,8 @@
       } else {
         bodyWrap.style.display = ''
         bodyInput.value = slide.body || slide.meta || ''
+        bodyInput.style.height = 'auto'
+        bodyInput.style.height = Math.min(Math.max(bodyInput.scrollHeight, 64), 180) + 'px'
       }
     }
   }
@@ -1353,14 +1368,16 @@
       })
     })
 
-    // Carousel navigation
+    // Carousel navigation (clamped at ends)
     modalEl.querySelector('#tb-slide-prev').addEventListener('click', function () {
-      currentSlideIdx = (currentSlideIdx - 1 + slides.length) % slides.length
+      if (currentSlideIdx <= 0) return
+      currentSlideIdx -= 1
       syncCarouselUi()
       renderActiveCarouselSlide()
     })
     modalEl.querySelector('#tb-slide-next').addEventListener('click', function () {
-      currentSlideIdx = (currentSlideIdx + 1) % slides.length
+      if (currentSlideIdx >= slides.length - 1) return
+      currentSlideIdx += 1
       syncCarouselUi()
       renderActiveCarouselSlide()
     })
@@ -1387,7 +1404,11 @@
       editTimer = setTimeout(renderActiveCarouselSlide, 140)
     }
     modalEl.querySelector('#tb-edit-title').addEventListener('input', handleEdit)
-    modalEl.querySelector('#tb-edit-body').addEventListener('input', handleEdit)
+    modalEl.querySelector('#tb-edit-body').addEventListener('input', function () {
+      this.style.height = 'auto'
+      this.style.height = Math.min(Math.max(this.scrollHeight, 64), 180) + 'px'
+      handleEdit()
+    })
 
     // Share actions
     modalEl.querySelector('#tb-btn-whatsapp').addEventListener('click', function () {
