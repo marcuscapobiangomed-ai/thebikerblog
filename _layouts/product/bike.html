@@ -58,8 +58,10 @@ layout: default
         <div class="product-store-cta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--bg-card,#f7f7f5);border:1px solid var(--border-card,#e2e2dc);border-radius:var(--radius-lg,10px);padding:16px 18px;margin:20px 0;">
           <div>
             {% if product_record.theBikerPrice %}
+            {% assign price_str = product_record.theBikerPrice | round | append: "" %}
+            {% assign price_len = price_str | size %}
             <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted,#555);">Preço observado na loja oficial</div>
-            <div style="font-size:1.35rem;font-weight:700;color:var(--text,#111);">R$ {{ product_record.theBikerPrice | number_with_delimiter: ".", "," }}</div>
+            <div style="font-size:1.35rem;font-weight:700;color:var(--text,#111);">R$ {% if price_len == 6 %}{{ price_str | slice: 0, 3 }}.{{ price_str | slice: 3, 3 }}{% elsif price_len == 5 %}{{ price_str | slice: 0, 2 }}.{{ price_str | slice: 2, 3 }}{% elsif price_len == 4 %}{{ price_str | slice: 0, 1 }}.{{ price_str | slice: 1, 3 }}{% else %}{{ price_str }}{% endif %}</div>
             {% else %}
             <div style="font-size:0.88rem;font-weight:600;color:var(--text,#111);">Confira estoque e condições na TheBiker Shop</div>
             {% endif %}
