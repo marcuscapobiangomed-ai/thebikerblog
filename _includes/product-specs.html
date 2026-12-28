@@ -2,7 +2,8 @@
 {% assign product = site.data.products.bikes[product_id] %}
 {% if product %}
 <div class="product-specs" data-product-id="{{ product_id }}">
-  <h3>Ficha Técnica — {{ product.brand }} {{ product.model }} ({{ product.modelYear }})</h3>
+  {% assign model_year_str = product.modelYear | append: "" %}
+  <h3>Ficha Técnica — {{ product.brand }} {{ product.model }}{% unless product.model contains model_year_str %} ({{ product.modelYear }}){% endunless %}</h3>
   <table class="specs-table">
     <tbody>
       {% case product.category %}
@@ -17,18 +18,19 @@
         {% when 'gravel' %}{% assign spec_cat = 'Gravel' %}
         {% when 'triathlon' %}{% assign spec_cat = 'Triathlon / Contra-relógio' %}
         {% when 'e-mtb' %}{% assign spec_cat = 'E-MTB' %}
+        {% when 'mtb-infantil' %}{% assign spec_cat = 'MTB Infantil' %}
         {% else %}{% assign spec_cat = product.category | replace: '-', ' ' | capitalize %}
       {% endcase %}
       {% case product.frame.material %}
         {% when 'carbon' %}{% assign frame_mat = 'Carbono' %}
-        {% when 'aluminum', 'aluminium' %}{% assign frame_mat = 'Alumínio' %}
+        {% when 'aluminum', 'aluminium', 'alloy' %}{% assign frame_mat = 'Alumínio' %}
         {% when 'steel' %}{% assign frame_mat = 'Aço' %}
         {% when 'titanium' %}{% assign frame_mat = 'Titânio' %}
         {% else %}{% assign frame_mat = product.frame.material | capitalize %}
       {% endcase %}
       {% case product.fork.material %}
         {% when 'carbon' %}{% assign fork_mat = 'Carbono' %}
-        {% when 'aluminum', 'aluminium' %}{% assign fork_mat = 'Alumínio' %}
+        {% when 'aluminum', 'aluminium', 'alloy' %}{% assign fork_mat = 'Alumínio' %}
         {% when 'steel' %}{% assign fork_mat = 'Aço' %}
         {% when 'titanium' %}{% assign fork_mat = 'Titânio' %}
         {% else %}{% assign fork_mat = product.fork.material | capitalize %}

@@ -20,7 +20,7 @@
     "derailleurHanger": "UDH"
   },
   "fork": {
-    "material": "alloy",
+    "material": "aluminum",
     "model": "Fox 34 Float Performance SC 120mm"
   },
   "drivetrain": {
@@ -38,7 +38,7 @@
   "wheels": {
     "brand": "DT Swiss / Alexrims",
     "model": "DT Swiss 350 / EXR25",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Maxxis",

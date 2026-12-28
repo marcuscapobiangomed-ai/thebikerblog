@@ -14,12 +14,12 @@
   "portfolioVerifiedAt": "2026-12-28",
   "theBikerPrice": 7999,
   "frame": {
-    "material": "alloy",
+    "material": "aluminum",
     "technology": "Scale Alloy 6061 Custom Butted",
     "internalCableRouting": true
   },
   "fork": {
-    "material": "alloy",
+    "material": "aluminum",
     "model": "Suntour X1 32 RL-R 100mm"
   },
   "drivetrain": {
@@ -37,7 +37,7 @@
   "wheels": {
     "brand": "Syncros",
     "model": "X-27 Disc 32H",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Maxxis",

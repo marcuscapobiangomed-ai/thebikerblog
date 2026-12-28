@@ -14,11 +14,11 @@
   "portfolioVerifiedAt": "2026-12-28",
   "theBikerPrice": 2299,
   "frame": {
-    "material": "alloy",
+    "material": "aluminum",
     "technology": "Alumínio 6061 T6 Over Size"
   },
   "fork": {
-    "material": "alloy",
+    "material": "aluminum",
     "model": "Oggi 24\" 50mm"
   },
   "drivetrain": {
@@ -36,7 +36,7 @@
   "wheels": {
     "brand": "Oggi",
     "model": "Aro Aero Alumínio Parede Dupla 24\"",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Kenda",

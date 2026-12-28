@@ -20,7 +20,7 @@
     "derailleurHanger": "UDH"
   },
   "fork": {
-    "material": "alloy",
+    "material": "aluminum",
     "model": "RockShox 35 Silver TK 160mm"
   },
   "drivetrain": {
@@ -38,7 +38,7 @@
   "wheels": {
     "brand": "WTB",
     "model": "Boost 29 Tubeless Ready",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Vittoria",

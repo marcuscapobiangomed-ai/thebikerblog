@@ -14,7 +14,7 @@
   "portfolioVerifiedAt": "2026-12-28",
   "theBikerPrice": 15999,
   "frame": {
-    "material": "alloy",
+    "material": "aluminum",
     "technology": "D.Butted 6061 Alloy",
     "internalCableRouting": true
   },
@@ -37,7 +37,7 @@
   "wheels": {
     "brand": "Syncros",
     "model": "Race X25 Disc 28H",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Schwalbe",

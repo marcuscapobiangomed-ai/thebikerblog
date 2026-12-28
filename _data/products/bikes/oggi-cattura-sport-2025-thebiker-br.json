@@ -20,7 +20,7 @@
     "derailleurHanger": "UDH"
   },
   "fork": {
-    "material": "alloy",
+    "material": "aluminum",
     "model": "Manitou Machete Comp 120mm"
   },
   "drivetrain": {
@@ -38,7 +38,7 @@
   "wheels": {
     "brand": "Shimano / Alexrims",
     "model": "Deore / Alexrims 25mm",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Maxxis",

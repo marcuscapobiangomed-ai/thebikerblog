@@ -14,12 +14,12 @@
   "portfolioVerifiedAt": "2026-12-28",
   "theBikerPrice": 39999,
   "frame": {
-    "material": "alloy",
+    "material": "aluminum",
     "technology": "Alloy Virtual 4 Link",
     "internalCableRouting": true
   },
   "fork": {
-    "material": "alloy",
+    "material": "aluminum",
     "model": "RockShox 35 TK Air 150mm"
   },
   "drivetrain": {
@@ -37,7 +37,7 @@
   "wheels": {
     "brand": "Syncros",
     "model": "MD30 Tubeless Ready",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Maxxis",

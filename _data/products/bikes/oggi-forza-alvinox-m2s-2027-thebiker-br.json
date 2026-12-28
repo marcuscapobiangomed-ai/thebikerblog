@@ -14,12 +14,12 @@
   "portfolioVerifiedAt": "2026-12-28",
   "theBikerPrice": 45999,
   "frame": {
-    "material": "alloy",
+    "material": "aluminum",
     "technology": "Alloy Full Suspension 160mm",
     "internalCableRouting": true
   },
   "fork": {
-    "material": "alloy",
+    "material": "aluminum",
     "model": "RockShox Lyrik Select 160mm"
   },
   "drivetrain": {
@@ -37,7 +37,7 @@
   "wheels": {
     "brand": "Alexrims",
     "model": "EMC30 / Shimano TC500-TC600",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Maxxis",

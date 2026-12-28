@@ -20,7 +20,7 @@
     "derailleurHanger": "UDH"
   },
   "fork": {
-    "material": "alloy",
+    "material": "aluminum",
     "model": "RockShox Judy Silver TK Solo Air 110mm"
   },
   "drivetrain": {
@@ -38,7 +38,7 @@
   "wheels": {
     "brand": "Alexrims",
     "model": "X25 Disc 32H",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Maxxis",

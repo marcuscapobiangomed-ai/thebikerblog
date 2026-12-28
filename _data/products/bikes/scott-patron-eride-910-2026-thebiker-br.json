@@ -19,7 +19,7 @@
     "internalCableRouting": true
   },
   "fork": {
-    "material": "alloy",
+    "material": "aluminum",
     "model": "FOX 36 Rhythm Air 150mm"
   },
   "drivetrain": {
@@ -37,7 +37,7 @@
   "wheels": {
     "brand": "Syncros",
     "model": "MD30 Tubeless Ready",
-    "material": "alloy"
+    "material": "aluminum"
   },
   "tires": {
     "brand": "Maxxis",
