@@ -169,8 +169,14 @@
       "groupset": "105",
       "speeds": 12,
       "shifting": "mechanical",
-      "chainrings": null,
-      "cassette": null,
+      "chainrings": [
+        50,
+        34
+      ],
+      "cassette": {
+        "smallest": 11,
+        "largest": 34
+      },
       "brakeType": "hydraulic-disc",
       "brakeModel": "Shimano BR-R7170",
       "wheelsModel": "Syncros RP2.0 Disc",
@@ -229,8 +235,14 @@
       "groupset": "Ultegra Di2",
       "speeds": 12,
       "shifting": "electronic",
-      "chainrings": null,
-      "cassette": null,
+      "chainrings": [
+        52,
+        36
+      ],
+      "cassette": {
+        "smallest": 11,
+        "largest": 34
+      },
       "brakeType": "hydraulic-disc",
       "brakeModel": "Shimano BR-R8170",
       "wheelsModel": "Syncros Capital 1.0 40 Disc",
@@ -595,8 +607,13 @@
       "groupset": "Deore RD-M6100",
       "speeds": 12,
       "shifting": "mechanical",
-      "chainrings": null,
-      "cassette": null,
+      "chainrings": [
+        32
+      ],
+      "cassette": {
+        "smallest": 10,
+        "largest": 51
+      },
       "brakeType": "hydraulic-disc",
       "brakeModel": "Shimano MT200",
       "wheelsModel": "Alex X-25 Tubeless Ready",
@@ -715,8 +732,13 @@
       "groupset": "XT Di2",
       "speeds": 12,
       "shifting": "wireless",
-      "chainrings": null,
-      "cassette": null,
+      "chainrings": [
+        34
+      ],
+      "cassette": {
+        "smallest": 10,
+        "largest": 51
+      },
       "brakeType": "hydraulic-disc",
       "brakeModel": "Shimano Deore BR-M6220 4-Piston",
       "wheelsModel": "Syncros Silverton AL2",
@@ -835,8 +857,13 @@
       "groupset": "X0 Eagle AXS Transmission (c/ Spindle Powermeter 34T, XS-1295 10-52T)",
       "speeds": 12,
       "shifting": "wireless",
-      "chainrings": null,
-      "cassette": null,
+      "chainrings": [
+        34
+      ],
+      "cassette": {
+        "smallest": 10,
+        "largest": 52
+      },
       "brakeType": "hydraulic-disc",
       "brakeModel": "SRAM Motive Silver 4-piston (discos CL Centerline 180/160 mm)",
       "wheelsModel": "Syncros Silverton CF2 (carbono 30 mm, 24H, XD Driver)",

@@ -44,7 +44,6 @@
     if (!container) return
 
     const slotsEl = document.getElementById('comparison-slots')
-    const presetsEl = document.getElementById('comparison-presets')
     const catalogEl = document.getElementById('comparison-catalog')
     const searchEl = document.getElementById('catalog-search')
     const brandEl = document.getElementById('brand-filter')
@@ -57,7 +56,6 @@
     const resultsEl = document.getElementById('comparator-results')
     const headerEl = document.getElementById('comparison-header')
     const bodyEl = document.getElementById('comparison-body')
-    const scorecardEl = document.getElementById('comparison-scorecard')
     const takeawaysEl = document.getElementById('comparison-takeaways')
     const staleNoteEl = document.getElementById('comparison-stale-note')
     const conclusionEl = document.getElementById('comparison-veredict')
@@ -103,15 +101,6 @@
       { test: /^alumínio$/i, title: 'Quadro de alumínio', text: 'Custo acessível, manutenção simples e maior tolerância a impactos pontuais no uso diário ou trilhas.', href: '/2026/07/quadro-de-carbono-vs-aluminio-em-bikes-de-estrada/', linkLabel: 'Carbono vs Alumínio' },
       { test: /disco hidráulico/i, title: 'Freio a disco hidráulico', text: 'Frenagem consistente em chuva e descidas longas, com modulação superior e menor esforço nos dedos.', href: '/2026/08/alinhamento-pinca-rotores/', linkLabel: 'Alinhamento de pinça e rotores' },
       { test: /mtb cross-country/i, title: 'MTB Cross-Country (XC)', text: 'Geometria voltada à eficiência de subida e velocidade em trilhas rápidas; pode ser hardtail (Scale) ou full (Spark/Cattura).', href: '/2026/12/scott-scale-910-vs-spark-rc-expert-2027-hardtail-ou-full/', linkLabel: 'Hardtail ou full?' }
-    ]
-
-    const PRESET_DUELS = [
-      { label: 'Addict RC 20 Di2 vs Addict 50', ids: ['scott-addict-rc-20-di2-2026-thebiker-br', 'scott-addict-50-2026-thebiker-br'] },
-      { label: 'Foil RC 10 vs Addict RC 20 Di2', ids: ['scott-foil-rc-10-2027-thebiker-br', 'scott-addict-rc-20-di2-2026-thebiker-br'] },
-      { label: 'Scale 910 vs Spark RC Comp', ids: ['scott-scale-910-2026-thebiker-br', 'scott-spark-rc-comp-2027-thebiker-br'] },
-      { label: 'Oggi Cattura Pró vs Spark RC Comp', ids: ['oggi-cattura-pro-2025-thebiker-br', 'scott-spark-rc-comp-2027-thebiker-br'] },
-      { label: 'Addict Gravel 30 vs Speedster Gravel 30', ids: ['scott-addict-gravel-30-2026-thebiker-br', 'scott-speedster-gravel-30-thebiker-br'] },
-      { label: 'Oggi Forza Avinox vs TSW E-Quest', ids: ['oggi-forza-alvinox-m2s-2027-thebiker-br', 'tsw-e-quest-carbon-thebiker-br'] }
     ]
 
     let catalog
@@ -203,6 +192,37 @@
       return `${BASE}/bikes/${bike.slug}/`
     }
 
+    function terrainForCategory(category) {
+      const cat = String(category || '').toLowerCase()
+      if (cat === 'gravel') return 'gravel'
+      if (cat.includes('mtb')) return 'trail'
+      return 'road-smooth'
+    }
+
+    function buildGearCalcUrl(bike) {
+      const rings = Array.isArray(bike && bike.chainrings) ? bike.chainrings.filter(n => Number.isFinite(Number(n)) && Number(n) > 0) : []
+      const cas = bike && bike.cassette
+      const small = cas && Number(cas.smallest)
+      const large = cas && Number(cas.largest)
+      if (!rings.length || !small || !large) return ''
+      const params = new URLSearchParams()
+      params.set('coroas', rings.join(','))
+      params.set('cassete', `${small}-${large}`)
+      if (numericValue(bike.tireWidthMm)) params.set('pneu', String(Math.round(bike.tireWidthMm)))
+      params.set('bike', `${bike.brand} ${displayModel(bike)}`)
+      return `${BASE}/calculadoras/relacao-marchas/?${params.toString()}`
+    }
+
+    function buildTireCalcUrl(bike) {
+      const params = new URLSearchParams()
+      if (numericValue(bike && bike.tireWidthMm)) params.set('largura', String(Math.round(bike.tireWidthMm)))
+      params.set('terreno', terrainForCategory(bike && bike.category))
+      if (bike && bike.tubelessReady === true) params.set('montagem', 'tubeless')
+      if (numericValue(bike && bike.weightKg)) params.set('pesoBike', String(bike.weightKg))
+      params.set('bike', `${bike.brand} ${displayModel(bike)}`)
+      return `${BASE}/calculadoras/pressao-pneus/?${params.toString()}`
+    }
+
     function bikeAlt(bike) {
       return `Bicicleta ${bike.brand} ${displayModel(bike)} ${bike.year} — ${categoryLabel(bike.category)}, vista lateral`
     }
@@ -231,7 +251,7 @@
     function formatWeight(kg, approximate = false) {
       const value = numericValue(kg)
       if (value == null) return 'Não informado'
-      const formatted = `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg`
+      const formatted = `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}\u00a0kg`
       return approximate ? `~${formatted} (aprox.)` : formatted
     }
 
@@ -442,30 +462,6 @@
       }).join('')
       catalogEl.querySelectorAll('[data-bike-id]').forEach(button => {
         button.addEventListener('click', () => toggleBike(button.dataset.bikeId))
-      })
-    }
-
-    function renderPresets() {
-      if (!presetsEl) return
-      const hasAny = selectedIds.some(Boolean)
-      const valid = PRESET_DUELS.filter(duel => duel.ids.every(id => Boolean(bikeById(id))))
-      presetsEl.hidden = hasAny || !valid.length
-      if (presetsEl.hidden) {
-        presetsEl.innerHTML = ''
-        return
-      }
-      presetsEl.innerHTML = `<span class="comparison-presets__label">Duelos prontos:</span>` +
-        valid.map((duel, idx) => `<button type="button" class="comparison-preset-chip" data-preset="${idx}">${escapeHtml(duel.label)} <i class="bi bi-arrow-right" aria-hidden="true"></i></button>`).join('')
-      presetsEl.querySelectorAll('[data-preset]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const duel = valid[Number(btn.dataset.preset)]
-          if (!duel) return
-          selectedIds.fill(null)
-          duel.ids.forEach((id, index) => { selectedIds[index] = id })
-          activeSlot = 2
-          renderAll()
-          withViewTransition(() => buildComparison())
-        })
       })
     }
 
@@ -733,113 +729,6 @@
       <div class="takeaways-grid takeaway-cols-${selected.length}">${cards}</div>`
     }
 
-    function buildScorecard(selected, rows) {
-      const diffCount = rows.filter(row => row.different).length
-      const sameCount = rows.length - diffCount
-      const price = priceStats(selected)
-      const shifting = shiftingStats(selected)
-      const weight = weightStats(selected)
-
-      let priceValue = 'Não informado'
-      let priceDetail = 'Preço ainda não confirmado no catálogo'
-      if (price.entries.length >= 2) {
-        if (price.delta === 0) {
-          priceValue = 'Sem diferença'
-          priceDetail = `Todos os modelos em ${formatPrice(price.min.price)}`
-        } else {
-          priceValue = `R$ ${price.delta.toLocaleString('pt-BR')}`
-          priceDetail = `${displayModel(price.min.bike)}: ${formatPrice(price.min.price)} → ${displayModel(price.max.bike)}: ${formatPrice(price.max.price)}`
-        }
-      } else if (price.entries.length === 1) {
-        priceValue = formatPrice(price.min.price)
-        priceDetail = `Só ${displayModel(price.min.bike)} tem preço confirmado`
-      }
-
-      let shiftingValue = 'Não informado'
-      let shiftingDetail = 'Transmissão ainda não confirmada'
-      if (shifting.length === 1) {
-        shiftingValue = shifting[0].label
-        shiftingDetail = 'Mesma transmissão em todas as bikes'
-      } else if (shifting.length > 1) {
-        shiftingValue = shifting.map(item => item.label).join(' × ')
-        shiftingDetail = shifting.map(item => `${item.label} (${item.count})`).join(' • ')
-      }
-
-      let thirdKpi
-      if (weight.min) {
-        thirdKpi = {
-          label: 'Menor peso declarado',
-          value: formatWeight(weight.min.weight, weight.min.bike?.weightApproximate),
-          detail: `Declarado por ${weight.min.bike.brand} ${displayModel(weight.min.bike)}`
-        }
-      } else {
-        const groups = selected.map(bike => formatGroupset(bike))
-        const knownGroups = groups.filter(value => value !== 'Não informado')
-        const uniqueGroups = [...new Set(knownGroups)]
-        if (uniqueGroups.length === 1 && knownGroups.length === selected.length) {
-          thirdKpi = { label: 'Grupo', value: uniqueGroups[0], detail: 'Mesmo grupo nas bikes selecionadas' }
-        } else if (uniqueGroups.length > 1) {
-          thirdKpi = {
-            label: 'Grupo',
-            value: uniqueGroups.map(g => truncateText(g, 20)).join(' × '),
-            detail: selected.map((bike, i) => `${displayModel(bike)}: ${truncateText(groups[i], 28)}`).join(' • ')
-          }
-        } else {
-          const cats = [...new Set(selected.map(bike => categoryLabel(bike.category)))]
-          thirdKpi = {
-            label: 'Categoria',
-            value: cats.join(' × '),
-            detail: cats.length === 1 ? 'Mesma categoria' : 'Categorias distintas'
-          }
-        }
-      }
-
-      const gauge = rows.map(row => `<span class="gauge-seg${row.different ? ' is-diff' : ''}"></span>`).join('')
-      const diagnostics = [
-        { label: 'Δ Preço', value: priceValue, detail: priceDetail },
-        { label: 'Transmissão', value: shiftingValue, detail: shiftingDetail },
-        thirdKpi
-      ]
-
-      return `<div class="scorecard-top">
-        <div class="scorecard-gauge" style="grid-template-columns:repeat(${rows.length},minmax(0,1fr))" role="img" aria-label="${diffCount} de ${rows.length} critérios diferentes">${gauge}</div>
-        <div class="scorecard-stats">
-          <div class="scorecard-stat"><small>Critérios</small><strong>${String(rows.length).padStart(2, '0')}</strong></div>
-          <div class="scorecard-stat is-diff"><small>Diferenças</small><strong>${String(diffCount).padStart(2, '0')}</strong></div>
-          <div class="scorecard-stat"><small>Iguais</small><strong>${String(sameCount).padStart(2, '0')}</strong></div>
-        </div>
-      </div>
-      <p class="scorecard-kicker">Comparação técnica // ${String(rows.length).padStart(2, '0')} critérios · Preços observados · Dados conferidos em ${formatDateNumeric(catalog.verifiedAt)}</p>
-      <div class="scorecard-deltas">
-        ${diagnostics.map(item => `<div class="scorecard-delta"><small>${escapeHtml(item.label)}</small><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.detail)}</span></div>`).join('')}
-      </div>
-      ${buildPriceBars(selected)}`
-    }
-
-    function buildPriceBars(selected) {
-      const withPrice = selected.map((bike, index) => ({ bike, index, price: numericValue(bike.priceLowest) })).filter(entry => entry.price != null)
-      if (withPrice.length < 2) return ''
-      const maxPrice = Math.max.apply(null, withPrice.map(entry => entry.price))
-      const minPrice = Math.min.apply(null, withPrice.map(entry => entry.price))
-      const rows = withPrice.map(entry => {
-        const pct = maxPrice > 0 ? Math.max(12, Math.round((entry.price / maxPrice) * 100)) : 100
-        const isBest = entry.price === minPrice && minPrice !== maxPrice
-        const tags = [categoryLabel(entry.bike.category), shiftingLabel(entry.bike.shifting), frameLabel(entry.bike.frameMaterial)].filter(t => !isMissingValue(t))
-        return `<div class="price-bar-row${isBest ? ' is-best' : ''}">
-          <div class="price-bar-meta">
-            <strong>${escapeHtml(displayModel(entry.bike))}</strong>
-            <span>${escapeHtml(tags.join(' · '))}</span>
-          </div>
-          <div class="price-bar-track" aria-hidden="true"><i style="width:${pct}%"></i></div>
-          <strong class="price-bar-value">${escapeHtml(formatPrice(entry.price))}</strong>
-        </div>`
-      }).join('')
-      return `<div class="scorecard-price-bars" aria-label="Comparativo visual de preços observados">
-        <span class="price-bars-label">Escala proporcional de preço observado</span>
-        ${rows}
-      </div>`
-    }
-
     function computeIntents(selected) {
       const intents = []
       const priced = selected.map((bike, index) => ({ bike, index, price: numericValue(bike.priceLowest) })).filter(e => e.price != null)
@@ -942,6 +831,9 @@
           const id = btn.getAttribute('data-intent')
           activeIntent = activeIntent === id ? null : id
           applyIntentHighlight(intents)
+          if (typeof TheBikerBlog.trackCompareIntent === 'function') {
+            TheBikerBlog.trackCompareIntent(activeIntent || 'clear')
+          }
         })
       })
     }
@@ -1050,6 +942,9 @@
             const next = tab.getAttribute('data-zoom-mode')
             if (next && next !== mode) {
               mode = next
+              if (typeof TheBikerBlog.trackCompareShowroom === 'function') {
+                TheBikerBlog.trackCompareShowroom(mode, compared.map(b => b.id))
+              }
               renderDialog()
             }
           })
@@ -1169,6 +1064,9 @@
       }
 
       renderDialog()
+      if (typeof TheBikerBlog.trackCompareShowroom === 'function') {
+        TheBikerBlog.trackCompareShowroom(mode, compared.map(b => b.id))
+      }
       if (!zoomDialogEl.open) {
         if (typeof zoomDialogEl.showModal === 'function') zoomDialogEl.showModal()
         else zoomDialogEl.setAttribute('open', '')
@@ -1242,8 +1140,13 @@
         const mat = wheelMaterialLabel(bike.wheelsMaterial)
         if (mat) extraMarkup += `<span class="wheel-material-badge${mat === 'Carbono' ? ' is-carbon' : ''}">${escapeHtml(mat)}</span>`
       }
-      if (row.spec.calcLink && !missing && index === 0) {
-        extraMarkup += `<a class="cell-calc-link" href="${BASE}${escapeHtml(row.spec.calcLink.href)}">${escapeHtml(row.spec.calcLink.label)}</a>`
+      if (row.spec.key === 'gearing' && !missing) {
+        const gUrl = buildGearCalcUrl(bike)
+        if (gUrl) extraMarkup += `<a class="cell-calc-link" href="${escapeHtml(gUrl)}">Simular marchas →</a>`
+      }
+      if (row.spec.key === 'tiresModel' && !missing) {
+        const tUrl = buildTireCalcUrl(bike)
+        if (tUrl) extraMarkup += `<a class="cell-calc-link" href="${escapeHtml(tUrl)}">Calcular pressão →</a>`
       }
 
       const glossary = findGlossary(value)
@@ -1371,7 +1274,6 @@
         </tr>`
       }
       bodyEl.innerHTML = bodyHtml
-      scorecardEl.innerHTML = buildScorecard(selected, rows)
       if (takeawaysEl) {
         takeawaysEl.innerHTML = buildTakeaways(selected)
         takeawaysEl.hidden = false
@@ -1578,7 +1480,6 @@
     }
 
     function renderAll() {
-      renderPresets()
       renderSlots()
       renderCatalog()
       updateAction()
@@ -1614,7 +1515,6 @@
       activeSlot = 0
       lastComparedIds = null
       resultsEl.hidden = true
-      scorecardEl.innerHTML = ''
       if (takeawaysEl) { takeawaysEl.hidden = true; takeawaysEl.innerHTML = '' }
       if (intentBarEl) { intentBarEl.hidden = true; intentBarEl.innerHTML = '' }
       if (stickyBarEl) stickyBarEl.hidden = true
@@ -1654,6 +1554,10 @@
           diffOnly = !diffOnly
           tableEl.classList.toggle('is-diff-only', diffOnly)
           diffToggleEl.setAttribute('aria-pressed', String(diffOnly))
+          if (typeof TheBikerBlog.trackCompareDiffToggle === 'function') {
+            const diffRows = tableEl.querySelectorAll('tbody tr.comparison-row.is-different').length
+            TheBikerBlog.trackCompareDiffToggle(diffOnly, diffRows)
+          }
         })
       })
     }

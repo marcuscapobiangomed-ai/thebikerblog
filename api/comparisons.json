@@ -12,7 +12,7 @@
       "category": "Estrada",
       "title": "Scott Addict RC 20 Di2 vs Addict 50",
       "intent": "Race eletrônico vs endurance mecânico",
-      "diffCount": 10,
+      "diffCount": 11,
       "criteriaCount": 14,
       "verifiedAt": "2026-12-28",
       "bikes": [
@@ -43,7 +43,7 @@
       "category": "Estrada Aero vs Race",
       "title": "Scott Foil RC 10 vs Addict RC 20 Di2",
       "intent": "Aero de velocidade plana vs escaladora leve",
-      "diffCount": 6,
+      "diffCount": 7,
       "criteriaCount": 14,
       "verifiedAt": "2026-12-28",
       "bikes": [
@@ -136,7 +136,7 @@
       "category": "MTB Hardtail",
       "title": "Scott Scale 910 vs Scale 940",
       "intent": "Hardtail XC carbono vs alumínio",
-      "diffCount": 8,
+      "diffCount": 9,
       "criteriaCount": 14,
       "verifiedAt": "2026-12-28",
       "bikes": [
@@ -198,7 +198,7 @@
       "category": "MTB XC Full",
       "title": "Scott Spark RC Expert vs World Cup",
       "intent": "XT Di2 vs X0 Eagle AXS com powermeter",
-      "diffCount": 8,
+      "diffCount": 9,
       "criteriaCount": 14,
       "verifiedAt": "2026-12-28",
       "bikes": [

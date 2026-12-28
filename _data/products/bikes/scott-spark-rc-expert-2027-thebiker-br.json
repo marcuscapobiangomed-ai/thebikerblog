@@ -24,7 +24,14 @@
     "brand": "Shimano",
     "groupset": "XT Di2",
     "speeds": 12,
-    "shifting": "wireless"
+    "shifting": "wireless",
+    "chainrings": [
+      34
+    ],
+    "cassette": {
+      "smallest": 10,
+      "largest": 51
+    }
   },
   "brakes": {
     "type": "hydraulic-disc",

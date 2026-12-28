@@ -118,6 +118,9 @@ jobs:
       - name: Verificar sincronização das páginas de produto
         run: npm run check:product-pages
 
+      - name: Check comparison pages
+        run: npm run check:comparisons
+
       - name: Verificar catálogo público TheBiker
         run: npm run check:catalog-public
 

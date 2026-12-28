@@ -4320,53 +4320,6 @@ html.page-inner .site-header { position: static; }
   line-height: 1.6;
 }
 
-/* ── Duelos Prontos (Presets) ────────────────────────────── */
-.comparator-studio .comparison-presets {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 20px;
-}
-.comparator-studio .comparison-presets[hidden] {
-  display: none;
-}
-.comparator-studio .comparison-presets__label {
-  margin-right: 4px;
-  color: var(--cmp-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.comparator-studio .comparison-preset-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid var(--cmp-line-strong);
-  border-radius: 6px;
-  background: var(--cmp-bg);
-  color: var(--cmp-ink);
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease;
-}
-.comparator-studio .comparison-preset-chip i {
-  color: var(--cmp-brand);
-  font-size: 0.8rem;
-}
-.comparator-studio .comparison-preset-chip:hover {
-  border-color: var(--cmp-brand-deep);
-  background: var(--cmp-diff-bg);
-  color: var(--cmp-brand-ink);
-  transform: translateY(-1px);
-}
-
 /* ── Slots de Seleção ────────────────────────────────────── */
 .comparator-studio .comparison-slots {
   gap: 16px;
@@ -4679,7 +4632,6 @@ html.page-inner .site-header { position: static; }
 .comparator-studio .text-button:focus-visible,
 .comparator-studio .show-more-bikes:focus-visible,
 .comparator-studio .filter-toggle:focus-visible,
-.comparator-studio .comparison-preset-chip:focus-visible,
 .comparator-studio .diff-only-toggle:focus-visible,
 .comparator-studio .store-cta-link:focus-visible,
 .comparator-studio .intent-pill:focus-visible,
@@ -4900,7 +4852,7 @@ html.page-inner .site-header { position: static; }
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 44px;
+  min-height: 50px;
   padding: 8px 14px;
   border: 1px solid var(--cmp-line-strong);
   border-radius: 6px;
@@ -4932,7 +4884,7 @@ html.page-inner .site-header { position: static; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: 50px;
   padding: 9px 15px;
   border: 1px solid var(--cmp-brand);
   border-radius: 6px;
@@ -5016,205 +4968,6 @@ html.page-inner .site-header { position: static; }
 }
 .comparator-studio .comparison-stale-note i {
   color: var(--cmp-brand);
-}
-
-/* ── Scorecard & Barras de Preço ─────────────────────────── */
-.comparator-studio .comparison-scorecard {
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 16px;
-  padding: 20px 22px;
-  border: 1px solid var(--cmp-line);
-  border-radius: 8px;
-  background: var(--cmp-surface);
-}
-.comparator-studio .comparison-scorecard::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(17, 17, 17, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
-  background-size: 28px 28px;
-  -webkit-mask-image: linear-gradient(100deg, transparent 22%, #000 100%);
-  mask-image: linear-gradient(100deg, transparent 22%, #000 100%);
-  pointer-events: none;
-}
-.comparator-studio .scorecard-top {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
-  margin-bottom: 12px;
-}
-.comparator-studio .scorecard-gauge {
-  display: grid;
-  flex: 1 1 280px;
-  max-width: 440px;
-  gap: 4px;
-}
-.comparator-studio .gauge-seg {
-  height: 8px;
-  border-radius: 1px;
-  background: #e5e5e0;
-  transform: skewX(-16deg);
-}
-.comparator-studio .gauge-seg.is-diff {
-  background: var(--cmp-brand);
-}
-.comparator-studio .scorecard-stats {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.comparator-studio .scorecard-stat {
-  display: grid;
-  gap: 2px;
-  min-width: 92px;
-  padding: 8px 12px;
-  border: 1px solid var(--cmp-line);
-  border-radius: 6px;
-  background: var(--cmp-bg);
-}
-.comparator-studio .scorecard-stat small {
-  color: var(--cmp-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.comparator-studio .scorecard-stat strong {
-  color: var(--cmp-ink);
-  font-family: var(--font-heading);
-  font-size: 1.24rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-.comparator-studio .scorecard-stat.is-diff {
-  border-color: var(--cmp-diff-border);
-  background: var(--cmp-diff-bg);
-}
-.comparator-studio .scorecard-stat.is-diff strong {
-  color: var(--cmp-brand-ink);
-}
-.comparator-studio .scorecard-kicker {
-  position: relative;
-  margin: 0 0 12px;
-  color: var(--cmp-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.05em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-.comparator-studio .scorecard-deltas {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.comparator-studio .scorecard-delta {
-  min-width: 0;
-  padding: 13px 15px;
-  border: 1px solid var(--cmp-line);
-  border-left: 3px solid var(--cmp-brand);
-  border-radius: 0 6px 6px 0;
-  background: var(--cmp-bg);
-}
-.comparator-studio .scorecard-delta small {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--cmp-brand-ink);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.comparator-studio .scorecard-delta strong {
-  display: block;
-  color: var(--cmp-ink);
-  font-family: var(--font-heading);
-  font-size: 1.18rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.12;
-  letter-spacing: 0.01em;
-  overflow-wrap: anywhere;
-}
-.comparator-studio .scorecard-delta span {
-  display: block;
-  margin-top: 5px;
-  color: var(--cmp-muted);
-  font-size: 0.78rem;
-  line-height: 1.45;
-}
-.comparator-studio .scorecard-price-bars {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--cmp-line);
-}
-.comparator-studio .price-bars-label {
-  color: var(--cmp-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.comparator-studio .price-bar-row {
-  display: grid;
-  grid-template-columns: minmax(200px, 310px) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-}
-.comparator-studio .price-bar-meta {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.comparator-studio .price-bar-meta strong {
-  color: var(--cmp-ink);
-  font-family: var(--font-heading);
-  font-size: 0.94rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-.comparator-studio .price-bar-meta span {
-  color: var(--cmp-muted);
-  font-size: 0.75rem;
-  line-height: 1.3;
-  white-space: normal;
-}
-.comparator-studio .price-bar-track {
-  height: 10px;
-  border-radius: 3px;
-  background: var(--cmp-plinth-edge);
-  overflow: hidden;
-}
-.comparator-studio .price-bar-track i {
-  display: block;
-  height: 100%;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--cmp-brand-deep), var(--cmp-brand));
-  transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.comparator-studio .price-bar-row.is-best .price-bar-track i {
-  background: linear-gradient(90deg, var(--cmp-green-ink), var(--cmp-green-bar));
-}
-.comparator-studio .price-bar-value {
-  color: var(--cmp-ink);
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.comparator-studio .price-bar-row.is-best .price-bar-value {
-  color: var(--cmp-green-ink);
 }
 
 /* ── Barra de Objetivo ("Qual é o seu pedal?") ───────────── */
@@ -6202,12 +5955,6 @@ html.page-inner .site-header { position: static; }
     max-width: none;
     text-align: left;
   }
-  .comparator-studio .scorecard-deltas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .comparator-studio .scorecard-delta:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 720px) {
@@ -6266,25 +6013,6 @@ html.page-inner .site-header { position: static; }
     width: 100%;
     min-width: 0;
   }
-  .comparator-studio .scorecard-gauge {
-    flex-basis: 100%;
-    max-width: none;
-  }
-  .comparator-studio .scorecard-stats {
-    width: 100%;
-  }
-  .comparator-studio .scorecard-stat {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .comparator-studio .price-bar-row {
-    grid-template-columns: 1fr auto;
-    gap: 6px 10px;
-  }
-  .comparator-studio .price-bar-track {
-    grid-column: 1 / -1;
-    order: 3;
-  }
   .comparator-studio .comparison-sticky-bar {
     display: none !important;
   }
@@ -6312,7 +6040,6 @@ html.page-inner .site-header { position: static; }
   .comparator-studio .comparator-section {
     padding-top: 26px;
   }
-  .comparator-studio .comparison-preset-chip,
   .comparator-studio .intent-pill {
     min-height: 44px;
   }
@@ -6479,18 +6206,6 @@ html.page-inner .site-header { position: static; }
     background: #efefec;
     color: #666660;
   }
-  .comparator-studio .comparison-scorecard {
-    padding: 16px 14px;
-  }
-  .comparator-studio .scorecard-kicker {
-    margin-bottom: 10px;
-  }
-  .comparator-studio .scorecard-deltas {
-    grid-template-columns: 1fr;
-  }
-  .comparator-studio .scorecard-delta:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
   .comparator-studio .comparison-heading-aside {
     gap: 10px;
   }
@@ -6549,7 +6264,6 @@ html.page-inner .site-header { position: static; }
   .comparator-studio .comparison-slot,
   .comparator-studio .catalog-image img,
   .comparator-studio .th-bike-stage img,
-  .comparator-studio .price-bar-track i,
   .comparator-studio .mobile-equal-details summary i {
     transition: none;
   }
@@ -6581,7 +6295,7 @@ html.page-inner .site-header { position: static; }
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 44px;
+  min-height: 50px;
   padding: 8px 14px;
   border: 1px solid var(--cmp-line-strong);
   border-radius: 6px;
@@ -6860,6 +6574,12 @@ html.page-inner .site-header { position: static; }
   border-color: var(--cmp-ink);
   background: var(--cmp-ink);
   color: #ffffff;
+}
+.comparator-studio .zoom-mode-tab:focus-visible,
+.comparator-studio .xray-pair-controls select:focus-visible,
+.comparator-studio .xray-swap-btn:focus-visible {
+  outline: 2px solid var(--cmp-brand-ink);
+  outline-offset: 2px;
 }
 .comparator-studio .zoom-dialog-stage--3d {
   perspective: 1100px;
@@ -7312,6 +7032,20 @@ html.page-inner .site-header { position: static; }
   text-decoration: underline;
 }
 
+/* Aviso de configuração pré-carregada do comparador nas calculadoras */
+.calculator-prefill-note {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid rgba(157, 35, 54, 0.25);
+  border-left: 3px solid #9d2336;
+  border-radius: 0 6px 6px 0;
+  background: #fdf3f3;
+  color: #111111;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 @media (max-width: 900px) {
   .comparator-studio .takeaway-cols-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7327,8 +7061,18 @@ html.page-inner .site-header { position: static; }
   .comparator-studio .duel-hero-vs {
     justify-self: center;
   }
-  .comparator-studio .duel-static-page .comparison-table-scroll {
+  .comparator-studio.duel-static-page .comparison-table-scroll {
     display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .comparator-studio .comparison-heading-aside {
+    width: 100%;
+  }
+  .comparator-studio .comparison-heading-aside .xray-compare-button,
+  .comparator-studio .comparison-heading-aside .share-comparison-button {
+    flex: 1 1 auto;
+    justify-content: center;
   }
   .comparator-studio .duel-cta-band .duel-cta-link {
     width: 100%;

@@ -27,7 +27,15 @@
     "groupset": "Ultegra Di2",
     "speeds": 12,
     "shifting": "electronic",
-    "configuration": "2x12"
+    "configuration": "2x12",
+    "chainrings": [
+      52,
+      36
+    ],
+    "cassette": {
+      "smallest": 11,
+      "largest": 34
+    }
   },
   "brakes": {
     "type": "hydraulic-disc",

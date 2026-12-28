@@ -200,6 +200,7 @@ const pageRoutes = new Map([
   ["/calculadoras/", await renderPage("calculadoras.html", "/calculadoras/")],
   ["/calculadoras/tamanho-road-bike/", await renderPage("calculadora-tamanho.html", "/calculadoras/tamanho-road-bike/")],
   ["/calculadoras/relacao-marchas/", await renderPage("calculadora-marchas.html", "/calculadoras/relacao-marchas/")],
+  ["/calculadoras/pressao-pneus/", await renderPage("calculadora-pneus.html", "/calculadoras/pressao-pneus/")],
   ["/comparar/", compararHtml],
   ["/comparar", compararHtml],
 ]);

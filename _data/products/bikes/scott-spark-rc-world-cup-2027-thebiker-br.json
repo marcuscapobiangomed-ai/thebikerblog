@@ -24,7 +24,14 @@
     "brand": "SRAM",
     "groupset": "X0 Eagle AXS Transmission (c/ Spindle Powermeter 34T, XS-1295 10-52T)",
     "speeds": 12,
-    "shifting": "wireless"
+    "shifting": "wireless",
+    "chainrings": [
+      34
+    ],
+    "cassette": {
+      "smallest": 10,
+      "largest": 52
+    }
   },
   "brakes": {
     "type": "hydraulic-disc",

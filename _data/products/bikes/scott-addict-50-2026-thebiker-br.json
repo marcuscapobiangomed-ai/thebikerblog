@@ -29,7 +29,15 @@
     "groupset": "105",
     "speeds": 12,
     "shifting": "mechanical",
-    "configuration": "2x12"
+    "configuration": "2x12",
+    "chainrings": [
+      50,
+      34
+    ],
+    "cassette": {
+      "smallest": 11,
+      "largest": 34
+    }
   },
   "brakes": {
     "type": "hydraulic-disc",

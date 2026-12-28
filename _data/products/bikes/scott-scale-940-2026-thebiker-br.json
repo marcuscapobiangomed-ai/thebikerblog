@@ -27,7 +27,14 @@
     "groupset": "Deore RD-M6100",
     "speeds": 12,
     "shifting": "mechanical",
-    "configuration": "1x12"
+    "configuration": "1x12",
+    "chainrings": [
+      32
+    ],
+    "cassette": {
+      "smallest": 10,
+      "largest": 51
+    }
   },
   "brakes": {
     "type": "hydraulic-disc",

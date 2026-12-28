@@ -222,6 +222,26 @@
     })
   }
 
+  function trackCompareShowroom(mode, ids) {
+    return track('product', 'comparison_showroom', mode || '3d', null, {
+      showroom_mode: mode || '3d',
+      product_ids: Array.isArray(ids) ? ids : []
+    })
+  }
+
+  function trackCompareDiffToggle(enabled, diffCount) {
+    return track('product', 'comparison_diff_toggle', enabled ? 'diff_only' : 'all_specs', diffCount, {
+      diff_only: Boolean(enabled),
+      diff_count: diffCount
+    })
+  }
+
+  function trackCompareIntent(intentId) {
+    return track('product', 'comparison_intent_select', intentId || 'clear', null, {
+      intent_id: intentId || 'clear'
+    })
+  }
+
   function placementFor(link) {
     if (link.dataset.placement) return link.dataset.placement
     if (link.closest('.site-header')) return 'site_header'
@@ -232,7 +252,7 @@
     if (link.closest('.answer-block')) return 'answer_block'
     if (link.closest('.affiliate-links')) return 'affiliate_links'
     if (link.closest('.catalog-bike-card, .product-card')) return 'product_card'
-    if (link.closest('.comparison-container, .comparator-shell')) return 'comparison'
+    if (link.closest('.comparison-container, .comparator-shell, .comparator-studio')) return 'comparison'
     if (link.closest('.calculator-shell, .calculator-card')) return 'calculator'
     if (link.closest('.post-content')) return 'article_body'
     return 'page'
@@ -400,6 +420,9 @@
   window.TheBikerBlog.trackProductView = trackProductView
   window.TheBikerBlog.trackCompareAdd = trackCompareAdd
   window.TheBikerBlog.trackCompareComplete = trackCompareComplete
+  window.TheBikerBlog.trackCompareShowroom = trackCompareShowroom
+  window.TheBikerBlog.trackCompareDiffToggle = trackCompareDiffToggle
+  window.TheBikerBlog.trackCompareIntent = trackCompareIntent
   window.TheBikerBlog.getAiAssistantSource = aiAssistantSource
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGlobalTracking)

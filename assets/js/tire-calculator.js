@@ -1,19 +1,34 @@
 ;(function() {
   'use strict'
 
+  const VALID_TERRAINS = ['road-smooth', 'road-rough', 'gravel', 'trail']
+  const VALID_SETUPS = ['tubeless', 'tpu', 'tube']
+
+  function showPrefillNote(formEl, bikeName) {
+    if (!formEl || !bikeName) return
+    const existing = formEl.querySelector('.calculator-prefill-note')
+    if (existing) existing.remove()
+    const note = document.createElement('p')
+    note.className = 'calculator-prefill-note'
+    note.setAttribute('role', 'status')
+    note.textContent = `Configuração pré-carregada do comparador: ${bikeName.slice(0, 60)}`
+    formEl.insertBefore(note, formEl.firstChild)
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
     const btn = document.getElementById('calc-tire-btn')
     if (!btn || !window.TheBikerBlogCalculators) return
     const resultDiv = document.getElementById('calc-tire-result')
     const resultsEl = document.getElementById('tire-results')
     const errorEl = document.getElementById('tire-error')
+    const formEl = btn.closest('.calculator-form')
 
     function showError(message) {
       errorEl.textContent = message
       errorEl.hidden = false
     }
 
-    btn.addEventListener('click', function() {
+    function calculate(shouldFocus) {
       errorEl.hidden = true
       try {
         const result = window.TheBikerBlogCalculators.calculateTirePressure({
@@ -33,13 +48,45 @@
           </tbody>
         </table></div>
         <p>Peso total considerado: ${result.systemKg} kg. Terreno: ${result.terrainLabel}. Montagem: ${result.setupLabel}.</p>`
-        resultDiv.focus()
+        if (shouldFocus) resultDiv.focus()
         if (window.TheBikerBlog && typeof window.TheBikerBlog.track === 'function') {
           window.TheBikerBlog.track('tool', 'tire_calculator_complete', null, null, { terrain: document.getElementById('tire-terrain').value })
         }
       } catch (error) {
         showError(error.message)
       }
-    })
+    }
+
+    btn.addEventListener('click', function() { calculate(true) })
+
+    const params = new URLSearchParams(window.location.search)
+    let hasPrefill = false
+    const rawWidth = Number(params.get('largura'))
+    if (params.get('largura') && Number.isFinite(rawWidth)) {
+      const clamped = Math.max(23, Math.min(70, Math.round(rawWidth)))
+      document.getElementById('tire-width').value = String(clamped)
+      hasPrefill = true
+    }
+    const rawTerrain = params.get('terreno')
+    if (rawTerrain && VALID_TERRAINS.includes(rawTerrain)) {
+      document.getElementById('tire-terrain').value = rawTerrain
+      hasPrefill = true
+    }
+    const rawSetup = params.get('montagem')
+    if (rawSetup && VALID_SETUPS.includes(rawSetup)) {
+      document.getElementById('tire-setup').value = rawSetup
+      hasPrefill = true
+    }
+    const rawBikeKg = Number(params.get('pesoBike'))
+    if (params.get('pesoBike') && Number.isFinite(rawBikeKg)) {
+      const clampedKg = Math.max(5, Math.min(35, rawBikeKg))
+      document.getElementById('tire-bike').value = String(clampedKg)
+      hasPrefill = true
+    }
+    const bikeName = (params.get('bike') || '').trim()
+    if (hasPrefill) {
+      if (bikeName) showPrefillNote(formEl, bikeName)
+      calculate(false)
+    }
   })
 })()

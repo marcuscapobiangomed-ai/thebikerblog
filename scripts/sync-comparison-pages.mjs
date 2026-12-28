@@ -134,6 +134,36 @@ function formatDateBr(date) {
   return `${d}/${m}/${y}`
 }
 
+function terrainForCategory(category) {
+  const cat = String(category || '').toLowerCase()
+  if (cat === 'gravel') return 'gravel'
+  if (cat.includes('mtb')) return 'trail'
+  return 'road-smooth'
+}
+
+function buildGearCalcUrl(bike) {
+  const rings = Array.isArray(bike?.chainrings) ? bike.chainrings.filter((n) => Number.isFinite(Number(n)) && Number(n) > 0) : []
+  const small = Number(bike?.cassette?.smallest)
+  const large = Number(bike?.cassette?.largest)
+  if (!rings.length || !small || !large) return ''
+  const params = new URLSearchParams()
+  params.set('coroas', rings.join(','))
+  params.set('cassete', `${small}-${large}`)
+  if (Number.isFinite(Number(bike.tireWidthMm))) params.set('pneu', String(Math.round(bike.tireWidthMm)))
+  params.set('bike', `${bike.brand} ${displayModel(bike)}`)
+  return `/calculadoras/relacao-marchas/?${params.toString()}`
+}
+
+function buildTireCalcUrl(bike) {
+  const params = new URLSearchParams()
+  if (Number.isFinite(Number(bike?.tireWidthMm))) params.set('largura', String(Math.round(bike.tireWidthMm)))
+  params.set('terreno', terrainForCategory(bike?.category))
+  if (bike?.tubelessReady === true) params.set('montagem', 'tubeless')
+  if (Number.isFinite(Number(bike?.weightKg))) params.set('pesoBike', String(bike.weightKg))
+  params.set('bike', `${bike.brand} ${displayModel(bike)}`)
+  return `/calculadoras/pressao-pneus/?${params.toString()}`
+}
+
 function storeUrl(bike, duelSlug) {
   if (!bike?.storeProductUrl) return ''
   try {
@@ -327,7 +357,17 @@ function renderDuelPage(duel, a, b, allDuels, verifiedAt) {
     const groupRows = rows.filter((r) => r.spec.group === groupId)
     tableBody += `        <tr class="comparison-group-row"><th colspan="3" scope="colgroup"><span class="group-index">${meta.index}</span><span class="group-name">${escapeHtml(meta.label)}</span></th></tr>\n`
     for (const r of groupRows) {
-      const calcLink = r.spec.calc ? `<a class="cell-calc-link" href="{{ site.baseurl }}${r.spec.calc.href}">${escapeHtml(r.spec.calc.label)}</a>` : ''
+      let calcA = ''
+      let calcB = ''
+      if (r.spec.key === 'gearing') {
+        const uA = buildGearCalcUrl(a)
+        const uB = buildGearCalcUrl(b)
+        if (uA) calcA = `<a class="cell-calc-link" href="{{ site.baseurl }}${escapeHtml(uA)}">Simular marchas →</a>`
+        if (uB) calcB = `<a class="cell-calc-link" href="{{ site.baseurl }}${escapeHtml(uB)}">Simular marchas →</a>`
+      } else if (r.spec.key === 'tiresModel') {
+        if (a.tiresModel) calcA = `<a class="cell-calc-link" href="{{ site.baseurl }}${escapeHtml(buildTireCalcUrl(a))}">Calcular pressão →</a>`
+        if (b.tiresModel) calcB = `<a class="cell-calc-link" href="{{ site.baseurl }}${escapeHtml(buildTireCalcUrl(b))}">Calcular pressão →</a>`
+      }
       const tierA = r.spec.key === 'groupset' ? renderSpecTierHtml(a.groupset) : ''
       const tierB = r.spec.key === 'groupset' ? renderSpecTierHtml(b.groupset) : ''
       const wheelMatA = r.spec.key === 'wheelsModel' && wheelMaterialLabel(a.wheelsMaterial)
@@ -338,8 +378,8 @@ function renderDuelPage(duel, a, b, allDuels, verifiedAt) {
         : ''
       tableBody += `        <tr class="comparison-row ${r.diff ? 'is-different' : 'is-same'}">
           <th scope="row" class="criteria-col"><span class="criteria-wrap"><span class="criteria-main">${escapeHtml(r.spec.label)}</span>${r.diff ? '<span class="criteria-flag" aria-label="Difere entre os modelos">Δ</span>' : ''}</span></th>
-          <td${r.diff ? ' class="diff-cell"' : ''}><span class="cell-value">${escapeHtml(r.vA)}</span>${r.deltaA}${tierA}${wheelMatA}${calcLink}</td>
-          <td${r.diff ? ' class="diff-cell"' : ''}><span class="cell-value">${escapeHtml(r.vB)}</span>${r.deltaB}${tierB}${wheelMatB}</td>
+          <td${r.diff ? ' class="diff-cell"' : ''}><span class="cell-value">${escapeHtml(r.vA)}</span>${r.deltaA}${tierA}${wheelMatA}${calcA}</td>
+          <td${r.diff ? ' class="diff-cell"' : ''}><span class="cell-value">${escapeHtml(r.vB)}</span>${r.deltaB}${tierB}${wheelMatB}${calcB}</td>
         </tr>\n`
     }
   }
