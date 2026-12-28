@@ -1,0 +1,59 @@
+{
+  "id": "scott-foil-rc-10-2027-thebiker-br",
+  "type": "bike",
+  "status": "active",
+  "brand": "Scott",
+  "model": "Foil RC 10 2027",
+  "modelYear": 2027,
+  "market": "BR",
+  "category": "road-race",
+  "officialUrl": "https://thebikershop.com.br/produtos/bike-scott-foil-rc-10-ultegra-di2/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bike-scott-foil-rc-10-ultegra-di2/",
+  "image": "/assets/img/products/comparator/scott-foil-rc-10-2027.webp",
+  "portfolioStatus": "verified",
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 63999,
+  "frame": {
+    "material": "carbon",
+    "technology": "Foil RC Disc HMX",
+    "internalCableRouting": true
+  },
+  "fork": {
+    "material": "carbon",
+    "model": "Foil RC Disc HMX 1\""
+  },
+  "drivetrain": {
+    "brand": "Shimano",
+    "groupset": "Ultegra Di2",
+    "speeds": 12,
+    "shifting": "electronic",
+    "configuration": "2x12"
+  },
+  "brakes": {
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-R8170"
+  },
+  "wheels": {
+    "brand": "Syncros",
+    "model": "Capital 1.0 60mm Carbon",
+    "material": "carbon"
+  },
+  "tires": {
+    "brand": "Schwalbe",
+    "model": "PRO ONE Aero TL-Easy 700x28C",
+    "widthMm": 28,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 7.9,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "scott-foil-rc-10-2027-thebiker-br"
+  },
+  "testedByTheBikerBlog": false,
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "reviewStatus": "verified",
+  "sourceId": "scott-foil-rc-10-2027-thebiker-br"
+}

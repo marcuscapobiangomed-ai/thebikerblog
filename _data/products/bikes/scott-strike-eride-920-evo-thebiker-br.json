@@ -1,0 +1,53 @@
+{
+  "id": "scott-strike-eride-920-evo-thebiker-br",
+  "type": "bike",
+  "status": "active",
+  "brand": "Scott",
+  "model": "Strike eRIDE 920 Evo",
+  "modelYear": 2025,
+  "market": "BR",
+  "category": "e-mtb",
+  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-strike-eride-920-evo/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-strike-eride-920-evo/",
+  "image": "/assets/img/products/comparator/scott-strike-eride-920-evo.webp",
+  "portfolioStatus": "verified",
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 39999,
+  "frame": {
+    "material": "alloy",
+    "technology": "Alloy Virtual 4 Link",
+    "internalCableRouting": true
+  },
+  "fork": {
+    "material": "alloy",
+    "model": "RockShox 35 TK Air 150mm"
+  },
+  "drivetrain": {
+    "brand": "SRAM",
+    "groupset": "NX Eagle",
+    "speeds": 12,
+    "shifting": "mechanical",
+    "configuration": "1x12"
+  },
+  "brakes": {
+    "type": "hydraulic-disc",
+    "brand": "SRAM",
+    "model": "DB8 4-Piston"
+  },
+  "wheels": {
+    "brand": "Syncros",
+    "model": "MD30 Tubeless Ready",
+    "material": "alloy"
+  },
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Rekon 29x2.6 EXO+",
+    "widthMm": 66,
+    "tubelessReady": true
+  },
+  "testedByTheBikerBlog": false,
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "reviewStatus": "verified",
+  "sourceId": "scott-strike-eride-920-evo-thebiker-br"
+}

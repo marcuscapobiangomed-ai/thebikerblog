@@ -1,0 +1,60 @@
+{
+  "id": "scott-spark-rc-comp-2027-thebiker-br",
+  "type": "bike",
+  "status": "active",
+  "brand": "Scott",
+  "model": "Spark RC Comp 2027",
+  "modelYear": 2027,
+  "market": "BR",
+  "category": "mtb-cross-country",
+  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-comp-2027/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-comp-2027/",
+  "image": "/assets/img/products/comparator/scott-spark-rc-comp-2027.webp",
+  "portfolioStatus": "verified",
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 36990,
+  "frame": {
+    "material": "carbon",
+    "technology": "Spark RC HMF Carbon Gen5",
+    "internalCableRouting": true,
+    "derailleurHanger": "UDH"
+  },
+  "fork": {
+    "material": "alloy",
+    "model": "RockShox SID 3P Air 120mm"
+  },
+  "drivetrain": {
+    "brand": "Shimano",
+    "groupset": "Deore M7200/M6200",
+    "speeds": 12,
+    "shifting": "mechanical",
+    "configuration": "1x12"
+  },
+  "brakes": {
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-MT620 4-Piston"
+  },
+  "wheels": {
+    "brand": "Syncros",
+    "model": "Silverton AL2 29",
+    "material": "alloy"
+  },
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Aspen 29x2.4",
+    "widthMm": 61,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 12.9,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "scott-spark-rc-comp-2027-thebiker-br"
+  },
+  "testedByTheBikerBlog": false,
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "reviewStatus": "verified",
+  "sourceId": "scott-spark-rc-comp-2027-thebiker-br"
+}

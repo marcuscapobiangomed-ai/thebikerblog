@@ -3,8 +3,224 @@
   "generatedAt": "2026-12-28",
   "language": "pt-BR",
   "publisher": "TheBiker Blog",
-  "total": 11,
+  "total": 33,
   "products": [
+    {
+      "id": "oggi-cattura-pro-2025-thebiker-br",
+      "brand": "Oggi",
+      "model": "Cattura Pró 2025",
+      "year": 2025,
+      "category": "mtb-cross-country",
+      "priceLowest": 29999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "S1000 AXS T-Type",
+      "speeds": 12,
+      "shifting": "wireless",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/oggi-cattura-pro-2025.webp",
+      "slug": "oggi/oggi-cattura-pro-2025-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-oggi-cattura-pro-2025/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/oggi/oggi-cattura-pro-2025-thebiker/",
+      "sources": [
+        {
+          "id": "oggi-cattura-pro-2025-thebiker-br-manufacturer",
+          "name": "Oggi Sports — Linha oficial Cattura Pró 2025",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "S1000 AXS T-Type",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "wireless",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 29999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "oggi-cattura-sport-2025-thebiker-br",
+      "brand": "Oggi",
+      "model": "Cattura Sport 2025",
+      "year": 2025,
+      "category": "mtb-cross-country",
+      "priceLowest": 16999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "Deore M6100",
+      "speeds": 12,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/oggi-cattura-sport-2025.webp",
+      "slug": "oggi/oggi-cattura-sport-2025-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-oggi-cattura-sport-2025/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/oggi/oggi-cattura-sport-2025-thebiker/",
+      "sources": [
+        {
+          "id": "oggi-cattura-sport-2025-thebiker-br-manufacturer",
+          "name": "Oggi Sports — Linha oficial Cattura Sport 2025",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Deore M6100",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 16999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "oggi-forza-alvinox-m2s-2027-thebiker-br",
+      "brand": "Oggi",
+      "model": "Forza Avinox Eagle 90 2027",
+      "year": 2027,
+      "category": "e-mtb",
+      "priceLowest": 45999,
+      "weightKg": null,
+      "frameMaterial": "alloy",
+      "groupset": "Eagle 70/90",
+      "speeds": 12,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/oggi-forza-alvinox-m2s-2027.webp",
+      "slug": "oggi/oggi-forza-alvinox-m2s-2027-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-eletrica-oggi-forza-alvinox-m2s-2027/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/oggi/oggi-forza-alvinox-m2s-2027-thebiker/",
+      "sources": [
+        {
+          "id": "oggi-forza-alvinox-m2s-2027-thebiker-br-manufacturer",
+          "name": "Oggi Sports — Linha oficial Forza Avinox Eagle 90 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "alloy",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Eagle 70/90",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 45999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "oggi-hacker-24-thebiker-br",
+      "brand": "Oggi",
+      "model": "Hacker 24",
+      "year": 2025,
+      "category": "mtb-infantil",
+      "priceLowest": 2299,
+      "weightKg": null,
+      "frameMaterial": "alloy",
+      "groupset": "Tourney / Altus",
+      "speeds": 7,
+      "shifting": "mechanical",
+      "brakeType": "mechanical-disc",
+      "image": "/assets/img/products/comparator/oggi-hacker-24.webp",
+      "slug": "oggi/oggi-hacker-24-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-infantil-oggi-hacker-24-azul-e-preto/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/oggi/oggi-hacker-24-thebiker/",
+      "sources": [
+        {
+          "id": "oggi-hacker-24-thebiker-br-manufacturer",
+          "name": "Oggi Sports — Linha oficial Hacker 24",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "alloy",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Tourney / Altus",
+          "unit": null
+        },
+        "speeds": {
+          "value": 7,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "mechanical-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 2299,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
     {
       "id": "scott-addict-30-2026-thebiker-br",
       "brand": "Scott",
@@ -74,7 +290,7 @@
       "brakeType": "hydraulic-disc",
       "image": "/assets/img/products/comparator/scott-addict-50-2026.webp",
       "slug": "scott/scott-addict-50-2026-thebiker",
-      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-50-2026-pre-venda-cumulus-white/",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-50-2026-pre-venda-flame-orange/",
       "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-addict-50-2026-thebiker/",
       "sources": [
         {
@@ -355,6 +571,60 @@
       }
     },
     {
+      "id": "scott-addict-rc-30-di2-2026-thebiker-br",
+      "brand": "Scott",
+      "model": "Addict RC 30 Di2 2027",
+      "year": 2027,
+      "category": "road-race",
+      "priceLowest": 49990,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "105 Di2",
+      "speeds": 12,
+      "shifting": "electronic",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-addict-rc-30-di2-2026.webp",
+      "slug": "scott/scott-addict-rc-30-di2-2026-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-30-di2-black/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-addict-rc-30-di2-2026-thebiker/",
+      "sources": [
+        {
+          "id": "scott-addict-rc-30-di2-2026-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Addict RC 30 Di2 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-road",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "105 Di2",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "electronic",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 49990,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
       "id": "scott-addict-rc-pro-di2-2026-thebiker-br",
       "brand": "Scott",
       "model": "Addict RC Pro Di2",
@@ -409,6 +679,330 @@
           "value": 6.7,
           "unit": "kg"
         }
+      }
+    },
+    {
+      "id": "scott-foil-rc-10-2027-thebiker-br",
+      "brand": "Scott",
+      "model": "Foil RC 10 2027",
+      "year": 2027,
+      "category": "road-race",
+      "priceLowest": 63999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "Ultegra Di2",
+      "speeds": 12,
+      "shifting": "electronic",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-foil-rc-10-2027.webp",
+      "slug": "scott/scott-foil-rc-10-2027-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bike-scott-foil-rc-10-ultegra-di2/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-foil-rc-10-2027-thebiker/",
+      "sources": [
+        {
+          "id": "scott-foil-rc-10-2027-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Foil RC 10 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-road",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Ultegra Di2",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "electronic",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 63999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-foil-rc-20-2027-thebiker-br",
+      "brand": "Scott",
+      "model": "Foil RC 20 2027",
+      "year": 2027,
+      "category": "road-race",
+      "priceLowest": 53999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "105 Di2",
+      "speeds": 12,
+      "shifting": "electronic",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-foil-rc-20-2027.webp",
+      "slug": "scott/scott-foil-rc-20-2027-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-foil-rc-20-2027-pre-venda/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-foil-rc-20-2027-thebiker/",
+      "sources": [
+        {
+          "id": "scott-foil-rc-20-2027-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Foil RC 20 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-road",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "105 Di2",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "electronic",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 53999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-patron-eride-910-2026-thebiker-br",
+      "brand": "Scott",
+      "model": "Patron eRIDE 910",
+      "year": 2026,
+      "category": "e-mtb",
+      "priceLowest": 74999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "S1000 Eagle AXS",
+      "speeds": 12,
+      "shifting": "wireless",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-patron-eride-910-2026.webp",
+      "slug": "scott/scott-patron-eride-910-2026-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-patron-eride-910-cinza/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-patron-eride-910-2026-thebiker/",
+      "sources": [
+        {
+          "id": "scott-patron-eride-910-2026-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Patron eRIDE 910",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "S1000 Eagle AXS",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "wireless",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 74999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-plasma-rc-pro-thebiker-br",
+      "brand": "Scott",
+      "model": "Plasma RC Pro 2027",
+      "year": 2027,
+      "category": "triathlon",
+      "priceLowest": 89999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "Ultegra Di2",
+      "speeds": 12,
+      "shifting": "electronic",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-plasma-rc-pro.webp",
+      "slug": "scott/scott-plasma-rc-pro-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/scott-plasma-rc-pro-bicicleta-triatlo-carbono/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-plasma-rc-pro-thebiker/",
+      "sources": [
+        {
+          "id": "scott-plasma-rc-pro-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Plasma RC Pro 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-road",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Ultegra Di2",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "electronic",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 89999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-scale-20-2027-thebiker-br",
+      "brand": "Scott",
+      "model": "Scale 20 2027",
+      "year": 2027,
+      "category": "mtb-cross-country",
+      "priceLowest": 19999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "Deore M6200",
+      "speeds": 12,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-scale-20-2027.webp",
+      "slug": "scott/scott-scale-20-2027-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-20-2027-black/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-scale-20-2027-thebiker/",
+      "sources": [
+        {
+          "id": "scott-scale-20-2027-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Scale 20 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Deore M6200",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 19999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-scale-60-2027-thebiker-br",
+      "brand": "Scott",
+      "model": "Scale 60 2027",
+      "year": 2027,
+      "category": "mtb-cross-country",
+      "priceLowest": 9999,
+      "weightKg": null,
+      "frameMaterial": "alloy",
+      "groupset": "Deore M6200",
+      "speeds": 12,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-scale-60-2027.webp",
+      "slug": "scott/scott-scale-60-2027-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-60-2027-green/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-scale-60-2027-thebiker/",
+      "sources": [
+        {
+          "id": "scott-scale-60-2027-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Scale 60 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "alloy",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Deore M6200",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 9999,
+          "unit": "BRL"
+        },
+        "weightKg": null
       }
     },
     {
@@ -628,6 +1222,168 @@
       }
     },
     {
+      "id": "scott-scale-965-2025-thebiker-br",
+      "brand": "Scott",
+      "model": "Scale 965",
+      "year": 2025,
+      "category": "mtb-cross-country",
+      "priceLowest": 8997,
+      "weightKg": null,
+      "frameMaterial": "alloy",
+      "groupset": "SLX M7100 / Deore M6100",
+      "speeds": 12,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-scale-965-2025.webp",
+      "slug": "scott/scott-scale-965-2025-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-965/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-scale-965-2025-thebiker/",
+      "sources": [
+        {
+          "id": "scott-scale-965-2025-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Scale 965",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "alloy",
+          "unit": null
+        },
+        "groupset": {
+          "value": "SLX M7100 / Deore M6100",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 8997,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-scale-980-thebiker-br",
+      "brand": "Scott",
+      "model": "Scale 980",
+      "year": 2025,
+      "category": "mtb-cross-country",
+      "priceLowest": 7999,
+      "weightKg": null,
+      "frameMaterial": "alloy",
+      "groupset": "Deore M6100",
+      "speeds": 12,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-scale-980.webp",
+      "slug": "scott/scott-scale-980-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-980-black/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-scale-980-thebiker/",
+      "sources": [
+        {
+          "id": "scott-scale-980-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Scale 980",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "alloy",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Deore M6100",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 7999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-spark-rc-comp-2027-thebiker-br",
+      "brand": "Scott",
+      "model": "Spark RC Comp 2027",
+      "year": 2027,
+      "category": "mtb-cross-country",
+      "priceLowest": 36990,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "Deore M7200/M6200",
+      "speeds": 12,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-spark-rc-comp-2027.webp",
+      "slug": "scott/scott-spark-rc-comp-2027-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-comp-2027/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-comp-2027-thebiker/",
+      "sources": [
+        {
+          "id": "scott-spark-rc-comp-2027-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Spark RC Comp 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Deore M7200/M6200",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 36990,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
       "id": "scott-spark-rc-expert-2027-thebiker-br",
       "brand": "Scott",
       "model": "Spark RC Expert",
@@ -682,6 +1438,168 @@
       }
     },
     {
+      "id": "scott-spark-rc-team-2027-thebiker-br",
+      "brand": "Scott",
+      "model": "Spark RC Team 2027",
+      "year": 2027,
+      "category": "mtb-cross-country",
+      "priceLowest": 45999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "S1000 Eagle AXS",
+      "speeds": 12,
+      "shifting": "wireless",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-spark-rc-team-2027.webp",
+      "slug": "scott/scott-spark-rc-team-2027-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-team-2027/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-team-2027-thebiker/",
+      "sources": [
+        {
+          "id": "scott-spark-rc-team-2027-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Spark RC Team 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "S1000 Eagle AXS",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "wireless",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 45999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-spark-rc-team-issue-2026-thebiker-br",
+      "brand": "Scott",
+      "model": "Spark RC Team Issue 2026",
+      "year": 2026,
+      "category": "mtb-cross-country",
+      "priceLowest": 54997,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "GX Eagle AXS",
+      "speeds": 12,
+      "shifting": "wireless",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-spark-rc-team-issue-2026.webp",
+      "slug": "scott/scott-spark-rc-team-issue-2026-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-team-issue-2026/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-team-issue-2026-thebiker/",
+      "sources": [
+        {
+          "id": "scott-spark-rc-team-issue-2026-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Spark RC Team Issue 2026",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "GX Eagle AXS",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "wireless",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 54997,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-spark-rc-team-issue-2027-thebiker-br",
+      "brand": "Scott",
+      "model": "Spark RC Team Issue 2027",
+      "year": 2027,
+      "category": "mtb-cross-country",
+      "priceLowest": 81999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "GX Eagle AXS Transmission",
+      "speeds": 12,
+      "shifting": "wireless",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-spark-rc-team-issue-2027.webp",
+      "slug": "scott/scott-spark-rc-team-issue-2027-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-team-issue-2027-pre-venda/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-team-issue-2027-thebiker/",
+      "sources": [
+        {
+          "id": "scott-spark-rc-team-issue-2027-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Spark RC Team Issue 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "GX Eagle AXS Transmission",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "wireless",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 81999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
       "id": "scott-spark-rc-world-cup-2027-thebiker-br",
       "brand": "Scott",
       "model": "Spark RC World Cup",
@@ -730,6 +1648,276 @@
         },
         "priceLowestBrl": {
           "value": 89999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-spark-rc-world-cup-2026-thebiker-br",
+      "brand": "Scott",
+      "model": "Spark RC World Cup 2026",
+      "year": 2026,
+      "category": "mtb-cross-country",
+      "priceLowest": 72997,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "X0 Eagle AXS",
+      "speeds": 12,
+      "shifting": "wireless",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-spark-rc-world-cup-2026.webp",
+      "slug": "scott/scott-spark-rc-world-cup-2026-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-world-cup-20261/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-world-cup-2026-thebiker/",
+      "sources": [
+        {
+          "id": "scott-spark-rc-world-cup-2026-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Spark RC World Cup 2026",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "X0 Eagle AXS",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "wireless",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 72997,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-spark-rc-world-cup-evo-2027-thebiker-br",
+      "brand": "Scott",
+      "model": "Spark RC World Cup EVO 2027",
+      "year": 2027,
+      "category": "mtb-cross-country",
+      "priceLowest": 129999,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "XX SL Eagle AXS Transmission",
+      "speeds": 12,
+      "shifting": "wireless",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-spark-rc-world-cup-evo-2027.webp",
+      "slug": "scott/scott-spark-rc-world-cup-evo-2027-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/scott-spark-rc-world-cup-evo/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-world-cup-evo-2027-thebiker/",
+      "sources": [
+        {
+          "id": "scott-spark-rc-world-cup-evo-2027-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Spark RC World Cup EVO 2027",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "XX SL Eagle AXS Transmission",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "wireless",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 129999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-speedster-gravel-30-thebiker-br",
+      "brand": "Scott",
+      "model": "Speedster Gravel 30",
+      "year": 2025,
+      "category": "gravel",
+      "priceLowest": 15999,
+      "weightKg": null,
+      "frameMaterial": "alloy",
+      "groupset": "GRX",
+      "speeds": 10,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-speedster-gravel-30.webp",
+      "slug": "scott/scott-speedster-gravel-30-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-speedster-gravel-30/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-speedster-gravel-30-thebiker/",
+      "sources": [
+        {
+          "id": "scott-speedster-gravel-30-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Speedster Gravel 30",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-gravel",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "alloy",
+          "unit": null
+        },
+        "groupset": {
+          "value": "GRX",
+          "unit": null
+        },
+        "speeds": {
+          "value": 10,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 15999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "scott-strike-eride-920-evo-thebiker-br",
+      "brand": "Scott",
+      "model": "Strike eRIDE 920 Evo",
+      "year": 2025,
+      "category": "e-mtb",
+      "priceLowest": 39999,
+      "weightKg": null,
+      "frameMaterial": "alloy",
+      "groupset": "NX Eagle",
+      "speeds": 12,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/scott-strike-eride-920-evo.webp",
+      "slug": "scott/scott-strike-eride-920-evo-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-strike-eride-920-evo/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-strike-eride-920-evo-thebiker/",
+      "sources": [
+        {
+          "id": "scott-strike-eride-920-evo-thebiker-br-manufacturer",
+          "name": "Scott Sports — Linha oficial Strike eRIDE 920 Evo",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "alloy",
+          "unit": null
+        },
+        "groupset": {
+          "value": "NX Eagle",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 39999,
+          "unit": "BRL"
+        },
+        "weightKg": null
+      }
+    },
+    {
+      "id": "tsw-e-quest-carbon-thebiker-br",
+      "brand": "TSW",
+      "model": "E-Quest Carbon 2024",
+      "year": 2024,
+      "category": "e-mtb",
+      "priceLowest": 29990,
+      "weightKg": null,
+      "frameMaterial": "carbon",
+      "groupset": "Deore",
+      "speeds": 12,
+      "shifting": "mechanical",
+      "brakeType": "hydraulic-disc",
+      "image": "/assets/img/products/comparator/tsw-e-quest-carbon.webp",
+      "slug": "tsw/tsw-e-quest-carbon-thebiker",
+      "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-eletrica-tsw-e-quest-carbon/",
+      "pageUrl": "https://blog.thebiker.com.br/bikes/tsw/tsw-e-quest-carbon-thebiker/",
+      "sources": [
+        {
+          "id": "tsw-e-quest-carbon-thebiker-br-manufacturer",
+          "name": "TSW Sports — Linha oficial E-Quest Carbon 2024",
+          "type": "manufacturer",
+          "url": "https://www.scott-sports.com/br/pt/products/bike-bikes-mountain-xc",
+          "accessedAt": "2026-12-28"
+        }
+      ],
+      "confirmedFacts": {
+        "frameMaterial": {
+          "value": "carbon",
+          "unit": null
+        },
+        "groupset": {
+          "value": "Deore",
+          "unit": null
+        },
+        "speeds": {
+          "value": 12,
+          "unit": "velocidades"
+        },
+        "shifting": {
+          "value": "mechanical",
+          "unit": null
+        },
+        "brakeType": {
+          "value": "hydraulic-disc",
+          "unit": null
+        },
+        "priceLowestBrl": {
+          "value": 29990,
           "unit": "BRL"
         },
         "weightKg": null

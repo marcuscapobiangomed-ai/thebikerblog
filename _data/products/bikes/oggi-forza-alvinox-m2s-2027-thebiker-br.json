@@ -1,0 +1,59 @@
+{
+  "id": "oggi-forza-alvinox-m2s-2027-thebiker-br",
+  "type": "bike",
+  "status": "active",
+  "brand": "Oggi",
+  "model": "Forza Avinox Eagle 90 2027",
+  "modelYear": 2027,
+  "market": "BR",
+  "category": "e-mtb",
+  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-eletrica-oggi-forza-alvinox-m2s-2027/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-eletrica-oggi-forza-alvinox-m2s-2027/",
+  "image": "/assets/img/products/comparator/oggi-forza-alvinox-m2s-2027.webp",
+  "portfolioStatus": "verified",
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 45999,
+  "frame": {
+    "material": "alloy",
+    "technology": "Alloy Full Suspension 160mm",
+    "internalCableRouting": true
+  },
+  "fork": {
+    "material": "alloy",
+    "model": "RockShox Lyrik Select 160mm"
+  },
+  "drivetrain": {
+    "brand": "SRAM",
+    "groupset": "Eagle 70/90",
+    "speeds": 12,
+    "shifting": "mechanical",
+    "configuration": "1x12"
+  },
+  "brakes": {
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "Deore M6200 4-Piston"
+  },
+  "wheels": {
+    "brand": "Alexrims",
+    "model": "EMC30 / Shimano TC500-TC600",
+    "material": "alloy"
+  },
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Assegai 29x2.50 / Minion DHR II 29x2.40 DH",
+    "widthMm": 63,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 25.7,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "oggi-forza-alvinox-m2s-2027-thebiker-br"
+  },
+  "testedByTheBikerBlog": false,
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "reviewStatus": "verified",
+  "sourceId": "oggi-forza-alvinox-m2s-2027-thebiker-br"
+}

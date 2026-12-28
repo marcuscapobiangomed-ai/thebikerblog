@@ -1,0 +1,54 @@
+{
+  "id": "scott-spark-rc-team-issue-2027-thebiker-br",
+  "type": "bike",
+  "status": "active",
+  "brand": "Scott",
+  "model": "Spark RC Team Issue 2027",
+  "modelYear": 2027,
+  "market": "BR",
+  "category": "mtb-cross-country",
+  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-team-issue-2027-pre-venda/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-team-issue-2027-pre-venda/",
+  "image": "/assets/img/products/comparator/scott-spark-rc-team-issue-2027.webp",
+  "portfolioStatus": "verified",
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 81999,
+  "frame": {
+    "material": "carbon",
+    "technology": "Spark RC HMF Carbon Gen5",
+    "internalCableRouting": true,
+    "derailleurHanger": "UDH"
+  },
+  "fork": {
+    "material": "alloy",
+    "model": "RockShox SID Ultimate Flight Attendant 120mm"
+  },
+  "drivetrain": {
+    "brand": "SRAM",
+    "groupset": "GX Eagle AXS Transmission",
+    "speeds": 12,
+    "shifting": "wireless",
+    "configuration": "1x12"
+  },
+  "brakes": {
+    "type": "hydraulic-disc",
+    "brand": "SRAM",
+    "model": "Motive Bronze 4-Piston"
+  },
+  "wheels": {
+    "brand": "Syncros",
+    "model": "Silverton CF2 Carbon 30mm",
+    "material": "carbon"
+  },
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Aspen EXO 29x2.4",
+    "widthMm": 61,
+    "tubelessReady": true
+  },
+  "testedByTheBikerBlog": false,
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "reviewStatus": "verified",
+  "sourceId": "scott-spark-rc-team-issue-2027-thebiker-br"
+}

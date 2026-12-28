@@ -3,38 +3,51 @@
   "type": "bike",
   "status": "active",
   "brand": "TSW",
-  "model": "E-Quest Carbon",
-  "modelYear": 2025,
+  "model": "E-Quest Carbon 2024",
+  "modelYear": 2024,
   "market": "BR",
   "category": "e-mtb",
   "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-eletrica-tsw-e-quest-carbon/",
   "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-eletrica-tsw-e-quest-carbon/",
   "image": "/assets/img/products/comparator/tsw-e-quest-carbon.webp",
   "portfolioStatus": "verified",
-  "portfolioVerifiedAt": "2026-09-01",
-  "theBikerPrice": 35999,
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 29990,
   "frame": {
-    "material": "carbon"
+    "material": "carbon",
+    "technology": "Carbon Toray T700/T800/T1000",
+    "internalCableRouting": true,
+    "derailleurHanger": "UDH"
   },
   "fork": {
-    "material": "não informado"
+    "material": "alloy",
+    "model": "RockShox 35 Silver TK 160mm"
   },
   "drivetrain": {
-    "brand": "não informado",
-    "groupset": "não informado",
-    "speeds": null,
-    "shifting": "não informado"
+    "brand": "Shimano",
+    "groupset": "Deore",
+    "speeds": 12,
+    "shifting": "mechanical",
+    "configuration": "1x12"
   },
   "brakes": {
-    "type": "não informado"
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-MT401B"
   },
   "wheels": {
-    "material": "não informado"
+    "brand": "WTB",
+    "model": "Boost 29 Tubeless Ready",
+    "material": "alloy"
   },
-  "tires": {},
+  "tires": {
+    "brand": "Vittoria",
+    "model": "E-Mazza 29",
+    "tubelessReady": true
+  },
   "testedByTheBikerBlog": false,
-  "createdAt": "2026-08-05",
-  "updatedAt": "2026-09-01",
+  "createdAt": "2026-09-01",
+  "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-tsw-e-quest-carbon"
+  "sourceId": "tsw-e-quest-carbon-thebiker-br"
 }

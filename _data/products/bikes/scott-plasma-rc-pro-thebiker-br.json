@@ -3,38 +3,57 @@
   "type": "bike",
   "status": "active",
   "brand": "Scott",
-  "model": "Plasma RC Pro",
-  "modelYear": 2025,
+  "model": "Plasma RC Pro 2027",
+  "modelYear": 2027,
   "market": "BR",
   "category": "triathlon",
-  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-plasma-rc-pro/",
-  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-plasma-rc-pro/",
+  "officialUrl": "https://thebikershop.com.br/produtos/scott-plasma-rc-pro-bicicleta-triatlo-carbono/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/scott-plasma-rc-pro-bicicleta-triatlo-carbono/",
   "image": "/assets/img/products/comparator/scott-plasma-rc-pro.webp",
   "portfolioStatus": "verified",
-  "portfolioVerifiedAt": "2026-09-01",
-  "theBikerPrice": 99999,
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 89999,
   "frame": {
-    "material": "não informado"
+    "material": "carbon",
+    "technology": "Plasma 6 HMX",
+    "internalCableRouting": true
   },
   "fork": {
-    "material": "não informado"
+    "material": "carbon",
+    "model": "Plasma 6 HMX Syncros Integrated"
   },
   "drivetrain": {
-    "brand": "não informado",
+    "brand": "Shimano",
     "groupset": "Ultegra Di2",
-    "speeds": null,
-    "shifting": "wireless"
+    "speeds": 12,
+    "shifting": "electronic",
+    "configuration": "2x12"
   },
   "brakes": {
-    "type": "hydraulic-disc"
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-R9180"
   },
   "wheels": {
-    "material": "não informado"
+    "brand": "DT Swiss",
+    "model": "ARC 1400 Dicut 65mm",
+    "material": "carbon"
   },
-  "tires": {},
+  "tires": {
+    "brand": "Schwalbe",
+    "model": "PRO ONE Aero TLR 700x28C",
+    "widthMm": 28,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 9.9,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "scott-plasma-rc-pro-thebiker-br"
+  },
   "testedByTheBikerBlog": false,
-  "createdAt": "2026-08-05",
-  "updatedAt": "2026-09-01",
+  "createdAt": "2026-09-01",
+  "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-scott-plasma-rc-pro"
+  "sourceId": "scott-plasma-rc-pro-thebiker-br"
 }

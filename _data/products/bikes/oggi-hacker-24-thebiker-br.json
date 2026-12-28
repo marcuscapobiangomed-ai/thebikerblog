@@ -1,0 +1,58 @@
+{
+  "id": "oggi-hacker-24-thebiker-br",
+  "type": "bike",
+  "status": "active",
+  "brand": "Oggi",
+  "model": "Hacker 24",
+  "modelYear": 2025,
+  "market": "BR",
+  "category": "mtb-infantil",
+  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-infantil-oggi-hacker-24-azul-e-preto/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-infantil-oggi-hacker-24-azul-e-preto/",
+  "image": "/assets/img/products/comparator/oggi-hacker-24.webp",
+  "portfolioStatus": "verified",
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 2299,
+  "frame": {
+    "material": "alloy",
+    "technology": "Alumínio 6061 T6 Over Size"
+  },
+  "fork": {
+    "material": "alloy",
+    "model": "Oggi 24\" 50mm"
+  },
+  "drivetrain": {
+    "brand": "Shimano",
+    "groupset": "Tourney / Altus",
+    "speeds": 7,
+    "shifting": "mechanical",
+    "configuration": "3x7"
+  },
+  "brakes": {
+    "type": "mechanical-disc",
+    "brand": "Oggi / Shimano",
+    "model": "Disco mecânico 160mm"
+  },
+  "wheels": {
+    "brand": "Oggi",
+    "model": "Aro Aero Alumínio Parede Dupla 24\"",
+    "material": "alloy"
+  },
+  "tires": {
+    "brand": "Kenda",
+    "model": "MTB 24x2.10",
+    "widthMm": 53,
+    "tubelessReady": false
+  },
+  "declaredWeight": {
+    "valueKg": 12.8,
+    "approximate": true,
+    "size": "24\"",
+    "sourceId": "oggi-hacker-24-thebiker-br"
+  },
+  "testedByTheBikerBlog": false,
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "reviewStatus": "verified",
+  "sourceId": "oggi-hacker-24-thebiker-br"
+}

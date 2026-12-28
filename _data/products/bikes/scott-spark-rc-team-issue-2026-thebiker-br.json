@@ -1,0 +1,60 @@
+{
+  "id": "scott-spark-rc-team-issue-2026-thebiker-br",
+  "type": "bike",
+  "status": "active",
+  "brand": "Scott",
+  "model": "Spark RC Team Issue 2026",
+  "modelYear": 2026,
+  "market": "BR",
+  "category": "mtb-cross-country",
+  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-team-issue-2026/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-spark-rc-team-issue-2026/",
+  "image": "/assets/img/products/comparator/scott-spark-rc-team-issue-2026.webp",
+  "portfolioStatus": "verified",
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 54997,
+  "frame": {
+    "material": "carbon",
+    "technology": "Spark RC Carbon HMF Integrated",
+    "internalCableRouting": true,
+    "derailleurHanger": "UDH"
+  },
+  "fork": {
+    "material": "alloy",
+    "model": "RockShox SID Select 3P Air 120mm"
+  },
+  "drivetrain": {
+    "brand": "SRAM",
+    "groupset": "GX Eagle AXS",
+    "speeds": 12,
+    "shifting": "wireless",
+    "configuration": "1x12"
+  },
+  "brakes": {
+    "type": "hydraulic-disc",
+    "brand": "SRAM",
+    "model": "Motive Bronze 4-Piston"
+  },
+  "wheels": {
+    "brand": "Syncros",
+    "model": "Silverton 1.0-30 CL Carbon",
+    "material": "carbon"
+  },
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Rekon Race 29x2.4",
+    "widthMm": 61,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 11.7,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "scott-spark-rc-team-issue-2026-thebiker-br"
+  },
+  "testedByTheBikerBlog": false,
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "reviewStatus": "verified",
+  "sourceId": "scott-spark-rc-team-issue-2026-thebiker-br"
+}

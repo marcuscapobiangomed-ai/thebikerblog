@@ -11,30 +11,49 @@
   "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-980-black/",
   "image": "/assets/img/products/comparator/scott-scale-980.webp",
   "portfolioStatus": "verified",
-  "portfolioVerifiedAt": "2026-09-01",
+  "portfolioVerifiedAt": "2026-12-28",
   "theBikerPrice": 7999,
   "frame": {
-    "material": "não informado"
+    "material": "alloy",
+    "technology": "Scale Alloy 6061 Custom Butted",
+    "internalCableRouting": true
   },
   "fork": {
-    "material": "não informado"
+    "material": "alloy",
+    "model": "Suntour X1 32 RL-R 100mm"
   },
   "drivetrain": {
-    "brand": "não informado",
-    "groupset": "Shimano Deore",
-    "speeds": null,
-    "shifting": "electronic"
+    "brand": "Shimano",
+    "groupset": "Deore M6100",
+    "speeds": 12,
+    "shifting": "mechanical",
+    "configuration": "1x12"
   },
   "brakes": {
-    "type": "não informado"
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-MT200"
   },
   "wheels": {
-    "material": "não informado"
+    "brand": "Syncros",
+    "model": "X-27 Disc 32H",
+    "material": "alloy"
   },
-  "tires": {},
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Rekon Race 29x2.4",
+    "widthMm": 61,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 14.3,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "scott-scale-980-thebiker-br"
+  },
   "testedByTheBikerBlog": false,
-  "createdAt": "2026-08-05",
-  "updatedAt": "2026-09-01",
+  "createdAt": "2026-09-01",
+  "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-scott-scale-980"
+  "sourceId": "scott-scale-980-thebiker-br"
 }

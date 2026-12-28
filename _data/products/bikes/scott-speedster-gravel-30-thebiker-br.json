@@ -1,0 +1,59 @@
+{
+  "id": "scott-speedster-gravel-30-thebiker-br",
+  "type": "bike",
+  "status": "active",
+  "brand": "Scott",
+  "model": "Speedster Gravel 30",
+  "modelYear": 2025,
+  "market": "BR",
+  "category": "gravel",
+  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-speedster-gravel-30/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-speedster-gravel-30/",
+  "image": "/assets/img/products/comparator/scott-speedster-gravel-30.webp",
+  "portfolioStatus": "verified",
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 15999,
+  "frame": {
+    "material": "alloy",
+    "technology": "D.Butted 6061 Alloy",
+    "internalCableRouting": true
+  },
+  "fork": {
+    "material": "carbon",
+    "model": "Speedster Gravel HMF Disc"
+  },
+  "drivetrain": {
+    "brand": "Shimano",
+    "groupset": "GRX",
+    "speeds": 10,
+    "shifting": "mechanical",
+    "configuration": "2x10"
+  },
+  "brakes": {
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-RX400"
+  },
+  "wheels": {
+    "brand": "Syncros",
+    "model": "Race X25 Disc 28H",
+    "material": "alloy"
+  },
+  "tires": {
+    "brand": "Schwalbe",
+    "model": "G-One Bite 700x45C",
+    "widthMm": 45,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 10.4,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "scott-speedster-gravel-30-thebiker-br"
+  },
+  "testedByTheBikerBlog": false,
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "reviewStatus": "verified",
+  "sourceId": "scott-speedster-gravel-30-thebiker-br"
+}

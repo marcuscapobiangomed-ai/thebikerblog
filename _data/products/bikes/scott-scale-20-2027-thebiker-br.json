@@ -1,0 +1,60 @@
+{
+  "id": "scott-scale-20-2027-thebiker-br",
+  "type": "bike",
+  "status": "active",
+  "brand": "Scott",
+  "model": "Scale 20 2027",
+  "modelYear": 2027,
+  "market": "BR",
+  "category": "mtb-cross-country",
+  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-20-2027-black/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-20-2027-black/",
+  "image": "/assets/img/products/comparator/scott-scale-20-2027.webp",
+  "portfolioStatus": "verified",
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 19999,
+  "frame": {
+    "material": "carbon",
+    "technology": "Scale HMF Carbon",
+    "internalCableRouting": true,
+    "derailleurHanger": "UDH"
+  },
+  "fork": {
+    "material": "alloy",
+    "model": "RockShox Judy Silver TK Solo Air 110mm"
+  },
+  "drivetrain": {
+    "brand": "Shimano",
+    "groupset": "Deore M6200",
+    "speeds": 12,
+    "shifting": "mechanical",
+    "configuration": "1x12"
+  },
+  "brakes": {
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-MT200"
+  },
+  "wheels": {
+    "brand": "Alexrims",
+    "model": "X25 Disc 32H",
+    "material": "alloy"
+  },
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Rekon Race EXO 29x2.4",
+    "widthMm": 61,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 12.6,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "scott-scale-20-2027-thebiker-br"
+  },
+  "testedByTheBikerBlog": false,
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "reviewStatus": "verified",
+  "sourceId": "scott-scale-20-2027-thebiker-br"
+}

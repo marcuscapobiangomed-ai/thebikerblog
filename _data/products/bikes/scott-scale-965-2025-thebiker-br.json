@@ -11,30 +11,43 @@
   "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-scale-965/",
   "image": "/assets/img/products/comparator/scott-scale-965-2025.webp",
   "portfolioStatus": "verified",
-  "portfolioVerifiedAt": "2026-09-01",
-  "theBikerPrice": 9999,
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 8997,
   "frame": {
-    "material": "não informado"
+    "material": "alloy",
+    "technology": "Scale Alloy 6061 Custom Butted",
+    "internalCableRouting": true
   },
   "fork": {
-    "material": "não informado"
+    "material": "alloy",
+    "model": "RockShox Judy Silver TK Solo Air 100mm"
   },
   "drivetrain": {
-    "brand": "não informado",
-    "groupset": "Shimano Deore",
-    "speeds": null,
-    "shifting": "mechanical"
+    "brand": "Shimano",
+    "groupset": "SLX M7100 / Deore M6100",
+    "speeds": 12,
+    "shifting": "mechanical",
+    "configuration": "1x12"
   },
   "brakes": {
-    "type": "não informado"
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-MT201"
   },
   "wheels": {
-    "material": "não informado"
+    "brand": "Syncros",
+    "model": "X-27 32H 27mm",
+    "material": "alloy"
   },
-  "tires": {},
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Rekon Race 29x2.4 60TPI",
+    "widthMm": 61,
+    "tubelessReady": true
+  },
   "testedByTheBikerBlog": false,
-  "createdAt": "2026-08-05",
-  "updatedAt": "2026-09-01",
+  "createdAt": "2026-09-01",
+  "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-scott-scale-965-2025"
+  "sourceId": "scott-scale-965-2025-thebiker-br"
 }

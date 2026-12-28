@@ -3,38 +3,58 @@
   "type": "bike",
   "status": "active",
   "brand": "Oggi",
-  "model": "Cattura Pro",
+  "model": "Cattura Pró 2025",
   "modelYear": 2025,
   "market": "BR",
-  "category": "mtb-trail",
+  "category": "mtb-cross-country",
   "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-oggi-cattura-pro-2025/",
   "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-oggi-cattura-pro-2025/",
   "image": "/assets/img/products/comparator/oggi-cattura-pro-2025.webp",
   "portfolioStatus": "verified",
-  "portfolioVerifiedAt": "2026-09-01",
-  "theBikerPrice": 35999,
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 29999,
   "frame": {
-    "material": "carbon"
+    "material": "carbon",
+    "technology": "Super Light Carbon SRS UDH",
+    "internalCableRouting": true,
+    "derailleurHanger": "UDH"
   },
   "fork": {
-    "material": "não informado"
+    "material": "alloy",
+    "model": "Fox 34 Float Performance SC 120mm"
   },
   "drivetrain": {
-    "brand": "não informado",
-    "groupset": "SRAM Rival",
+    "brand": "SRAM",
+    "groupset": "S1000 AXS T-Type",
     "speeds": 12,
-    "shifting": "wireless"
+    "shifting": "wireless",
+    "configuration": "1x12"
   },
   "brakes": {
-    "type": "não informado"
+    "type": "hydraulic-disc",
+    "brand": "SRAM",
+    "model": "Level TL HS2"
   },
   "wheels": {
-    "material": "não informado"
+    "brand": "DT Swiss / Alexrims",
+    "model": "DT Swiss 350 / EXR25",
+    "material": "alloy"
   },
-  "tires": {},
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Rekon Race 29x2.25",
+    "widthMm": 57,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 12.5,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "oggi-cattura-pro-2025-thebiker-br"
+  },
   "testedByTheBikerBlog": false,
-  "createdAt": "2026-08-05",
-  "updatedAt": "2026-09-01",
+  "createdAt": "2026-09-01",
+  "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-oggi-cattura-pro-2025"
+  "sourceId": "oggi-cattura-pro-2025-thebiker-br"
 }

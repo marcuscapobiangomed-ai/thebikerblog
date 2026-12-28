@@ -3,38 +3,57 @@
   "type": "bike",
   "status": "active",
   "brand": "Scott",
-  "model": "Addict RC 30 Di2",
-  "modelYear": 2026,
+  "model": "Addict RC 30 Di2 2027",
+  "modelYear": 2027,
   "market": "BR",
   "category": "road-race",
-  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-30-di2-2026/",
-  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-30-di2-2026/",
+  "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-30-di2-black/",
+  "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-scott-addict-rc-30-di2-black/",
   "image": "/assets/img/products/comparator/scott-addict-rc-30-di2-2026.webp",
   "portfolioStatus": "verified",
-  "portfolioVerifiedAt": "2026-09-01",
+  "portfolioVerifiedAt": "2026-12-28",
   "theBikerPrice": 49990,
   "frame": {
-    "material": "carbon"
+    "material": "carbon",
+    "technology": "Addict RC HMX",
+    "internalCableRouting": true
   },
   "fork": {
-    "material": "não informado"
+    "material": "carbon",
+    "model": "Addict RC HMX Flatmount Disc"
   },
   "drivetrain": {
-    "brand": "não informado",
+    "brand": "Shimano",
     "groupset": "105 Di2",
-    "speeds": null,
-    "shifting": "wireless"
+    "speeds": 12,
+    "shifting": "electronic",
+    "configuration": "2x12"
   },
   "brakes": {
-    "type": "não informado"
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "BR-R7170"
   },
   "wheels": {
-    "material": "não informado"
+    "brand": "Syncros",
+    "model": "Capital 1.0 40mm",
+    "material": "carbon"
   },
-  "tires": {},
+  "tires": {
+    "brand": "Schwalbe",
+    "model": "ONE TLE Race-Guard 700x30C",
+    "widthMm": 30,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 7.7,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "scott-addict-rc-30-di2-2026-thebiker-br"
+  },
   "testedByTheBikerBlog": false,
-  "createdAt": "2026-08-05",
-  "updatedAt": "2026-09-01",
+  "createdAt": "2026-09-01",
+  "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-scott-addict-rc-30-di2-2026"
+  "sourceId": "scott-addict-rc-30-di2-2026-thebiker-br"
 }

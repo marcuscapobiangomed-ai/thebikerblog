@@ -3,38 +3,58 @@
   "type": "bike",
   "status": "active",
   "brand": "Oggi",
-  "model": "Cattura Sport",
+  "model": "Cattura Sport 2025",
   "modelYear": 2025,
   "market": "BR",
-  "category": "mtb-trail",
+  "category": "mtb-cross-country",
   "officialUrl": "https://thebikershop.com.br/produtos/bicicleta-oggi-cattura-sport-2025/",
   "storeProductUrl": "https://thebikershop.com.br/produtos/bicicleta-oggi-cattura-sport-2025/",
   "image": "/assets/img/products/comparator/oggi-cattura-sport-2025.webp",
   "portfolioStatus": "verified",
-  "portfolioVerifiedAt": "2026-09-01",
-  "theBikerPrice": 18690,
+  "portfolioVerifiedAt": "2026-12-28",
+  "theBikerPrice": 16999,
   "frame": {
-    "material": "carbon"
+    "material": "carbon",
+    "technology": "Carbon UDH BSA 73mm",
+    "internalCableRouting": true,
+    "derailleurHanger": "UDH"
   },
   "fork": {
-    "material": "não informado"
+    "material": "alloy",
+    "model": "Manitou Machete Comp 120mm"
   },
   "drivetrain": {
-    "brand": "não informado",
-    "groupset": "Shimano Deore",
+    "brand": "Shimano",
+    "groupset": "Deore M6100",
     "speeds": 12,
-    "shifting": "wireless"
+    "shifting": "mechanical",
+    "configuration": "1x12"
   },
   "brakes": {
-    "type": "hydraulic-disc"
+    "type": "hydraulic-disc",
+    "brand": "Shimano",
+    "model": "Deore MT410"
   },
   "wheels": {
-    "material": "não informado"
+    "brand": "Shimano / Alexrims",
+    "model": "Deore / Alexrims 25mm",
+    "material": "alloy"
   },
-  "tires": {},
+  "tires": {
+    "brand": "Maxxis",
+    "model": "Rekon Race 29x2.25 TLR",
+    "widthMm": 57,
+    "tubelessReady": true
+  },
+  "declaredWeight": {
+    "valueKg": 12.5,
+    "approximate": true,
+    "size": "não informado",
+    "sourceId": "oggi-cattura-sport-2025-thebiker-br"
+  },
   "testedByTheBikerBlog": false,
-  "createdAt": "2026-08-05",
-  "updatedAt": "2026-09-01",
+  "createdAt": "2026-09-01",
+  "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-oggi-cattura-sport-2025"
+  "sourceId": "oggi-cattura-sport-2025-thebiker-br"
 }
