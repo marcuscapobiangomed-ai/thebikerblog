@@ -58,12 +58,12 @@
         "origin": "pipeline",
         "reviewedContentHash": "sha256:f196be84267f0d7e149cef5e1e0bc5d4d88e3079f9adef947bdb47ae14698dbe",
         "scheduledContentHash": "sha256:f196be84267f0d7e149cef5e1e0bc5d4d88e3079f9adef947bdb47ae14698dbe",
+        "publishedContentHash": "sha256:f196be84267f0d7e149cef5e1e0bc5d4d88e3079f9adef947bdb47ae14698dbe",
         "researchHash": null,
         "sourceHash": null,
         "finalScore": 95,
         "finalBlockers": 0,
-        "issuedAt": "2026-12-26T02:00:00.000Z",
-        "publishedContentHash": "sha256:f196be84267f0d7e149cef5e1e0bc5d4d88e3079f9adef947bdb47ae14698dbe"
+        "issuedAt": "2026-12-26T02:00:00.000Z"
       },
       "visualDecision": {
         "schemaVersion": 1,
@@ -82,7 +82,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-26T13:08:00.124Z"
+        "issuedAt": "2026-12-28T15:57:31.449Z"
       }
     },
     {
@@ -108,15 +108,15 @@
         "mode": "exact-product",
         "productId": "torquimetro-syncros-2-0"
       },
-      "imageAssetIds": [
-        "thebiker-torquimetro-syncros-2-0-af26fd5292"
-      ],
-      "attempts": 1,
       "postPath": "_posts/2026-12-26-revisao-bike-viagens-fim-de-ano.md",
       "imageManifestPath": "assets/img/posts/revisao-bike-viagens-fim-de-ano/image-manifest.json",
       "imageStatus": "approved",
+      "imageAssetIds": [
+        "thebiker-torquimetro-syncros-2-0-af26fd5292"
+      ],
       "imageValidatedAt": "2026-12-26T15:00:00.000Z",
       "publishedAt": "2026-12-26T15:00:00.000Z",
+      "attempts": 1,
       "lastAttemptAt": "2026-12-26T15:00:00.000Z",
       "aiReview": {
         "score": 95,
@@ -136,12 +136,12 @@
         "origin": "pipeline",
         "reviewedContentHash": "sha256:4ae4f8edfac51860d70829e30ae9919d051ca544d35a1f1dd55e2ec0b85c8573",
         "scheduledContentHash": "sha256:4ae4f8edfac51860d70829e30ae9919d051ca544d35a1f1dd55e2ec0b85c8573",
+        "publishedContentHash": "sha256:4ae4f8edfac51860d70829e30ae9919d051ca544d35a1f1dd55e2ec0b85c8573",
         "researchHash": null,
         "sourceHash": null,
         "finalScore": 95,
         "finalBlockers": 0,
-        "issuedAt": "2026-12-26T13:07:40.924Z",
-        "publishedContentHash": "sha256:4ae4f8edfac51860d70829e30ae9919d051ca544d35a1f1dd55e2ec0b85c8573"
+        "issuedAt": "2026-12-26T13:07:40.924Z"
       },
       "visualDecision": {
         "schemaVersion": 1,
@@ -160,7 +160,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-26T13:08:00.243Z"
+        "issuedAt": "2026-12-28T15:57:31.455Z"
       }
     },
     {
@@ -183,17 +183,78 @@
       "day": 4,
       "publishDate": "2026-12-28",
       "id": "pneu-verao-chuva-largura-pressao-tubeless",
-      "title": "Pneu certo para o verão e chuvas: largura, pressão e tubeless",
-      "summary": "Critérios técnicos para escolher largura, pressão de trabalho e montagem com câmara ou tubeless em piso seco e molhado.",
+      "title": "Pneu para verão e chuvas: largura, pressão e tubeless",
+      "summary": "Critérios técnicos para escolher largura, pressão de trabalho e manutenção tubeless em piso seco e molhado durante o verão brasileiro.",
       "category": "componentes",
       "freshness": "evergreen",
-      "status": "planned",
-      "productIds": [],
+      "status": "published",
+      "productIds": [
+        "pneu-pirelli-p-zero-race-tlr-sl-700x28",
+        "2-unidades-pneu-pirelli-p-zero-race-tlr-700x28",
+        "pneu-pirelli-mtb-scorpion-29x2-4-xc-m-prowall",
+        "selante-muc-off-road-e-gravel-puncture-hassle-500ml",
+        "selante-muc-off-mtb-puncture-hassle-1-litro",
+        "muc-off-hey-dipstick-medidor-selante-pneus",
+        "valvula-para-tubeles-muc-off-big-bore-hybrid-black"
+      ],
       "heroImage": {
-        "mode": "conceptual"
+        "mode": "exact-product",
+        "productId": "2-unidades-pneu-pirelli-p-zero-race-tlr-700x28"
       },
-      "imageAssetIds": [],
-      "attempts": 0
+      "postPath": "_posts/2026-12-28-pneu-verao-chuva-largura-pressao-tubeless.md",
+      "imageManifestPath": "assets/img/posts/pneu-verao-chuva-tubeless/image-manifest.json",
+      "imageStatus": "approved",
+      "imageAssetIds": [
+        "thebiker-2-unidades-pneu-pirelli-p-zero-race-tlr-700x28-99f45f9adf"
+      ],
+      "imageValidatedAt": "2026-12-28T15:00:00.000Z",
+      "publishedAt": "2026-12-28T15:00:00.000Z",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T15:00:00.000Z",
+      "aiReview": {
+        "score": 95,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "premiumEditUsed": false,
+        "providers": {
+          "editorialReview": "human-local-review",
+          "gates": "local-evidence-suite"
+        },
+        "generatedAt": "2026-12-28T15:56:55.844Z",
+        "contentHash": "sha256:b44d138f93fc7174e02b0e5f625d03cb651415e59e0a17b7970565ffe82b9fe8"
+      },
+      "editorialReceipt": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-editorial-2026-08-v3",
+        "origin": "pipeline",
+        "reviewedContentHash": "sha256:b44d138f93fc7174e02b0e5f625d03cb651415e59e0a17b7970565ffe82b9fe8",
+        "scheduledContentHash": "sha256:b44d138f93fc7174e02b0e5f625d03cb651415e59e0a17b7970565ffe82b9fe8",
+        "researchHash": null,
+        "sourceHash": null,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "issuedAt": "2026-12-28T15:57:31.286Z",
+        "publishedContentHash": "sha256:b44d138f93fc7174e02b0e5f625d03cb651415e59e0a17b7970565ffe82b9fe8"
+      },
+      "visualDecision": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-visual-autonomy-v1",
+        "inputHash": "sha256:9af2106121c1e12fe0586598cab5fb93259bbd86f74cac089d8f05b8ee1e2405",
+        "mode": "exact-product",
+        "productId": "2-unidades-pneu-pirelli-p-zero-race-tlr-700x28",
+        "score": 100,
+        "hardGates": {
+          "semanticMatch": true,
+          "realAsset": true,
+          "explicitProduct": true,
+          "officialSource": true,
+          "approvedRights": true,
+          "publishableResolution": true,
+          "uniqueAsset": true
+        },
+        "blockers": [],
+        "issuedAt": "2026-12-28T15:57:31.456Z"
+      }
     },
     {
       "day": 5,
