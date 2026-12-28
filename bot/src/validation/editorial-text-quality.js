@@ -61,6 +61,7 @@ const COMMON_UNACCENTED_PT_BR = /\b(?:nao|pagina|titulo|preco|tambem|secao|compa
 
 function readableText(value) {
   return String(value || "")
+    .replace(/\]\([^)]+\)/gu, "]")
     .replace(/https?:\/\/\S+/giu, " ")
     .replace(/<[^>]+>/gu, " ")
     .replace(/`[^`]*`/gu, " ");
