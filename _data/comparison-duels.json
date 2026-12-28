@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-28",
+  "duels": [
+    {
+      "slug": "scott-addict-rc-20-di2-vs-scott-addict-50",
+      "category": "Estrada",
+      "headline": "Scott Addict RC 20 Di2 vs Addict 50",
+      "intent": "Race eletrônico vs endurance mecânico",
+      "bikeIds": [
+        "scott-addict-rc-20-di2-2026-thebiker-br",
+        "scott-addict-50-2026-thebiker-br"
+      ]
+    },
+    {
+      "slug": "scott-foil-rc-10-vs-scott-addict-rc-20-di2",
+      "category": "Estrada Aero vs Race",
+      "headline": "Scott Foil RC 10 vs Addict RC 20 Di2",
+      "intent": "Aero de velocidade plana vs escaladora leve",
+      "bikeIds": [
+        "scott-foil-rc-10-2027-thebiker-br",
+        "scott-addict-rc-20-di2-2026-thebiker-br"
+      ]
+    },
+    {
+      "slug": "scott-addict-rc-30-di2-vs-scott-addict-30",
+      "category": "Estrada",
+      "headline": "Scott Addict RC 30 Di2 vs Addict 30",
+      "intent": "Mesmo grupo 105 Di2 em quadros HMX vs HMF",
+      "bikeIds": [
+        "scott-addict-rc-30-di2-2026-thebiker-br",
+        "scott-addict-30-2026-thebiker-br"
+      ]
+    },
+    {
+      "slug": "scott-addict-gravel-30-vs-scott-speedster-gravel-30",
+      "category": "Gravel",
+      "headline": "Scott Addict Gravel 30 vs Speedster Gravel 30",
+      "intent": "Gravel em carbono vs alumínio com GRX",
+      "bikeIds": [
+        "scott-addict-gravel-30-2026-thebiker-br",
+        "scott-speedster-gravel-30-thebiker-br"
+      ]
+    },
+    {
+      "slug": "scott-scale-910-vs-scott-scale-940",
+      "category": "MTB Hardtail",
+      "headline": "Scott Scale 910 vs Scale 940",
+      "intent": "Hardtail XC carbono vs alumínio",
+      "bikeIds": [
+        "scott-scale-910-2026-thebiker-br",
+        "scott-scale-940-2026-thebiker-br"
+      ]
+    },
+    {
+      "slug": "scott-scale-910-vs-scott-spark-rc-comp",
+      "category": "MTB XC",
+      "headline": "Scott Scale 910 vs Spark RC Comp",
+      "intent": "Hardtail leve vs full suspension XC",
+      "bikeIds": [
+        "scott-scale-910-2026-thebiker-br",
+        "scott-spark-rc-comp-2027-thebiker-br"
+      ]
+    },
+    {
+      "slug": "scott-spark-rc-expert-vs-scott-spark-rc-world-cup",
+      "category": "MTB XC Full",
+      "headline": "Scott Spark RC Expert vs World Cup",
+      "intent": "XT Di2 vs X0 Eagle AXS com powermeter",
+      "bikeIds": [
+        "scott-spark-rc-expert-2027-thebiker-br",
+        "scott-spark-rc-world-cup-2027-thebiker-br"
+      ]
+    },
+    {
+      "slug": "scott-spark-rc-team-issue-vs-scott-spark-rc-world-cup-evo",
+      "category": "MTB XC Full",
+      "headline": "Scott Spark RC Team Issue vs World Cup EVO",
+      "intent": "HMF com GX AXS vs HMX com XX SL",
+      "bikeIds": [
+        "scott-spark-rc-team-issue-2027-thebiker-br",
+        "scott-spark-rc-world-cup-evo-2027-thebiker-br"
+      ]
+    },
+    {
+      "slug": "oggi-cattura-pro-vs-scott-spark-rc-comp",
+      "category": "MTB XC Multi-marca",
+      "headline": "Oggi Cattura Pró vs Scott Spark RC Comp",
+      "intent": "Full carbono nacional AXS vs entrada Spark RC",
+      "bikeIds": [
+        "oggi-cattura-pro-2025-thebiker-br",
+        "scott-spark-rc-comp-2027-thebiker-br"
+      ]
+    },
+    {
+      "slug": "oggi-forza-avinox-vs-tsw-e-quest-carbon",
+      "category": "E-MTB",
+      "headline": "Oggi Forza Avinox vs TSW E-Quest Carbon",
+      "intent": "E-MTB alumínio 160 mm vs carbono Toray",
+      "bikeIds": [
+        "oggi-forza-alvinox-m2s-2027-thebiker-br",
+        "tsw-e-quest-carbon-thebiker-br"
+      ]
+    }
+  ]
+}

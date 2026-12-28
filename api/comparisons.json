@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-28",
+  "language": "pt-BR",
+  "publisher": "TheBiker Blog",
+  "total": 10,
+  "comparisons": [
+    {
+      "slug": "scott-addict-rc-20-di2-vs-scott-addict-50",
+      "url": "https://blog.thebiker.com.br/comparar/scott-addict-rc-20-di2-vs-scott-addict-50/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=scott-addict-rc-20-di2-2026-thebiker-br,scott-addict-50-2026-thebiker-br",
+      "category": "Estrada",
+      "title": "Scott Addict RC 20 Di2 vs Addict 50",
+      "intent": "Race eletrônico vs endurance mecânico",
+      "diffCount": 10,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "scott-addict-rc-20-di2-2026-thebiker-br",
+          "brand": "Scott",
+          "model": "Addict RC 20 Di2",
+          "year": 2026,
+          "priceBrl": 59990,
+          "groupset": "Shimano Ultegra Di2",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-addict-rc-20-di2-2026-thebiker/"
+        },
+        {
+          "id": "scott-addict-50-2026-thebiker-br",
+          "brand": "Scott",
+          "model": "Addict 50",
+          "year": 2026,
+          "priceBrl": 28999,
+          "groupset": "Shimano 105",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-addict-50-2026-thebiker/"
+        }
+      ]
+    },
+    {
+      "slug": "scott-foil-rc-10-vs-scott-addict-rc-20-di2",
+      "url": "https://blog.thebiker.com.br/comparar/scott-foil-rc-10-vs-scott-addict-rc-20-di2/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=scott-foil-rc-10-2027-thebiker-br,scott-addict-rc-20-di2-2026-thebiker-br",
+      "category": "Estrada Aero vs Race",
+      "title": "Scott Foil RC 10 vs Addict RC 20 Di2",
+      "intent": "Aero de velocidade plana vs escaladora leve",
+      "diffCount": 6,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "scott-foil-rc-10-2027-thebiker-br",
+          "brand": "Scott",
+          "model": "Foil RC 10",
+          "year": 2027,
+          "priceBrl": 63999,
+          "groupset": "Shimano Ultegra Di2",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-foil-rc-10-2027-thebiker/"
+        },
+        {
+          "id": "scott-addict-rc-20-di2-2026-thebiker-br",
+          "brand": "Scott",
+          "model": "Addict RC 20 Di2",
+          "year": 2026,
+          "priceBrl": 59990,
+          "groupset": "Shimano Ultegra Di2",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-addict-rc-20-di2-2026-thebiker/"
+        }
+      ]
+    },
+    {
+      "slug": "scott-addict-rc-30-di2-vs-scott-addict-30",
+      "url": "https://blog.thebiker.com.br/comparar/scott-addict-rc-30-di2-vs-scott-addict-30/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=scott-addict-rc-30-di2-2026-thebiker-br,scott-addict-30-2026-thebiker-br",
+      "category": "Estrada",
+      "title": "Scott Addict RC 30 Di2 vs Addict 30",
+      "intent": "Mesmo grupo 105 Di2 em quadros HMX vs HMF",
+      "diffCount": 7,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "scott-addict-rc-30-di2-2026-thebiker-br",
+          "brand": "Scott",
+          "model": "Addict RC 30 Di2",
+          "year": 2027,
+          "priceBrl": 49990,
+          "groupset": "Shimano 105 Di2",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-addict-rc-30-di2-2026-thebiker/"
+        },
+        {
+          "id": "scott-addict-30-2026-thebiker-br",
+          "brand": "Scott",
+          "model": "Addict 30",
+          "year": 2026,
+          "priceBrl": 39897,
+          "groupset": "Shimano 105 Di2",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-addict-30-2026-thebiker/"
+        }
+      ]
+    },
+    {
+      "slug": "scott-addict-gravel-30-vs-scott-speedster-gravel-30",
+      "url": "https://blog.thebiker.com.br/comparar/scott-addict-gravel-30-vs-scott-speedster-gravel-30/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=scott-addict-gravel-30-2026-thebiker-br,scott-speedster-gravel-30-thebiker-br",
+      "category": "Gravel",
+      "title": "Scott Addict Gravel 30 vs Speedster Gravel 30",
+      "intent": "Gravel em carbono vs alumínio com GRX",
+      "diffCount": 10,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "scott-addict-gravel-30-2026-thebiker-br",
+          "brand": "Scott",
+          "model": "Addict Gravel 30",
+          "year": 2026,
+          "priceBrl": 25897,
+          "groupset": "Shimano GRX RX822/RX610",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-addict-gravel-30-2026-thebiker/"
+        },
+        {
+          "id": "scott-speedster-gravel-30-thebiker-br",
+          "brand": "Scott",
+          "model": "Speedster Gravel 30",
+          "year": 2025,
+          "priceBrl": 15999,
+          "groupset": "Shimano GRX",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-speedster-gravel-30-thebiker/"
+        }
+      ]
+    },
+    {
+      "slug": "scott-scale-910-vs-scott-scale-940",
+      "url": "https://blog.thebiker.com.br/comparar/scott-scale-910-vs-scott-scale-940/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=scott-scale-910-2026-thebiker-br,scott-scale-940-2026-thebiker-br",
+      "category": "MTB Hardtail",
+      "title": "Scott Scale 910 vs Scale 940",
+      "intent": "Hardtail XC carbono vs alumínio",
+      "diffCount": 8,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "scott-scale-910-2026-thebiker-br",
+          "brand": "Scott",
+          "model": "Scale 910",
+          "year": 2026,
+          "priceBrl": 23999,
+          "groupset": "SRAM Eagle 70",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-scale-910-2026-thebiker/"
+        },
+        {
+          "id": "scott-scale-940-2026-thebiker-br",
+          "brand": "Scott",
+          "model": "Scale 940",
+          "year": 2026,
+          "priceBrl": 9999,
+          "groupset": "Shimano Deore RD-M6100",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-scale-940-2026-thebiker/"
+        }
+      ]
+    },
+    {
+      "slug": "scott-scale-910-vs-scott-spark-rc-comp",
+      "url": "https://blog.thebiker.com.br/comparar/scott-scale-910-vs-scott-spark-rc-comp/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=scott-scale-910-2026-thebiker-br,scott-spark-rc-comp-2027-thebiker-br",
+      "category": "MTB XC",
+      "title": "Scott Scale 910 vs Spark RC Comp",
+      "intent": "Hardtail leve vs full suspension XC",
+      "diffCount": 8,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "scott-scale-910-2026-thebiker-br",
+          "brand": "Scott",
+          "model": "Scale 910",
+          "year": 2026,
+          "priceBrl": 23999,
+          "groupset": "SRAM Eagle 70",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-scale-910-2026-thebiker/"
+        },
+        {
+          "id": "scott-spark-rc-comp-2027-thebiker-br",
+          "brand": "Scott",
+          "model": "Spark RC Comp",
+          "year": 2027,
+          "priceBrl": 36990,
+          "groupset": "Shimano Deore M7200/M6200",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-comp-2027-thebiker/"
+        }
+      ]
+    },
+    {
+      "slug": "scott-spark-rc-expert-vs-scott-spark-rc-world-cup",
+      "url": "https://blog.thebiker.com.br/comparar/scott-spark-rc-expert-vs-scott-spark-rc-world-cup/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=scott-spark-rc-expert-2027-thebiker-br,scott-spark-rc-world-cup-2027-thebiker-br",
+      "category": "MTB XC Full",
+      "title": "Scott Spark RC Expert vs World Cup",
+      "intent": "XT Di2 vs X0 Eagle AXS com powermeter",
+      "diffCount": 8,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "scott-spark-rc-expert-2027-thebiker-br",
+          "brand": "Scott",
+          "model": "Spark RC Expert",
+          "year": 2027,
+          "priceBrl": 57999,
+          "groupset": "Shimano XT Di2",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-expert-2027-thebiker/"
+        },
+        {
+          "id": "scott-spark-rc-world-cup-2027-thebiker-br",
+          "brand": "Scott",
+          "model": "Spark RC World Cup",
+          "year": 2027,
+          "priceBrl": 89999,
+          "groupset": "SRAM X0 Eagle AXS Transmission (c/ Spindle Powermeter 34T, XS-1295 10-52T)",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-world-cup-2027-thebiker/"
+        }
+      ]
+    },
+    {
+      "slug": "scott-spark-rc-team-issue-vs-scott-spark-rc-world-cup-evo",
+      "url": "https://blog.thebiker.com.br/comparar/scott-spark-rc-team-issue-vs-scott-spark-rc-world-cup-evo/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=scott-spark-rc-team-issue-2027-thebiker-br,scott-spark-rc-world-cup-evo-2027-thebiker-br",
+      "category": "MTB XC Full",
+      "title": "Scott Spark RC Team Issue vs World Cup EVO",
+      "intent": "HMF com GX AXS vs HMX com XX SL",
+      "diffCount": 7,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "scott-spark-rc-team-issue-2027-thebiker-br",
+          "brand": "Scott",
+          "model": "Spark RC Team Issue",
+          "year": 2027,
+          "priceBrl": 81999,
+          "groupset": "SRAM GX Eagle AXS Transmission",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-team-issue-2027-thebiker/"
+        },
+        {
+          "id": "scott-spark-rc-world-cup-evo-2027-thebiker-br",
+          "brand": "Scott",
+          "model": "Spark RC World Cup EVO",
+          "year": 2027,
+          "priceBrl": 129999,
+          "groupset": "SRAM XX SL Eagle AXS Transmission",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-world-cup-evo-2027-thebiker/"
+        }
+      ]
+    },
+    {
+      "slug": "oggi-cattura-pro-vs-scott-spark-rc-comp",
+      "url": "https://blog.thebiker.com.br/comparar/oggi-cattura-pro-vs-scott-spark-rc-comp/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=oggi-cattura-pro-2025-thebiker-br,scott-spark-rc-comp-2027-thebiker-br",
+      "category": "MTB XC Multi-marca",
+      "title": "Oggi Cattura Pró vs Scott Spark RC Comp",
+      "intent": "Full carbono nacional AXS vs entrada Spark RC",
+      "diffCount": 9,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "oggi-cattura-pro-2025-thebiker-br",
+          "brand": "Oggi",
+          "model": "Cattura Pró",
+          "year": 2025,
+          "priceBrl": 29999,
+          "groupset": "SRAM S1000 AXS T-Type",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/oggi/oggi-cattura-pro-2025-thebiker/"
+        },
+        {
+          "id": "scott-spark-rc-comp-2027-thebiker-br",
+          "brand": "Scott",
+          "model": "Spark RC Comp",
+          "year": 2027,
+          "priceBrl": 36990,
+          "groupset": "Shimano Deore M7200/M6200",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/scott/scott-spark-rc-comp-2027-thebiker/"
+        }
+      ]
+    },
+    {
+      "slug": "oggi-forza-avinox-vs-tsw-e-quest-carbon",
+      "url": "https://blog.thebiker.com.br/comparar/oggi-forza-avinox-vs-tsw-e-quest-carbon/",
+      "interactiveUrl": "https://blog.thebiker.com.br/comparar/?bikes=oggi-forza-alvinox-m2s-2027-thebiker-br,tsw-e-quest-carbon-thebiker-br",
+      "category": "E-MTB",
+      "title": "Oggi Forza Avinox vs TSW E-Quest Carbon",
+      "intent": "E-MTB alumínio 160 mm vs carbono Toray",
+      "diffCount": 9,
+      "criteriaCount": 14,
+      "verifiedAt": "2026-12-28",
+      "bikes": [
+        {
+          "id": "oggi-forza-alvinox-m2s-2027-thebiker-br",
+          "brand": "Oggi",
+          "model": "Forza Avinox Eagle 90",
+          "year": 2027,
+          "priceBrl": 45999,
+          "groupset": "SRAM Eagle 70/90",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/oggi/oggi-forza-alvinox-m2s-2027-thebiker/"
+        },
+        {
+          "id": "tsw-e-quest-carbon-thebiker-br",
+          "brand": "TSW",
+          "model": "E-Quest Carbon",
+          "year": 2024,
+          "priceBrl": 29990,
+          "groupset": "Shimano Deore",
+          "pageUrl": "https://blog.thebiker.com.br/bikes/tsw/tsw-e-quest-carbon-thebiker/"
+        }
+      ]
+    }
+  ]
+}

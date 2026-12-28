@@ -54,6 +54,22 @@ layout: default
         {% endif %}
 
         {% include product-specs.html product_id=product_id %}
+        {% if product_record.storeProductUrl %}
+        <div class="product-store-cta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--bg-card,#f7f7f5);border:1px solid var(--border-card,#e2e2dc);border-radius:var(--radius-lg,10px);padding:16px 18px;margin:20px 0;">
+          <div>
+            {% if product_record.theBikerPrice %}
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted,#555);">Preço observado na loja oficial</div>
+            <div style="font-size:1.35rem;font-weight:700;color:var(--text,#111);">R$ {{ product_record.theBikerPrice | number_with_delimiter: ".", "," }}</div>
+            {% else %}
+            <div style="font-size:0.88rem;font-weight:600;color:var(--text,#111);">Confira estoque e condições na TheBiker Shop</div>
+            {% endif %}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="{{ product_record.storeProductUrl }}?utm_source=thebikerblog&amp;utm_medium=blog&amp;utm_campaign=bike-{{ product_id }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent,#c80000);color:#ffffff;padding:10px 18px;border-radius:var(--radius,6px);text-decoration:none;font-weight:600;font-size:0.86rem;">Ver na TheBiker Shop →</a>
+            <a href="{{ site.baseurl }}/comparar/?bikes={{ product_id }}" style="display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--accent-dark,#990000);border:1px solid var(--accent-dark,#990000);padding:10px 16px;border-radius:var(--radius,6px);text-decoration:none;font-weight:600;font-size:0.86rem;">Comparar este modelo →</a>
+          </div>
+        </div>
+        {% endif %}
         {% include affiliate-links.html product_id=product_id %}
         {% include product-prices.html product_id=product_id %}
 
@@ -104,7 +120,10 @@ layout: default
           <ul class="product-alternatives">
             {% for bike in catalog %}
               {% if bike.id != product_id and bike.category == page.category and shown_alternatives < 5 %}
-              <li><a href="{{ site.baseurl }}/bikes/{{ bike.slug }}/">{{ bike.brand }} {{ bike.model }}</a></li>
+              <li class="product-alt-item">
+                <a href="{{ site.baseurl }}/bikes/{{ bike.slug }}/">{{ bike.brand }} {{ bike.model }}</a>
+                <a class="product-alt-compare" href="{{ site.baseurl }}/comparar/?bikes={{ product_id }},{{ bike.id }}" aria-label="Comparar {{ page.brand }} {{ page.model }} com {{ bike.brand }} {{ bike.model }}">Comparar →</a>
+              </li>
               {% assign shown_alternatives = shown_alternatives | plus: 1 %}
               {% endif %}
             {% endfor %}

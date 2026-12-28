@@ -37,6 +37,8 @@
     "validate:ai-build": "node scripts/validate-built-ai-discovery.mjs",
     "sync:product-pages": "node scripts/sync-product-pages.js",
     "check:product-pages": "node scripts/sync-product-pages.js --check",
+    "sync:comparisons": "node scripts/sync-comparison-pages.mjs",
+    "check:comparisons": "node scripts/sync-comparison-pages.mjs --check",
     "catalog:public": "node scripts/build-public-catalog.js",
     "catalog:revalidate": "node scripts/revalidate-thebiker-catalog.js",
     "prepare:derived": "npm run catalog:public && npm run build:machine-readable && npm run build:editorial-calendar",

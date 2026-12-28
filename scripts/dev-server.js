@@ -16,8 +16,8 @@ const port = Number(valueAfter("--port", process.env.PORT || "4173"));
 
 const read = (relativePath) => fs.readFileSync(path.join(projectRoot, relativePath), "utf8");
 const parseDocument = (source) => {
-  const match = source.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
-  return match ? { data: yaml.load(match[1]) || {}, body: match[2] } : { data: {}, body: source };
+  const match = source.match(/^---\s*\n(?:([\s\S]*?)\n)?---\s*\n?([\s\S]*)$/);
+  return match ? { data: (match[1] ? yaml.load(match[1]) : {}) || {}, body: match[2] } : { data: {}, body: source };
 };
 const slugFromFilename = (filename) => filename.replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/\.md$/, "");
 const posts = fs.readdirSync(path.join(projectRoot, "_posts"), { withFileTypes: true })
@@ -45,6 +45,9 @@ const readJsonIfExists = (relativePath, fallback) => {
 const data = {
   "race-events": readJsonIfExists(path.join("_data", "race-events.json"), []),
   "countries-pt": readJsonIfExists(path.join("_data", "countries-pt.json"), {}),
+  "catalog-public": readJsonIfExists(path.join("_data", "catalog-public.json"), { bikes: [] }),
+  "comparison-duels": readJsonIfExists(path.join("_data", "comparison-duels.json"), { duels: [] }),
+  affiliates: { "affiliates-config": readJsonIfExists(path.join("_data", "affiliates", "affiliates-config.json"), { commerceEnabled: false, partners: [] }) },
   carousels
 };
 const site = { ...config, baseurl: "", posts, data, time: new Date() };
@@ -182,6 +185,7 @@ async function renderPage(relativePath, url) {
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
@@ -190,14 +194,34 @@ const mimeTypes = {
 };
 
 const homeHtml = await renderHome();
+const compararHtml = await renderPage("comparar.html", "/comparar/");
+const catalogJs = await engine.parseAndRender(parseDocument(read("assets/js/catalog.js")).body, context);
 const pageRoutes = new Map([
   ["/calculadoras/", await renderPage("calculadoras.html", "/calculadoras/")],
   ["/calculadoras/tamanho-road-bike/", await renderPage("calculadora-tamanho.html", "/calculadoras/tamanho-road-bike/")],
   ["/calculadoras/relacao-marchas/", await renderPage("calculadora-marchas.html", "/calculadoras/relacao-marchas/")],
+  ["/comparar/", compararHtml],
+  ["/comparar", compararHtml],
 ]);
+const compararDir = path.join(projectRoot, "comparar");
+if (fs.existsSync(compararDir)) {
+  for (const entry of fs.readdirSync(compararDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const rel = path.join("comparar", entry.name, "index.html");
+    if (!fs.existsSync(path.join(projectRoot, rel))) continue;
+    const html = await renderPage(rel, `/comparar/${entry.name}/`);
+    pageRoutes.set(`/comparar/${entry.name}/`, html);
+    pageRoutes.set(`/comparar/${entry.name}`, html);
+  }
+}
 const postByUrl = new Map(posts.map((p) => [p.url, p]));
 const server = http.createServer(async (request, response) => {
   const requestPath = decodeURIComponent(new URL(request.url, `http://${request.headers.host}`).pathname);
+  if (requestPath === "/assets/js/catalog.js") {
+    response.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
+    response.end(catalogJs);
+    return;
+  }
   if (requestPath === "/" || requestPath === "/index.html") {
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     response.end(homeHtml);

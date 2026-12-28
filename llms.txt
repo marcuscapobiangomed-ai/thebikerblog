@@ -15,6 +15,7 @@ Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
 Feed: {{ site.url }}{{ site.baseurl }}/feed.xml
 Versão expandida para LLMs: {{ site.url }}{{ site.baseurl }}/llms-full.txt
 Catálogo verificável: {{ site.url }}{{ site.baseurl }}/api/products.json
+Comparativos estruturados: {{ site.url }}{{ site.baseurl }}/api/comparisons.json
 Índice editorial estruturado: {{ site.url }}{{ site.baseurl }}/api/content-index.json
 Compromissos públicos de qualidade: {{ site.url }}{{ site.baseurl }}/api/editorial-policy.json
 Sobre a equipe: {{ site.url }}{{ site.baseurl }}/sobre/
@@ -28,7 +29,7 @@ Sobre a equipe: {{ site.url }}{{ site.baseurl }}/sobre/
 - [Calculadora de Tamanho de Road Bike]({{ site.url }}{{ site.baseurl }}/calculadoras/tamanho-road-bike/): Estimativa de quadro por altura, cavalo, flexibilidade e tabela de Stack/Reach.
 - [Calculadora de Relação de Marchas]({{ site.url }}{{ site.baseurl }}/calculadoras/relacao-marchas/): Cálculo de desenvolvimento, velocidade por cadência e recomendações para subidas do RJ e Brasil.
 - [Calculadora de Pressão de Pneus]({{ site.url }}{{ site.baseurl }}/calculadoras/pressao-pneus/): Pressão estimada de dianteira e traseira em PSI e bar por peso, largura, terreno e tubeless.
-- [Comparador de Bicicletas]({{ site.url }}{{ site.baseurl }}/comparar/): Comparação lado a lado de geometria, peso e grupos de bikes verificadas.
+- [Comparador de Bicicletas]({{ site.url }}{{ site.baseurl }}/comparar/): Comparação lado a lado em 14 critérios técnicos (quadro, garfo, rodas, pneus, grupo, relação, freios, peso e preço) com 10 duelos técnicos estáticos indexáveis.
 - [Catálogo de Produtos Verificados]({{ site.url }}{{ site.baseurl }}/bikes/): Fichas técnicas documentais de bikes de estrada e MTB no Brasil.
 - [Artigos por Categoria]({{ site.url }}{{ site.baseurl }}/categorias/): Índice completo de guias técnicos, reviews e comparativos.
 

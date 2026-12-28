@@ -6,23 +6,37 @@
   const CATEGORY_LABELS = {
     'road-endurance': 'Estrada endurance',
     'road-race': 'Estrada performance',
+    'road-aero': 'Estrada aero',
     'mtb-cross-country': 'MTB cross-country',
     'mtb-trail': 'MTB trail',
+    'mtb-infantil': 'MTB infantil',
     'e-mtb': 'E-MTB',
     gravel: 'Gravel',
     triathlon: 'Triathlon'
   }
   const GROUP_META = {
-    conjunto: {
+    quadro: {
       index: '01',
-      label: 'Conjunto',
-      hint: 'Categoria, quadro, grupo, transmissão e freios'
+      label: 'Quadro & Rodagem',
+      hint: 'Categoria, material, tecnologia, garfo/suspensão, rodas e pneus'
+    },
+    transmissao: {
+      index: '02',
+      label: 'Transmissão & Freios',
+      hint: 'Grupo (nível 1–5), velocidades, relação e sistema de frenagem'
     },
     numeros: {
-      index: '02',
+      index: '03',
       label: 'Números',
-      hint: 'Peso declarado e preço observado'
+      hint: 'Peso declarado e preço observado no Brasil'
     }
+  }
+  const TIER_LABELS = {
+    1: 'Entrada',
+    2: 'Esportivo',
+    3: 'Performance',
+    4: 'Competição',
+    5: 'WorldTour / WC'
   }
 
   document.addEventListener('DOMContentLoaded', async function() {
@@ -44,6 +58,7 @@
     const headerEl = document.getElementById('comparison-header')
     const bodyEl = document.getElementById('comparison-body')
     const scorecardEl = document.getElementById('comparison-scorecard')
+    const takeawaysEl = document.getElementById('comparison-takeaways')
     const staleNoteEl = document.getElementById('comparison-stale-note')
     const conclusionEl = document.getElementById('comparison-veredict')
     const errorEl = document.getElementById('comparator-error')
@@ -61,26 +76,42 @@
     const commandCountEl = document.getElementById('command-count')
     const commandLeds = commandEl ? Array.prototype.slice.call(commandEl.querySelectorAll('.command-led')) : []
     const shareBtnEl = document.getElementById('share-comparison-button')
+    const xrayBtnEl = document.getElementById('open-xray-button')
     const diffToggleEl = document.getElementById('toggle-diff-only')
     const stickyBarEl = document.getElementById('comparison-sticky-bar')
     const intentBarEl = document.getElementById('comparison-intent-bar')
     const zoomDialogEl = document.getElementById('bike-zoom-dialog')
     const tableEl = document.querySelector('.comparison-table')
     const SHARE_COVER_IMAGE = '/assets/img/brand/story-aero-bike-1200x675.webp'
+
     const SPEC_GLOSSARY = [
-      { test: /105 di2/i, title: 'Shimano 105 Di2', text: 'Grupo eletrônico de 12v com trocas precisas e sem cabo mecânico; excelente entrada no universo eletrônico.', href: '/2026/12/shimano-105-di2-vs-105-mecanico-12v/', linkLabel: '105 Di2 vs 105 Mecânico' },
+      { test: /dura-ace di2/i, title: 'Shimano Dura-Ace Di2', text: 'Topo de linha de estrada da Shimano em peso e rigidez, padrão das equipes profissionais no WorldTour.', href: '/2026/07/shimano-105-vs-ultegra/', linkLabel: 'Hierarquia Shimano' },
       { test: /ultegra di2/i, title: 'Shimano Ultegra Di2', text: 'Mais leve que o 105 Di2, com resposta mais rápida e ergonomia voltada a performance e provas longas.', href: '/2026/07/shimano-105-vs-ultegra/', linkLabel: '105 vs Ultegra' },
-      { test: /dura-ace di2/i, title: 'Shimano Dura-Ace Di2', text: 'Topo de linha da Shimano em peso e rigidez, padrão das equipes profissionais no WorldTour.', href: '/2026/07/shimano-105-vs-ultegra/', linkLabel: 'Entender hierarquia Shimano' },
+      { test: /105 di2/i, title: 'Shimano 105 Di2', text: 'Grupo eletrônico de 12v com trocas precisas e sem cabo mecânico; referência de entrada no eletrônico.', href: '/2026/12/shimano-105-di2-vs-105-mecanico-12v/', linkLabel: '105 Di2 vs 105 Mecânico' },
+      { test: /xt di2/i, title: 'Shimano XT Di2', text: 'Transmissão eletrônica de MTB da Shimano voltada à precisão sob carga em trilhas técnicas e provas XC.', href: '/categorias/', linkLabel: 'Ver guias técnicos' },
+      { test: /slx/i, title: 'Shimano SLX', text: 'Linha intermediária de MTB que entrega durabilidade e ergonomia próxima do XT com custo menor.', href: '/categorias/', linkLabel: 'Ver guias técnicos' },
+      { test: /deore/i, title: 'Shimano Deore', text: 'Referência de confiabilidade e custo-benefício no MTB moderno, com ampla oferta de peças de reposição.', href: '/categorias/', linkLabel: 'Ver guias técnicos' },
       { test: /grx/i, title: 'Shimano GRX', text: 'Grupo dedicado a gravel, com relações mais leves para subidas soltas e ergonomia pensada para controle fora do asfalto.', href: '/2026/12/scott-addict-30-vs-addict-50-vs-gravel-30-2026/', linkLabel: 'Addict vs Addict Gravel' },
-      { test: /^carbono$/i, title: 'Quadro de carbono', text: 'Menor peso estrutural e melhor absorção de vibrações; nas linhas Scott, as camadas HMF e HMX mudam rigidez e massa.', href: '/2026/08/hmf-hmx-carbono-scott/', linkLabel: 'Carbono HMF vs HMX' },
-      { test: /^alumínio$/i, title: 'Quadro de alumínio', text: 'Ótimo custo-benefício, manutenção simples e maior resistência a impactos pontuais no uso diário ou trilhas.', href: '/2026/07/quadro-de-carbono-vs-aluminio-em-bikes-de-estrada/', linkLabel: 'Carbono vs Alumínio' },
+      { test: /t-type|transmission/i, title: 'SRAM T-Type Transmission', text: 'Arquitetura sem gancheira tradicional (montagem direta UDH) que permite trocas precisas sob força máxima de pedalada.', href: '/categorias/', linkLabel: 'Ver guias técnicos' },
+      { test: /\baxs\b/i, title: 'SRAM AXS', text: 'Ecossistema eletrônico sem fio da SRAM para MTB e estrada, com configuração e diagnóstico via aplicativo.', href: '/categorias/', linkLabel: 'Ver guias técnicos' },
+      { test: /\budh\b/i, title: 'Padrão UDH', text: 'Gancheira universal de câmbio (Universal Derailleur Hanger) que facilita reposição e habilita grupos direct-mount T-Type.', href: '/categorias/', linkLabel: 'Ver guias técnicos' },
+      { test: /tubeless/i, title: 'Tubeless Ready', text: 'Aro e pneu preparados para rodar sem câmara com selante, reduzindo furos por beliscão e permitindo menor pressão.', href: '/calculadoras/pressao-pneus/', linkLabel: 'Calcular pressão ideal' },
+      { test: /\bhmx\b/i, title: 'Carbono HMX', text: 'Fibra de módulo mais alto usada nas linhas de topo da Scott, reduzindo peso e elevando rigidez frente ao HMF.', href: '/2026/08/hmf-hmx-carbono-scott/', linkLabel: 'Carbono HMF vs HMX' },
+      { test: /\bhmf\b/i, title: 'Carbono HMF', text: 'Camada de carbono da Scott com equilíbrio entre leveza, rigidez e absorção de vibração para uso amplo.', href: '/2026/08/hmf-hmx-carbono-scott/', linkLabel: 'Carbono HMF vs HMX' },
+      { test: /avinox/i, title: 'Sistema Avinox', text: 'Conjunto motor/bateria de alta entrega de torque para E-MTB, focado em subidas técnicas e autonomia em trilha.', href: '/categorias/', linkLabel: 'Ver guias técnicos' },
+      { test: /^carbono$/i, title: 'Quadro de carbono', text: 'Menor peso estrutural e melhor absorção de vibrações; a construção das camadas define rigidez e massa.', href: '/2026/07/quadro-de-carbono-vs-aluminio-em-bikes-de-estrada/', linkLabel: 'Carbono vs Alumínio' },
+      { test: /^alumínio$/i, title: 'Quadro de alumínio', text: 'Custo acessível, manutenção simples e maior tolerância a impactos pontuais no uso diário ou trilhas.', href: '/2026/07/quadro-de-carbono-vs-aluminio-em-bikes-de-estrada/', linkLabel: 'Carbono vs Alumínio' },
       { test: /disco hidráulico/i, title: 'Freio a disco hidráulico', text: 'Frenagem consistente em chuva e descidas longas, com modulação superior e menor esforço nos dedos.', href: '/2026/08/alinhamento-pinca-rotores/', linkLabel: 'Alinhamento de pinça e rotores' },
-      { test: /mtb cross-country/i, title: 'MTB Cross-Country (XC)', text: 'Geometria voltada à eficiência de subida e velocidade em trilhas rápidas; pode ser hardtail (Scale) ou full (Spark).', href: '/2026/12/scott-scale-910-vs-spark-rc-expert-2027-hardtail-ou-full/', linkLabel: 'Scale vs Spark: hardtail ou full' }
+      { test: /mtb cross-country/i, title: 'MTB Cross-Country (XC)', text: 'Geometria voltada à eficiência de subida e velocidade em trilhas rápidas; pode ser hardtail (Scale) ou full (Spark/Cattura).', href: '/2026/12/scott-scale-910-vs-spark-rc-expert-2027-hardtail-ou-full/', linkLabel: 'Hardtail ou full?' }
     ]
+
     const PRESET_DUELS = [
       { label: 'Addict RC 20 Di2 vs Addict 50', ids: ['scott-addict-rc-20-di2-2026-thebiker-br', 'scott-addict-50-2026-thebiker-br'] },
-      { label: 'Scale 910 vs Scale 940', ids: ['scott-scale-910-2026-thebiker-br', 'scott-scale-940-2026-thebiker-br'] },
-      { label: 'Spark RC Expert vs World Cup', ids: ['scott-spark-rc-expert-2027-thebiker-br', 'scott-spark-rc-world-cup-2027-thebiker-br'] }
+      { label: 'Foil RC 10 vs Addict RC 20 Di2', ids: ['scott-foil-rc-10-2027-thebiker-br', 'scott-addict-rc-20-di2-2026-thebiker-br'] },
+      { label: 'Scale 910 vs Spark RC Comp', ids: ['scott-scale-910-2026-thebiker-br', 'scott-spark-rc-comp-2027-thebiker-br'] },
+      { label: 'Oggi Cattura Pró vs Spark RC Comp', ids: ['oggi-cattura-pro-2025-thebiker-br', 'scott-spark-rc-comp-2027-thebiker-br'] },
+      { label: 'Addict Gravel 30 vs Speedster Gravel 30', ids: ['scott-addict-gravel-30-2026-thebiker-br', 'scott-speedster-gravel-30-thebiker-br'] },
+      { label: 'Oggi Forza Avinox vs TSW E-Quest', ids: ['oggi-forza-alvinox-m2s-2027-thebiker-br', 'tsw-e-quest-carbon-thebiker-br'] }
     ]
 
     let catalog
@@ -96,6 +127,7 @@
     let tableInView = false
     let stickyObservers = []
     let tipCounter = 0
+    let activeZoomCleanup = null
 
     try {
       catalog = await TheBikerBlog.utils.loadCatalog()
@@ -109,12 +141,28 @@
 
     const bikes = catalog.bikes.slice().sort((a, b) => `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`, 'pt-BR'))
 
+    function prefersReducedMotion() {
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    }
+
+    function withViewTransition(fn) {
+      if (typeof document.startViewTransition === 'function' && !prefersReducedMotion()) {
+        try {
+          const transition = document.startViewTransition(fn)
+          if (transition && transition.ready && typeof transition.ready.catch === 'function') transition.ready.catch(() => {})
+          if (transition && transition.finished && typeof transition.finished.catch === 'function') transition.finished.catch(() => {})
+          return
+        } catch (error) {}
+      }
+      fn()
+    }
+
     function escapeHtml(value) {
       return String(value == null ? '' : value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char])
     }
 
     function imageUrl(bike) {
-      if (!bike.image) return ''
+      if (!bike || !bike.image) return ''
       return bike.image.startsWith('http') ? bike.image : `${BASE}${bike.image}`
     }
 
@@ -150,6 +198,11 @@
       }
     }
 
+    function bikePageUrl(bike) {
+      if (!bike || !bike.slug) return ''
+      return `${BASE}/bikes/${bike.slug}/`
+    }
+
     function bikeAlt(bike) {
       return `Bicicleta ${bike.brand} ${displayModel(bike)} ${bike.year} — ${categoryLabel(bike.category)}, vista lateral`
     }
@@ -175,9 +228,11 @@
       return value == null ? 'Preço não informado' : `R$ ${value.toLocaleString('pt-BR')}`
     }
 
-    function formatWeight(kg) {
+    function formatWeight(kg, approximate = false) {
       const value = numericValue(kg)
-      return value == null ? 'Não informado' : `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg`
+      if (value == null) return 'Não informado'
+      const formatted = `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg`
+      return approximate ? `~${formatted} (aprox.)` : formatted
     }
 
     function formatDateNumeric(date) {
@@ -196,7 +251,7 @@
       const normalized = String(value).toLowerCase()
       return normalized.includes('não confirmado') || normalized.includes('não informado') || normalized.includes('pendente')
         ? 'Não informado'
-        : value
+        : String(value)
     }
 
     function translateValue(value, translations) {
@@ -206,11 +261,60 @@
     }
 
     function frameLabel(value) {
-      return translateValue(value, { carbon: 'Carbono', aluminum: 'Alumínio', aluminium: 'Alumínio' })
+      return translateValue(value, { carbon: 'Carbono', aluminum: 'Alumínio', aluminium: 'Alumínio', alloy: 'Alumínio' })
+    }
+
+    function wheelMaterialLabel(value) {
+      const raw = String(value || '').toLowerCase()
+      if (!raw) return ''
+      if (raw.includes('carbon')) return 'Carbono'
+      if (raw.includes('alloy') || raw.includes('alum')) return 'Alumínio'
+      return ''
     }
 
     function shiftingLabel(value) {
       return translateValue(value, { mechanical: 'Mecânica', electronic: 'Eletrônica', wireless: 'Eletrônica sem fio' })
+    }
+
+    function formatGroupset(bike) {
+      const grp = confirmedText(bike && bike.groupset)
+      if (grp === 'Não informado') return grp
+      const brand = confirmedText(bike && bike.drivetrainBrand)
+      if (brand !== 'Não informado' && !grp.toLowerCase().includes(brand.toLowerCase())) {
+        return `${brand} ${grp}`
+      }
+      return grp
+    }
+
+    function groupsetTier(groupset) {
+      const text = String(groupset || '').toLowerCase()
+      if (!text || isMissingValue(text)) return null
+      if (/dura-ace|\bxx\s*sl\b|\bxx1?\b/i.test(text)) return 5
+      if (/ultegra di2|105 di2|\bxt di2\b|\bx0\b|\bgx.*axs\b|s1000\s*axs|\bforce axs\b|\bred axs\b/i.test(text)) return 4
+      if (/\b105\b|\bgrx\b|\bslx\b|eagle\s*90|rival/i.test(text)) return 3
+      if (/deore|\bnx\b|eagle\s*70|tiagra|sora|claris|cues/i.test(text)) return 2
+      if (/tourney|altus|acera|alivio/i.test(text)) return 1
+      return null
+    }
+
+    function formatGearing(bike) {
+      const rings = Array.isArray(bike && bike.chainrings) ? bike.chainrings.filter(n => Number.isFinite(Number(n)) && Number(n) > 0) : []
+      const cas = bike && bike.cassette
+      const small = cas && Number(cas.smallest)
+      const large = cas && Number(cas.largest)
+      if (!rings.length || !small || !large) return 'Não informado'
+      const minRing = Math.min.apply(null, rings)
+      const easiest = (minRing / large).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      return `${rings.join('/')} × ${small}-${large} (mín. ${easiest})`
+    }
+
+    function formatTires(bike) {
+      const model = confirmedText(bike && bike.tiresModel)
+      if (model === 'Não informado') return model
+      const parts = [model]
+      if (numericValue(bike.tireWidthMm)) parts.push(`${bike.tireWidthMm} mm`)
+      if (bike.tubelessReady === true) parts.push('Tubeless Ready')
+      return parts.join(' · ')
     }
 
     function isMissingValue(value) {
@@ -304,7 +408,7 @@
     function filteredBikes() {
       const term = searchEl.value.trim().toLocaleLowerCase('pt-BR')
       return bikes.filter(bike => {
-        const matchesTerm = !term || `${bike.brand} ${bike.model}`.toLocaleLowerCase('pt-BR').includes(term)
+        const matchesTerm = !term || `${bike.brand} ${bike.model} ${bike.groupset || ''}`.toLocaleLowerCase('pt-BR').includes(term)
         return matchesTerm && (!brandEl.value || bike.brand === brandEl.value) && (!categoryEl.value || bike.category === categoryEl.value) && (!yearEl.value || String(bike.year) === yearEl.value)
       })
     }
@@ -360,7 +464,7 @@
           duel.ids.forEach((id, index) => { selectedIds[index] = id })
           activeSlot = 2
           renderAll()
-          buildComparison()
+          withViewTransition(() => buildComparison())
         })
       })
     }
@@ -455,6 +559,7 @@
       mobileSelectedEl.innerHTML = selected.map(bike => `<img src="${escapeHtml(imageUrl(bike))}" alt="" width="42" height="42" loading="lazy">`).join('')
 
       if (staleNoteEl) staleNoteEl.hidden = !stale || resultsEl.hidden
+      if (xrayBtnEl) xrayBtnEl.hidden = !freshResults
       if (shareBtnEl) {
         shareBtnEl.disabled = !freshResults
         shareBtnEl.title = freshResults
@@ -466,13 +571,19 @@
     }
 
     const LABELS = {
-      category: { group: 'conjunto', icon: 'bi-signpost-split', label: 'Categoria', fn: bike => categoryLabel(bike.category) },
-      frameMaterial: { group: 'conjunto', icon: 'bi-hexagon', label: 'Material do quadro', fn: bike => frameLabel(bike.frameMaterial) },
-      groupset: { group: 'conjunto', icon: 'bi-gear-wide-connected', label: 'Grupo', fn: bike => confirmedText(bike.groupset) },
-      speeds: { group: 'conjunto', icon: 'bi-sliders', label: 'Velocidades', fn: bike => bike.speeds ? `${bike.speeds}v` : 'Não informado' },
-      shifting: { group: 'conjunto', icon: 'bi-lightning-charge', label: 'Transmissão', fn: bike => shiftingLabel(bike.shifting) },
-      brakeType: { group: 'conjunto', icon: 'bi-record-circle', label: 'Freios', fn: bike => translateValue(bike.brakeType, { 'hydraulic-disc': 'Disco hidráulico', 'mechanical-disc': 'Disco mecânico', rim: 'Aro' }) },
-      weightKg: { group: 'numeros', icon: 'bi-speedometer2', label: 'Peso declarado', fn: bike => formatWeight(bike.weightKg), numeric: bike => numericValue(bike.weightKg), kind: 'weight' },
+      category: { group: 'quadro', icon: 'bi-signpost-split', label: 'Categoria', fn: bike => categoryLabel(bike.category) },
+      frameMaterial: { group: 'quadro', icon: 'bi-hexagon', label: 'Material do quadro', fn: bike => frameLabel(bike.frameMaterial) },
+      frameTechnology: { group: 'quadro', icon: 'bi-layers', label: 'Tecnologia do quadro', fn: bike => confirmedText(bike.frameTechnology) },
+      forkModel: { group: 'quadro', icon: 'bi-diagram-2', label: 'Garfo / Suspensão', fn: bike => confirmedText(bike.forkModel) },
+      wheelsModel: { group: 'quadro', icon: 'bi-vinyl', label: 'Rodas', fn: bike => confirmedText(bike.wheelsModel) },
+      tiresModel: { group: 'quadro', icon: 'bi-circle', label: 'Pneus', fn: bike => formatTires(bike), calcLink: { href: '/calculadoras/pressao-pneus/', label: 'Calcular pressão →' } },
+      groupset: { group: 'transmissao', icon: 'bi-gear-wide-connected', label: 'Grupo', fn: bike => formatGroupset(bike) },
+      speeds: { group: 'transmissao', icon: 'bi-sliders', label: 'Velocidades', fn: bike => bike.speeds ? `${bike.speeds}v` : 'Não informado' },
+      shifting: { group: 'transmissao', icon: 'bi-lightning-charge', label: 'Transmissão', fn: bike => shiftingLabel(bike.shifting) },
+      gearing: { group: 'transmissao', icon: 'bi-speedometer', label: 'Relação', fn: bike => formatGearing(bike), calcLink: { href: '/calculadoras/relacao-marchas/', label: 'Simular marchas →' } },
+      brakeType: { group: 'transmissao', icon: 'bi-record-circle', label: 'Tipo de freio', fn: bike => translateValue(bike.brakeType, { 'hydraulic-disc': 'Disco hidráulico', 'mechanical-disc': 'Disco mecânico', rim: 'Aro' }) },
+      brakeModel: { group: 'transmissao', icon: 'bi-disc', label: 'Modelo de freio', fn: bike => confirmedText(bike.brakeModel) },
+      weightKg: { group: 'numeros', icon: 'bi-speedometer2', label: 'Peso declarado', fn: bike => formatWeight(bike.weightKg, bike.weightApproximate), numeric: bike => numericValue(bike.weightKg), kind: 'weight' },
       price: { group: 'numeros', icon: 'bi-tag', label: 'Preço observado', fn: bike => formatPrice(bike.priceLowest), numeric: bike => numericValue(bike.priceLowest), kind: 'price' }
     }
     const CRITERIA = Object.keys(LABELS).map(key => Object.assign({ key }, LABELS[key]))
@@ -534,6 +645,94 @@
       return { entries, min: entries[0] }
     }
 
+    function renderSpecTier(groupset) {
+      const tier = groupsetTier(groupset)
+      if (!tier) return ''
+      const segs = [1, 2, 3, 4, 5].map(level => `<i class="spec-tier-seg${level <= tier ? ' is-filled' : ''}" aria-hidden="true"></i>`).join('')
+      return `<span class="spec-tier spec-tier--${tier}" aria-label="Nível do grupo ${tier} de 5 (${TIER_LABELS[tier]})"><span class="spec-tier-bar">${segs}</span><span class="spec-tier-label">${tier}/5 · ${TIER_LABELS[tier]}</span></span>`
+    }
+
+    function buildTakeaways(selected) {
+      const prices = selected.map(b => numericValue(b.priceLowest))
+      const validPrices = prices.filter(v => v != null)
+      const minPrice = validPrices.length >= 2 ? Math.min.apply(null, validPrices) : null
+      const maxPrice = validPrices.length >= 2 ? Math.max.apply(null, validPrices) : null
+
+      const weights = selected.map(b => numericValue(b.weightKg))
+      const validWeights = weights.filter(v => v != null)
+      const minWeight = validWeights.length >= 2 ? Math.min.apply(null, validWeights) : null
+
+      const tiers = selected.map(b => groupsetTier(b.groupset))
+      const validTiers = tiers.filter(v => v != null)
+      const maxTier = validTiers.length >= 2 ? Math.max.apply(null, validTiers) : null
+      const minTier = validTiers.length >= 2 ? Math.min.apply(null, validTiers) : null
+
+      const cats = [...new Set(selected.map(b => b.category))]
+      const diffCats = cats.length > 1
+      const anyCarbonFrame = selected.some(b => String(b.frameMaterial || '').toLowerCase() === 'carbon')
+      const anyAlloyFrame = selected.some(b => /alum|alloy/i.test(String(b.frameMaterial || '')))
+      const anyCarbonWheel = selected.some(b => wheelMaterialLabel(b.wheelsMaterial) === 'Carbono')
+      const anyAlloyWheel = selected.some(b => wheelMaterialLabel(b.wheelsMaterial) !== 'Carbono')
+      const anyElec = selected.some(b => b.shifting === 'electronic' || b.shifting === 'wireless')
+      const anyMech = selected.some(b => b.shifting === 'mechanical')
+
+      const cards = selected.map((bike, idx) => {
+        const bullets = []
+        const price = prices[idx]
+        if (minPrice != null && maxPrice != null && minPrice !== maxPrice && price === minPrice) {
+          bullets.push(`Menor preço observado: R$ ${(maxPrice - minPrice).toLocaleString('pt-BR')} abaixo da mais cara da seleção.`)
+        }
+        const tier = tiers[idx]
+        if (maxTier != null && minTier != null && maxTier !== minTier && tier === maxTier) {
+          bullets.push(`Conjunto de transmissão mais alto (${formatGroupset(bike)}, nível ${tier}/5).`)
+        }
+        if (anyElec && anyMech && (bike.shifting === 'electronic' || bike.shifting === 'wireless')) {
+          bullets.push(bike.shifting === 'wireless' ? 'Transmissão eletrônica sem fio.' : 'Transmissão eletrônica.')
+        }
+        if (anyElec && anyMech && bike.shifting === 'mechanical') {
+          bullets.push('Transmissão mecânica: manutenção sem recarga de bateria.')
+        }
+        if (anyCarbonWheel && anyAlloyWheel && wheelMaterialLabel(bike.wheelsMaterial) === 'Carbono') {
+          bullets.push(`Rodas de carbono de fábrica (${confirmedText(bike.wheelsModel)}).`)
+        }
+        if (anyCarbonFrame && anyAlloyFrame && String(bike.frameMaterial || '').toLowerCase() === 'carbon') {
+          bullets.push(`Quadro de carbono (${confirmedText(bike.frameTechnology)}).`)
+        }
+        if (anyCarbonFrame && anyAlloyFrame && /alum|alloy/i.test(String(bike.frameMaterial || ''))) {
+          bullets.push(`Quadro em alumínio (${confirmedText(bike.frameTechnology)}), foco em custo-benefício e robustez diária.`)
+        }
+        if (minWeight != null && weights[idx] === minWeight && new Set(validWeights).size > 1) {
+          bullets.push(`Menor peso declarado da comparação: ${formatWeight(minWeight)}.`)
+        }
+        if (diffCats) {
+          bullets.push(`Proposta específica de ${categoryLabel(bike.category)}.`)
+        }
+        if (!bullets.length) {
+          bullets.push(`Configuração verificada: ${formatGroupset(bike)} e quadro em ${frameLabel(bike.frameMaterial).toLowerCase()}.`)
+        }
+        return `<article class="takeaway-card">
+          <div class="takeaway-head">
+            <span>${escapeHtml(bike.brand)}</span>
+            <h3>${escapeHtml(displayModel(bike))}</h3>
+          </div>
+          <ul>${bullets.slice(0, 4).map(item => `<li><i class="bi bi-check2" aria-hidden="true"></i><span>${escapeHtml(item)}</span></li>`).join('')}</ul>
+        </article>`
+      }).join('')
+
+      const catNotice = diffCats
+        ? `<p class="takeaways-notice"><i class="bi bi-info-circle" aria-hidden="true"></i> Esta seleção cruza categorias distintas (${cats.map(categoryLabel).join(' × ')}). Avalie preço e grupo junto com a proposta de uso de cada bike.</p>`
+        : ''
+
+      return `<div class="takeaways-header">
+        <div>
+          <span class="comparator-kicker">Síntese objetiva</span>
+          <h3>Quando escolher cada modelo</h3>
+        </div>
+      </div>
+      ${catNotice}
+      <div class="takeaways-grid takeaway-cols-${selected.length}">${cards}</div>`
+    }
+
     function buildScorecard(selected, rows) {
       const diffCount = rows.filter(row => row.different).length
       const sameCount = rows.length - diffCount
@@ -549,11 +748,11 @@
           priceDetail = `Todos os modelos em ${formatPrice(price.min.price)}`
         } else {
           priceValue = `R$ ${price.delta.toLocaleString('pt-BR')}`
-          priceDetail = `${price.min.bike.model}: ${formatPrice(price.min.price)} → ${price.max.bike.model}: ${formatPrice(price.max.price)}`
+          priceDetail = `${displayModel(price.min.bike)}: ${formatPrice(price.min.price)} → ${displayModel(price.max.bike)}: ${formatPrice(price.max.price)}`
         }
       } else if (price.entries.length === 1) {
         priceValue = formatPrice(price.min.price)
-        priceDetail = `Só ${price.min.bike.model} tem preço confirmado`
+        priceDetail = `Só ${displayModel(price.min.bike)} tem preço confirmado`
       }
 
       let shiftingValue = 'Não informado'
@@ -570,19 +769,15 @@
       if (weight.min) {
         thirdKpi = {
           label: 'Menor peso declarado',
-          value: formatWeight(weight.min.weight),
+          value: formatWeight(weight.min.weight, weight.min.bike?.weightApproximate),
           detail: `Declarado por ${weight.min.bike.brand} ${displayModel(weight.min.bike)}`
         }
       } else {
-        const groups = selected.map(bike => confirmedText(bike.groupset))
+        const groups = selected.map(bike => formatGroupset(bike))
         const knownGroups = groups.filter(value => value !== 'Não informado')
         const uniqueGroups = [...new Set(knownGroups)]
         if (uniqueGroups.length === 1 && knownGroups.length === selected.length) {
-          thirdKpi = {
-            label: 'Grupo',
-            value: uniqueGroups[0],
-            detail: 'Mesmo grupo nas bikes selecionadas'
-          }
+          thirdKpi = { label: 'Grupo', value: uniqueGroups[0], detail: 'Mesmo grupo nas bikes selecionadas' }
         } else if (uniqueGroups.length > 1) {
           thirdKpi = {
             label: 'Grupo',
@@ -673,23 +868,33 @@
           reason: `Destaque para ${elec.map(i => displayModel(selected[i])).join(' e ')} — únicas da seleção com transmissão eletrônica confirmada.`
         })
       }
+      const carbonWheels = selected.map((bike, index) => wheelMaterialLabel(bike.wheelsMaterial) === 'Carbono' ? index : -1).filter(i => i >= 0)
+      if (carbonWheels.length > 0 && carbonWheels.length < selected.length) {
+        intents.push({
+          id: 'wheels',
+          icon: 'bi-vinyl',
+          label: 'Rodas de carbono',
+          indexes: carbonWheels,
+          reason: `${carbonWheels.map(i => displayModel(selected[i])).join(' e ')} já saem de fábrica com rodas de carbono.`
+        })
+      }
       const raceScore = selected.map((bike, index) => {
-        const catRace = bike.category === 'road-race' || bike.category === 'triathlon'
+        const catRace = bike.category === 'road-race' || bike.category === 'road-aero' || bike.category === 'triathlon'
         const elecFlag = bike.shifting === 'electronic' || bike.shifting === 'wireless'
         const carbonFlag = String(bike.frameMaterial || '').toLowerCase() === 'carbon'
-        const score = (catRace ? 2 : 0) + (elecFlag ? 2 : 0) + (carbonFlag ? 1 : 0)
+        const tierScore = groupsetTier(bike.groupset) || 0
+        const score = (catRace ? 2 : 0) + (elecFlag ? 2 : 0) + (carbonFlag ? 1 : 0) + (tierScore >= 4 ? 1 : 0)
         return { index, score, bike }
       })
       const maxScore = Math.max.apply(null, raceScore.map(e => e.score))
       const raceWinners = raceScore.filter(e => e.score === maxScore).map(e => e.index)
       if (maxScore >= 2 && raceWinners.length < selected.length) {
-        const w = selected[raceWinners[0]]
         intents.push({
           id: 'race',
           icon: 'bi-speedometer2',
           label: 'Foco performance',
           indexes: raceWinners,
-          reason: `Combinação mais voltada à competição nos dados confirmados: ${raceWinners.map(i => `${displayModel(selected[i])} (${categoryLabel(selected[i].category)}, ${shiftingLabel(selected[i].shifting)})`).join(' · ')}.`
+          reason: `Conjunto mais voltado à competição nos dados confirmados: ${raceWinners.map(i => `${displayModel(selected[i])} (${categoryLabel(selected[i].category)}, ${shiftingLabel(selected[i].shifting)})`).join(' · ')}.`
         })
       }
       return intents
@@ -741,51 +946,235 @@
       })
     }
 
-    function openZoomDialog(bike) {
-      if (!zoomDialogEl || !bike) return
-      const url = buildStoreUrl(bike)
-      const specs = [
-        ['Categoria', categoryLabel(bike.category)],
-        ['Quadro', frameLabel(bike.frameMaterial)],
-        ['Grupo', confirmedText(bike.groupset)],
-        ['Transmissão', shiftingLabel(bike.shifting)],
-        ['Freios', translateValue(bike.brakeType, { 'hydraulic-disc': 'Disco hidráulico', 'mechanical-disc': 'Disco mecânico', rim: 'Aro' })],
-        ['Preço observado', formatPrice(bike.priceLowest)]
-      ]
-      zoomDialogEl.innerHTML = `<div class="zoom-dialog-inner">
-        <button type="button" class="zoom-dialog-close" data-zoom-close aria-label="Fechar visualização"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-        <div class="zoom-dialog-stage" data-zoom-stage>
-          <img src="${escapeHtml(imageUrl(bike))}" alt="${escapeHtml(bikeAlt(bike))}" width="960" height="600">
-        </div>
-        <div class="zoom-dialog-info">
-          <div class="zoom-dialog-head">
-            <span>${escapeHtml(bike.brand)} · ${escapeHtml(bike.year)}</span>
-            <h2 id="zoom-dialog-title">${escapeHtml(displayModel(bike))}</h2>
-          </div>
-          <dl class="zoom-dialog-specs">
-            ${specs.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join('')}
-          </dl>
-          ${url ? `<a class="store-cta-link store-cta-link--lg" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(bike.id)}">Ver na TheBiker Shop <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : ''}
-        </div>
-      </div>`
-      const stage = zoomDialogEl.querySelector('[data-zoom-stage]')
-      const img = stage && stage.querySelector('img')
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (stage && img && !reduced) {
-        stage.addEventListener('pointermove', ev => {
-          const rect = stage.getBoundingClientRect()
-          const px = (ev.clientX - rect.left) / rect.width - 0.5
-          const py = (ev.clientY - rect.top) / rect.height - 0.5
-          img.style.transform = `translate3d(${(-px * 18).toFixed(1)}px, ${(-py * 10).toFixed(1)}px, 0) scale(1.06)`
-        })
-        stage.addEventListener('pointerleave', () => {
-          img.style.transform = ''
-        })
+    function teardownZoomLoop() {
+      if (typeof activeZoomCleanup === 'function') {
+        activeZoomCleanup()
+        activeZoomCleanup = null
       }
-      const closeBtn = zoomDialogEl.querySelector('[data-zoom-close]')
-      if (closeBtn) closeBtn.addEventListener('click', () => zoomDialogEl.close())
-      if (typeof zoomDialogEl.showModal === 'function') zoomDialogEl.showModal()
-      else zoomDialogEl.setAttribute('open', '')
+    }
+
+    function openShowroomDialog(initialBike, initialMode) {
+      if (!zoomDialogEl) return
+      const compared = (hasComparison() ? lastComparedIds.map(bikeById).filter(Boolean) : selectedIds.map(bikeById).filter(Boolean))
+      const bike = initialBike || compared[0]
+      if (!bike) return
+      const canXray = compared.length >= 2
+      let mode = (initialMode === 'xray' && canXray) ? 'xray' : (initialMode === 'loupe' ? 'loupe' : '3d')
+      let pairA = Math.max(0, compared.findIndex(b => b.id === bike.id))
+      let pairB = pairA === 0 ? 1 : 0
+      let xrayOpacity = 50
+      const reduced = prefersReducedMotion()
+      const coarse = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+
+      function renderDialog() {
+        teardownZoomLoop()
+        const activeBike = compared[pairA] || bike
+        const secondBike = compared[pairB] || compared[1] || activeBike
+        const url = buildStoreUrl(activeBike)
+        const fUrl = bikePageUrl(activeBike)
+        const specs = [
+          ['Categoria', categoryLabel(activeBike.category)],
+          ['Quadro', `${frameLabel(activeBike.frameMaterial)} (${confirmedText(activeBike.frameTechnology)})`],
+          ['Grupo', formatGroupset(activeBike)],
+          ['Rodas', confirmedText(activeBike.wheelsModel)],
+          ['Pneus', formatTires(activeBike)],
+          ['Preço observado', formatPrice(activeBike.priceLowest)]
+        ]
+
+        const modeTabs = `<div class="zoom-mode-tabs" role="tablist" aria-label="Modo de visualização">
+          <button type="button" role="tab" class="zoom-mode-tab${mode === '3d' ? ' is-active' : ''}" data-zoom-mode="3d" aria-selected="${mode === '3d'}"><i class="bi bi-box" aria-hidden="true"></i> Vista 3D</button>
+          <button type="button" role="tab" class="zoom-mode-tab${mode === 'loupe' ? ' is-active' : ''}" data-zoom-mode="loupe" aria-selected="${mode === 'loupe'}"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lupa 2.5x</button>
+          ${canXray ? `<button type="button" role="tab" class="zoom-mode-tab${mode === 'xray' ? ' is-active' : ''}" data-zoom-mode="xray" aria-selected="${mode === 'xray'}"><i class="bi bi-layers-half" aria-hidden="true"></i> X-Ray</button>` : ''}
+        </div>`
+
+        let stageHtml = ''
+        let infoHtml = ''
+        if (mode === 'xray' && canXray) {
+          const selectOpts = (selectedIdx) => compared.map((item, i) => `<option value="${i}"${i === selectedIdx ? ' selected' : ''}>${escapeHtml(displayModel(item))}</option>`).join('')
+          stageHtml = `<div class="zoom-dialog-stage zoom-dialog-stage--xray" data-xray-stage>
+            <div class="xray-layer xray-layer--base">
+              <img src="${escapeHtml(imageUrl(activeBike))}" alt="${escapeHtml(bikeAlt(activeBike))}" width="960" height="600">
+            </div>
+            <div class="xray-layer xray-layer--overlay" data-xray-overlay style="opacity:${xrayOpacity / 100}">
+              <img src="${escapeHtml(imageUrl(secondBike))}" alt="${escapeHtml(bikeAlt(secondBike))}" width="960" height="600">
+            </div>
+            <span class="xray-badge xray-badge--a">A · ${escapeHtml(displayModel(activeBike))}</span>
+            <span class="xray-badge xray-badge--b">B · ${escapeHtml(displayModel(secondBike))}</span>
+          </div>`
+          infoHtml = `<div class="zoom-xray-controls">
+            <div class="xray-slider-wrap">
+              <label for="xray-opacity-range">Mistura A ↔ B <strong data-xray-pct>${xrayOpacity}%</strong></label>
+              <input id="xray-opacity-range" type="range" min="0" max="100" value="${xrayOpacity}" step="1">
+            </div>
+            <div class="xray-pair-controls">
+              ${compared.length > 2 ? `<label class="sr-only" for="xray-sel-a">Bike A</label><select id="xray-sel-a">${selectOpts(pairA)}</select><label class="sr-only" for="xray-sel-b">Bike B</label><select id="xray-sel-b">${selectOpts(pairB)}</select>` : ''}
+              <button type="button" class="xray-swap-btn" data-xray-swap><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Inverter ordem</button>
+            </div>
+            <p class="zoom-xray-disclaimer">Sobreposição ilustrativa em enquadramento 16:10 para leitura de proporção e postura — confira a geometria oficial em milímetros na ficha de cada modelo.</p>
+          </div>`
+        } else {
+          stageHtml = `<div class="zoom-dialog-stage zoom-dialog-stage--${mode}" data-zoom-stage>
+            <div class="zoom-3d-rig" data-zoom-rig>
+              <img src="${escapeHtml(imageUrl(activeBike))}" alt="${escapeHtml(bikeAlt(activeBike))}" width="960" height="600">
+            </div>
+            <div class="zoom-floor-shadow" data-zoom-shadow aria-hidden="true"></div>
+            <div class="zoom-specular" data-zoom-specular aria-hidden="true"></div>
+            ${mode === 'loupe' ? `<span class="zoom-loupe-hint"><i class="bi bi-arrows-move" aria-hidden="true"></i> ${coarse ? 'Arraste para inspecionar' : 'Mova o mouse para inspecionar'} · <button type="button" data-loupe-reset>Resetar</button></span>` : (!reduced && !coarse ? '<span class="zoom-loupe-hint">Mova o cursor para girar em 3D</span>' : '')}
+          </div>`
+          infoHtml = `<div class="zoom-dialog-info">
+            <div class="zoom-dialog-head">
+              <span>${escapeHtml(activeBike.brand)} · ${escapeHtml(activeBike.year)}</span>
+              <h2 id="zoom-dialog-title">${escapeHtml(displayModel(activeBike))}</h2>
+            </div>
+            <dl class="zoom-dialog-specs">
+              ${specs.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join('')}
+            </dl>
+            <div class="zoom-dialog-actions">
+              ${fUrl ? `<a class="spec-sheet-link" href="${escapeHtml(fUrl)}">Ficha completa <i class="bi bi-file-text" aria-hidden="true"></i></a>` : ''}
+              ${url ? `<a class="store-cta-link store-cta-link--lg" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(activeBike.id)}">Ver na TheBiker Shop <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : ''}
+            </div>
+          </div>`
+        }
+
+        zoomDialogEl.innerHTML = `<div class="zoom-dialog-inner">
+          <div class="zoom-dialog-topbar">
+            ${modeTabs}
+            <button type="button" class="zoom-dialog-close" data-zoom-close aria-label="Fechar visualização"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          </div>
+          ${stageHtml}
+          ${infoHtml}
+        </div>`
+
+        zoomDialogEl.querySelectorAll('[data-zoom-mode]').forEach(tab => {
+          tab.addEventListener('click', () => {
+            const next = tab.getAttribute('data-zoom-mode')
+            if (next && next !== mode) {
+              mode = next
+              renderDialog()
+            }
+          })
+        })
+        const closeBtn = zoomDialogEl.querySelector('[data-zoom-close]')
+        if (closeBtn) closeBtn.addEventListener('click', () => { teardownZoomLoop(); zoomDialogEl.close() })
+
+        if (mode === '3d' && !reduced && !coarse) {
+          const stage = zoomDialogEl.querySelector('[data-zoom-stage]')
+          const rig = zoomDialogEl.querySelector('[data-zoom-rig]')
+          const shadow = zoomDialogEl.querySelector('[data-zoom-shadow]')
+          const specular = zoomDialogEl.querySelector('[data-zoom-specular]')
+          if (stage && rig) {
+            let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0, rafId = 0, running = false
+            const step = () => {
+              curRx += (targetRx - curRx) * 0.14
+              curRy += (targetRy - curRy) * 0.14
+              rig.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg) translateZ(14px)`
+              if (shadow) shadow.style.transform = `translate3d(${(-curRy * 2.2).toFixed(1)}px, 0, 0) scaleX(${(1 - Math.abs(curRy) * 0.008).toFixed(3)})`
+              if (Math.abs(targetRx - curRx) > 0.04 || Math.abs(targetRy - curRy) > 0.04) {
+                rafId = window.requestAnimationFrame(step)
+              } else {
+                running = false
+              }
+            }
+            const onMove = ev => {
+              const rect = stage.getBoundingClientRect()
+              const px = (ev.clientX - rect.left) / rect.width - 0.5
+              const py = (ev.clientY - rect.top) / rect.height - 0.5
+              targetRy = px * 16
+              targetRx = -py * 10
+              if (specular) {
+                specular.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`)
+                specular.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`)
+                specular.style.opacity = '1'
+              }
+              if (!running) { running = true; rafId = window.requestAnimationFrame(step) }
+            }
+            const onLeave = () => {
+              targetRx = 0; targetRy = 0
+              if (specular) specular.style.opacity = '0'
+              if (!running) { running = true; rafId = window.requestAnimationFrame(step) }
+            }
+            stage.addEventListener('pointermove', onMove)
+            stage.addEventListener('pointerleave', onLeave)
+            activeZoomCleanup = () => {
+              if (rafId) window.cancelAnimationFrame(rafId)
+              stage.removeEventListener('pointermove', onMove)
+              stage.removeEventListener('pointerleave', onLeave)
+            }
+          }
+        } else if (mode === 'loupe') {
+          const stage = zoomDialogEl.querySelector('[data-zoom-stage]')
+          const img = stage && stage.querySelector('img')
+          const resetBtn = zoomDialogEl.querySelector('[data-loupe-reset]')
+          if (stage && img) {
+            img.style.transformOrigin = '50% 50%'
+            img.style.transform = 'scale(2.5)'
+            const applyLoupe = (clientX, clientY) => {
+              const rect = stage.getBoundingClientRect()
+              const ox = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100))
+              const oy = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100))
+              img.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`
+              img.style.transform = 'scale(2.5)'
+            }
+            const onMove = ev => applyLoupe(ev.clientX, ev.clientY)
+            stage.addEventListener('pointermove', onMove)
+            stage.addEventListener('pointerdown', onMove)
+            if (resetBtn) {
+              resetBtn.addEventListener('click', () => {
+                img.style.transformOrigin = '50% 50%'
+                img.style.transform = 'scale(1)'
+              })
+            }
+            activeZoomCleanup = () => {
+              stage.removeEventListener('pointermove', onMove)
+              stage.removeEventListener('pointerdown', onMove)
+            }
+          }
+        } else if (mode === 'xray') {
+          const range = zoomDialogEl.querySelector('#xray-opacity-range')
+          const overlay = zoomDialogEl.querySelector('[data-xray-overlay]')
+          const pct = zoomDialogEl.querySelector('[data-xray-pct]')
+          const swapBtn = zoomDialogEl.querySelector('[data-xray-swap]')
+          const selA = zoomDialogEl.querySelector('#xray-sel-a')
+          const selB = zoomDialogEl.querySelector('#xray-sel-b')
+          if (range && overlay) {
+            range.addEventListener('input', () => {
+              xrayOpacity = Number(range.value)
+              overlay.style.opacity = String(xrayOpacity / 100)
+              if (pct) pct.textContent = `${xrayOpacity}%`
+            })
+          }
+          if (swapBtn) {
+            swapBtn.addEventListener('click', () => {
+              const tmp = pairA; pairA = pairB; pairB = tmp
+              renderDialog()
+            })
+          }
+          if (selA) {
+            selA.addEventListener('change', () => {
+              const val = Number(selA.value)
+              if (val === pairB) pairB = pairA
+              pairA = val
+              renderDialog()
+            })
+          }
+          if (selB) {
+            selB.addEventListener('change', () => {
+              const val = Number(selB.value)
+              if (val === pairA) pairA = pairB
+              pairB = val
+              renderDialog()
+            })
+          }
+        }
+      }
+
+      renderDialog()
+      if (!zoomDialogEl.open) {
+        if (typeof zoomDialogEl.showModal === 'function') zoomDialogEl.showModal()
+        else zoomDialogEl.setAttribute('open', '')
+      }
+      const activeTab = zoomDialogEl.querySelector('.zoom-mode-tab.is-active')
+      if (activeTab && typeof activeTab.focus === 'function') activeTab.focus({ preventScroll: true })
     }
 
     function updateStickyBar() {
@@ -797,7 +1186,7 @@
 
     function renderStickyBar(selected) {
       if (!stickyBarEl) return
-      stickyBarEl.innerHTML = `<div class="sticky-bar-grid" style="grid-template-columns:214px repeat(${selected.length},minmax(0,1fr))">
+      stickyBarEl.innerHTML = `<div class="sticky-bar-grid" style="grid-template-columns:224px repeat(${selected.length},minmax(0,1fr))">
         <div class="sticky-bar-label">Comparando ${selected.length} bikes</div>
         ${selected.map(bike => {
           const url = buildStoreUrl(bike)
@@ -831,7 +1220,8 @@
       updateStickyBar()
     }
 
-    function renderCell(row, index) {
+    function renderCell(selected, row, index) {
+      const bike = selected[index]
       const value = row.values[index]
       const missing = isMissingValue(value)
       const delta = deltaTextFor(row, index)
@@ -843,6 +1233,19 @@
       const deltaMarkup = typeof row.spec.numeric === 'function' && delta
         ? `<span class="cell-delta${row.deltas[index] === 0 ? ' is-base' : ''}">${escapeHtml(delta)}</span>`
         : ''
+
+      let extraMarkup = ''
+      if (row.spec.key === 'groupset' && !missing) {
+        extraMarkup += renderSpecTier(bike.groupset)
+      }
+      if (row.spec.key === 'wheelsModel' && !missing) {
+        const mat = wheelMaterialLabel(bike.wheelsMaterial)
+        if (mat) extraMarkup += `<span class="wheel-material-badge${mat === 'Carbono' ? ' is-carbon' : ''}">${escapeHtml(mat)}</span>`
+      }
+      if (row.spec.calcLink && !missing && index === 0) {
+        extraMarkup += `<a class="cell-calc-link" href="${BASE}${escapeHtml(row.spec.calcLink.href)}">${escapeHtml(row.spec.calcLink.label)}</a>`
+      }
+
       const glossary = findGlossary(value)
       let tipMarkup = ''
       if (glossary) {
@@ -850,7 +1253,7 @@
         const tipId = `spec-tip-${tipCounter}`
         tipMarkup = ` <button type="button" class="spec-tip-btn" popovertarget="${tipId}" aria-label="Entender ${escapeHtml(glossary.title)}">?</button><div id="${tipId}" popover class="spec-tip-popover"><strong>${escapeHtml(glossary.title)}</strong><p>${escapeHtml(glossary.text)}</p><a href="${BASE}${escapeHtml(glossary.href)}">${escapeHtml(glossary.linkLabel)} →</a></div>`
       }
-      return `<td data-bike-index="${index}"${classes ? ` class="${classes}"` : ''}><span class="cell-value${missing ? ' is-missing' : ''}">${escapeHtml(value)}${tipMarkup}</span>${deltaMarkup}</td>`
+      return `<td data-bike-index="${index}"${classes ? ` class="${classes}"` : ''}><span class="cell-value${missing ? ' is-missing' : ''}">${escapeHtml(value)}${tipMarkup}</span>${deltaMarkup}${extraMarkup}</td>`
     }
 
     function renderMobileCard(selected, row) {
@@ -860,7 +1263,8 @@
         const deltaMarkup = delta
           ? `<small class="mobile-delta${row.deltas[index] === 0 ? ' is-base' : ''}">${escapeHtml(delta)}</small>`
           : ''
-        return `<p${missing ? ' class="is-missing"' : ''}><span>${escapeHtml(selected[index].brand)} ${escapeHtml(displayModel(selected[index]))}</span><strong>${escapeHtml(value)}${deltaMarkup}</strong></p>`
+        const tierMarkup = row.spec.key === 'groupset' && !missing ? renderSpecTier(selected[index].groupset) : ''
+        return `<p${missing ? ' class="is-missing"' : ''}><span>${escapeHtml(selected[index].brand)} ${escapeHtml(displayModel(selected[index]))}</span><strong>${escapeHtml(value)}${deltaMarkup}${tierMarkup}</strong></p>`
       }).join('')
       return `<section class="mobile-criteria-card${row.different ? ' has-difference' : ''}">
         <h3><span><i class="bi ${row.spec.icon}" aria-hidden="true"></i>${escapeHtml(row.spec.label)}</span>${row.different ? '<b class="criteria-flag" aria-label="Difere entre os modelos">Δ</b>' : ''}</h3>
@@ -880,11 +1284,15 @@
             <div>${sameRows.map(row => renderMobileCard(selected, row)).join('')}</div>
           </details>`
         : ''
-      const storeBikes = selected.filter(bike => Boolean(buildStoreUrl(bike)))
+      const storeBikes = selected.filter(bike => Boolean(buildStoreUrl(bike) || bikePageUrl(bike)))
       const storeMarkup = storeBikes.length
         ? `<section class="mobile-criteria-card mobile-store-links">
-            <h3><span><i class="bi bi-bag-check" aria-hidden="true"></i>Loja oficial</span></h3>
-            <div>${storeBikes.map(bike => `<p><span>${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}</span><a class="store-cta-link" href="${escapeHtml(buildStoreUrl(bike))}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(bike.id)}">Ver na loja <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>`).join('')}</div>
+            <h3><span><i class="bi bi-bag-check" aria-hidden="true"></i>Fichas &amp; loja oficial</span></h3>
+            <div>${storeBikes.map(bike => {
+              const store = buildStoreUrl(bike)
+              const page = bikePageUrl(bike)
+              return `<p><span>${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}${page ? `<br><a class="cell-calc-link" href="${escapeHtml(page)}">Ver ficha completa →</a>` : ''}</span>${store ? `<a class="store-cta-link" href="${escapeHtml(store)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(bike.id)}">Ver na loja <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : ''}</p>`
+            }).join('')}</div>
           </section>`
         : ''
       return `<div class="mobile-criteria-head"><span>O que difere (${diffRows.length})</span><small>${diffRows.length ? 'Critérios iguais ficam recolhidos abaixo' : 'Fichas iguais nos critérios conferidos'}</small></div>${diffMarkup}${equalMarkup}${storeMarkup}`
@@ -902,9 +1310,9 @@
         <th class="criteria-col" scope="col"><span class="th-kicker">Ficha técnica</span>Critério</th>
         ${selected.map((bike, index) => `<th scope="col" class="bike-col" data-bike-index="${index}">
           <div class="th-bike th-bike--studio">
-            <button type="button" class="th-bike-stage" data-zoom-bike="${escapeHtml(bike.id)}" aria-label="Ampliar foto de ${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}">
+            <button type="button" class="th-bike-stage" data-zoom-bike="${escapeHtml(bike.id)}" aria-label="Abrir showroom 3D de ${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}">
               <img src="${escapeHtml(imageUrl(bike))}" alt="${escapeHtml(bikeAlt(bike))}" width="240" height="150" loading="eager">
-              <span class="th-bike-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+              <span class="th-bike-zoom-badge" aria-hidden="true"><i class="bi bi-box"></i></span>
             </button>
             <div class="th-bike-copy">
               <span>${escapeHtml(bike.brand)}</span>
@@ -917,7 +1325,7 @@
       headerEl.querySelectorAll('[data-zoom-bike]').forEach(btn => {
         btn.addEventListener('click', () => {
           const bike = bikeById(btn.getAttribute('data-zoom-bike'))
-          openZoomDialog(bike)
+          openShowroomDialog(bike, '3d')
         })
       })
 
@@ -948,24 +1356,29 @@
                 ${row.different ? '<span class="criteria-flag" aria-label="Difere entre os modelos">Δ</span>' : ''}
               </span>
             </th>
-            ${row.values.map((_, index) => renderCell(row, index)).join('')}
+            ${row.values.map((_, index) => renderCell(selected, row, index)).join('')}
           </tr>`
         })
       })
-      if (selected.some(bike => Boolean(buildStoreUrl(bike)))) {
+      if (selected.some(bike => Boolean(buildStoreUrl(bike) || bikePageUrl(bike)))) {
         bodyHtml += `<tr class="comparison-store-row">
-          <th scope="row" class="criteria-col"><span class="criteria-wrap"><span class="criteria-main"><i class="bi bi-bag-check" aria-hidden="true"></i>Loja oficial</span></span></th>
+          <th scope="row" class="criteria-col"><span class="criteria-wrap"><span class="criteria-main"><i class="bi bi-bag-check" aria-hidden="true"></i>Ficha &amp; loja</span></span></th>
           ${selected.map((bike, index) => {
             const url = buildStoreUrl(bike)
-            return `<td data-bike-index="${index}">${url ? `<a class="store-cta-link" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(bike.id)}">Ver na TheBiker Shop <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : '<span class="cell-value is-missing">—</span>'}</td>`
+            const fUrl = bikePageUrl(bike)
+            return `<td data-bike-index="${index}"><div class="comparison-store-actions">${url ? `<a class="store-cta-link" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(bike.id)}">Ver na TheBiker Shop <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : ''}${fUrl ? `<a class="spec-sheet-link" href="${escapeHtml(fUrl)}">Ficha completa <i class="bi bi-file-text" aria-hidden="true"></i></a>` : ''}</div></td>`
           }).join('')}
         </tr>`
       }
       bodyEl.innerHTML = bodyHtml
       scorecardEl.innerHTML = buildScorecard(selected, rows)
+      if (takeawaysEl) {
+        takeawaysEl.innerHTML = buildTakeaways(selected)
+        takeawaysEl.hidden = false
+      }
       renderIntentBar(selected)
       mobileResultsEl.innerHTML = renderMobileCards(selected, rows)
-      conclusionEl.innerHTML = `<div class="veredict-container"><i class="bi bi-info-circle" aria-hidden="true"></i><div><h3>Leitura responsável</h3><p>As diferenças acima usam somente dados confirmados no catálogo. “Não informado” significa que a informação ainda não foi integrada ou validada — não representa ausência do componente.</p></div></div>`
+      conclusionEl.innerHTML = `<div class="veredict-container"><i class="bi bi-info-circle" aria-hidden="true"></i><div><h3>Leitura responsável</h3><p>As diferenças acima usam somente dados confirmados no catálogo. “Não informado” significa que a informação ainda não consta na ficha do fabricante para este modelo.</p></div></div>`
 
       lastComparedIds = selected.map(bike => bike.id)
       resultsEl.hidden = false
@@ -984,7 +1397,7 @@
 
     function priceSummaryText(price) {
       if (!price.entries.length) return 'não informado'
-      if (price.entries.length === 1) return `${formatPrice(price.min.price)} (${price.min.bike.model})`
+      if (price.entries.length === 1) return `${formatPrice(price.min.price)} (${displayModel(price.min.bike)})`
       if (price.delta === 0) return `${formatPrice(price.min.price)} (todos)`
       return `${formatPrice(price.min.price)} a ${formatPrice(price.max.price)}`
     }
@@ -996,7 +1409,7 @@
 
     function weightSummaryText(weight) {
       if (!weight.min) return 'não informado'
-      return `${formatWeight(weight.min.weight)} (${weight.min.bike.model})`
+      return `${formatWeight(weight.min.weight, weight.min.bike?.weightApproximate)} (${displayModel(weight.min.bike)})`
     }
 
     function buildShareConfig(selected, rows) {
@@ -1041,13 +1454,13 @@
             categoryLabel(bike.category),
             frameLabel(bike.frameMaterial),
             truncateText(shiftingLabel(bike.shifting), 24),
-            truncateText(confirmedText(bike.groupset), 28)
+            truncateText(formatGroupset(bike), 28)
           ].join(' • '),
           image: bike.image
         }))
       })
 
-      const diffRows = rows.filter(row => row.different)
+      const diffRows = rows.filter(row => row.different).slice(0, 9)
       if (!diffRows.length) {
         slides.push({
           type: 'text',
@@ -1070,7 +1483,7 @@
             items: chunk.map((row, index) => ({
               tag: `Δ${String(page * pageSize + index + 1).padStart(2, '0')}`,
               label: row.spec.label,
-              desc: row.values.map((value, bikeIndex) => `${truncateText(selected[bikeIndex].model, maxName)}: ${value}`).join(' • ')
+              desc: row.values.map((value, bikeIndex) => `${truncateText(displayModel(selected[bikeIndex]), maxName)}: ${truncateText(value, 32)}`).join(' • ')
             }))
           })
         }
@@ -1080,7 +1493,7 @@
         type: 'text',
         eyebrow: 'LEITURA RESPONSÁVEL',
         title: 'DADO CONFERIDO, NÃO ACHISMO',
-        body: `“Não informado” significa que o dado ainda não foi integrado ou validado no catálogo — não representa ausência do componente. Dados conferidos em ${formatDateNumeric(catalog.verifiedAt)}; preços observados podem mudar.`,
+        body: `Comparativo com 14 critérios técnicos conferidos em ${formatDateNumeric(catalog.verifiedAt)}. Preços observados podem mudar.`,
         footer: 'MONTE A SUA →'
       })
 
@@ -1096,12 +1509,11 @@
       const caption = [
         `${names.join(' × ')} — comparação técnica 🚴`,
         '',
-        `Das ${total} fichas conferidas, ${diffCount} ${diffCount === 1 ? 'critério muda' : 'critérios mudam'} entre as bikes.`,
+        `Dos ${total} critérios conferidos, ${diffCount} ${diffCount === 1 ? 'muda' : 'mudam'} entre as bikes.`,
         `• Preço observado: ${priceText}`,
         `• Transmissão: ${shiftingText}`,
         `• Menor peso declarado: ${weightText}`,
         '',
-        '“Não informado” significa dado ainda não confirmado no catálogo — não é ausência do componente.',
         `Dados conferidos em ${formatDateNumeric(catalog.verifiedAt)}. Preços observados podem mudar.`,
         '',
         `🔗 Monte a sua comparação: ${url}`,
@@ -1111,7 +1523,7 @@
 
       return {
         title: `Comparação técnica: ${names.join(' vs ')}`,
-        slug: `comparador-${selected.map(bike => slugify(bike.model).slice(0, 18) || 'bike').join('-vs-')}`,
+        slug: `comparador-${selected.map(bike => slugify(displayModel(bike)).slice(0, 18) || 'bike').join('-vs-')}`,
         url,
         categoryLabel: 'Comparador de Bikes',
         shareVariant: 'comparison',
@@ -1203,16 +1615,22 @@
       lastComparedIds = null
       resultsEl.hidden = true
       scorecardEl.innerHTML = ''
+      if (takeawaysEl) { takeawaysEl.hidden = true; takeawaysEl.innerHTML = '' }
       if (intentBarEl) { intentBarEl.hidden = true; intentBarEl.innerHTML = '' }
       if (stickyBarEl) stickyBarEl.hidden = true
       if (diffToggleEl) diffToggleEl.hidden = true
+      if (xrayBtnEl) xrayBtnEl.hidden = true
       syncUrl([])
       renderAll()
     })
     if (zoomDialogEl) {
       zoomDialogEl.addEventListener('click', event => {
-        if (event.target === zoomDialogEl) zoomDialogEl.close()
+        if (event.target === zoomDialogEl) {
+          teardownZoomLoop()
+          zoomDialogEl.close()
+        }
       })
+      zoomDialogEl.addEventListener('close', teardownZoomLoop)
     }
     container.addEventListener('click', event => {
       const storeLink = event.target.closest && event.target.closest('[data-store-bike]')
@@ -1221,21 +1639,26 @@
       }
     })
     window.addEventListener('resize', updateStickyBar, { passive: true })
-    compareEl.addEventListener('click', () => buildComparison())
+    compareEl.addEventListener('click', () => withViewTransition(() => buildComparison()))
     mobileCompareEl.addEventListener('click', () => {
       const freshResults = hasComparison() && !resultsEl.hidden && !isStale()
       if (freshResults && !resultsInView) {
         resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
       } else {
-        buildComparison()
+        withViewTransition(() => buildComparison())
       }
     })
     if (diffToggleEl && tableEl) {
       diffToggleEl.addEventListener('click', () => {
-        diffOnly = !diffOnly
-        tableEl.classList.toggle('is-diff-only', diffOnly)
-        diffToggleEl.setAttribute('aria-pressed', String(diffOnly))
+        withViewTransition(() => {
+          diffOnly = !diffOnly
+          tableEl.classList.toggle('is-diff-only', diffOnly)
+          diffToggleEl.setAttribute('aria-pressed', String(diffOnly))
+        })
       })
+    }
+    if (xrayBtnEl) {
+      xrayBtnEl.addEventListener('click', () => openShowroomDialog(null, 'xray'))
     }
     if (shareBtnEl) shareBtnEl.addEventListener('click', () => openComparisonShare('share'))
     if ('IntersectionObserver' in window) {
