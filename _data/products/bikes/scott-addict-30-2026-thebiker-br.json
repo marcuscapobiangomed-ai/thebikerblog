@@ -64,5 +64,13 @@
   "createdAt": "2026-08-05",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-scott-addict-30-2026"
+  "sourceId": "thebiker-scott-addict-30-2026",
+  "cockpit": {
+    "handlebar": "Syncros HB-R100-AL",
+    "stem": "Syncros ST-R300-AL"
+  },
+  "saddle": {
+    "model": "Syncros Tofino V 2.0 Cut Out",
+    "seatpost": "Syncros SP-R101-CF (carbono)"
+  }
 }

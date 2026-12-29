@@ -50,5 +50,12 @@
   "createdAt": "2026-12-28",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "scott-spark-rc-team-issue-2027-thebiker-br"
+  "sourceId": "scott-spark-rc-team-issue-2027-thebiker-br",
+  "cockpit": {
+    "handlebar": "Syncros IC-M100-CF2 HMF Carbon, 740 mm"
+  },
+  "saddle": {
+    "model": "Syncros Celista Cut Out",
+    "seatpost": "Syncros Dropper Post SP-M100-AL2, 31,6 mm"
+  }
 }

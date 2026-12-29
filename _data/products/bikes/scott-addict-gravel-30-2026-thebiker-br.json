@@ -60,5 +60,13 @@
   "createdAt": "2026-08-05",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-scott-addict-gravel-30-2026"
+  "sourceId": "thebiker-scott-addict-gravel-30-2026",
+  "cockpit": {
+    "handlebar": "Syncros Creston 2.0 X",
+    "stem": "Syncros RR2.0"
+  },
+  "saddle": {
+    "model": "Syncros Tofino Regular 2.0",
+    "seatpost": "Syncros SP-R101-CF (carbono)"
+  }
 }

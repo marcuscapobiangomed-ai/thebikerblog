@@ -474,8 +474,8 @@ ${tableBody}              <tr class="comparison-store-row">
 
       <div class="duel-cta-band">
         <div>
-          <h3>Quer adicionar uma 3ª bike ou sobrepor em X-Ray?</h3>
-          <p>Abra este duelo diretamente no comparador interativo com filtro “Só diferenças”, Vista 3D, Lupa 2.5x e carrossel para Instagram.</p>
+          <h3>Quer adicionar uma 3ª bike ou inspecionar peças no Raio-X?</h3>
+          <p>Abra este duelo diretamente no comparador interativo com filtro “Só diferenças”, Raio-X das peças com zoom livre até 4x e carrossel para Instagram.</p>
         </div>
         <a class="compare-button duel-cta-link" href="{{ site.baseurl }}${escapeHtml(interactiveHref)}">Personalizar no comparador →</a>
       </div>

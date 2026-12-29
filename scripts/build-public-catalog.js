@@ -50,6 +50,10 @@ export function buildPublicCatalog(rootDir = root, now = new Date()) {
       tiresModel: [product.tires?.brand, product.tires?.model].filter(Boolean).join(' ') || null,
       tireWidthMm: product.tires?.widthMm || null,
       tubelessReady: typeof product.tires?.tubelessReady === 'boolean' ? product.tires.tubelessReady : null,
+      handlebar: product.cockpit?.handlebar || null,
+      stem: product.cockpit?.stem || null,
+      saddleModel: product.saddle?.model || null,
+      seatpost: product.saddle?.seatpost || null,
       image: product.image || null,
       slug: `${product.brand.toLowerCase()}/${product.id.replace(/-br$/, '')}`,
       storeProductUrl: product.storeProductUrl, portfolioVerifiedAt: product.portfolioVerifiedAt }))

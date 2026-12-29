@@ -56,5 +56,12 @@
   "createdAt": "2026-09-01",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "oggi-cattura-pro-2025-thebiker-br"
+  "sourceId": "oggi-cattura-pro-2025-thebiker-br",
+  "cockpit": {
+    "handlebar": "Race Face AEFFECT (alumínio)",
+    "stem": "Race Face AEFFECT (alumínio)"
+  },
+  "saddle": {
+    "seatpost": "Canote retrátil Xfusion (acionamento remoto)"
+  }
 }

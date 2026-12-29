@@ -55,5 +55,12 @@
   "createdAt": "2026-12-28",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "oggi-forza-alvinox-m2s-2027-thebiker-br"
+  "sourceId": "oggi-forza-alvinox-m2s-2027-thebiker-br",
+  "cockpit": {
+    "handlebar": "Race Face Chester, 35 mm"
+  },
+  "saddle": {
+    "model": "Velo",
+    "seatpost": "X-Fusion retrátil"
+  }
 }

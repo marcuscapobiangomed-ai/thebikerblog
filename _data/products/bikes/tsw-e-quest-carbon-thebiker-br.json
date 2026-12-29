@@ -49,5 +49,9 @@
   "createdAt": "2026-09-01",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "tsw-e-quest-carbon-thebiker-br"
+  "sourceId": "tsw-e-quest-carbon-thebiker-br",
+  "saddle": {
+    "model": "Fizik Aidon",
+    "seatpost": "Canote retrátil"
+  }
 }

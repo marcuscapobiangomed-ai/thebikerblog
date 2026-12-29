@@ -63,5 +63,12 @@
   "createdAt": "2026-08-04",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-scott-addict-rc-20-2026"
+  "sourceId": "thebiker-scott-addict-rc-20-2026",
+  "cockpit": {
+    "handlebar": "Syncros (carbono)"
+  },
+  "saddle": {
+    "model": "Syncros Belcarra V 2.0",
+    "seatpost": "Syncros (carbono)"
+  }
 }

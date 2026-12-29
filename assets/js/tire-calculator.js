@@ -83,6 +83,17 @@
       document.getElementById('tire-bike').value = String(clampedKg)
       hasPrefill = true
     }
+    const rawRiderKg = Number(params.get('pesoCiclista'))
+    if (params.get('pesoCiclista') && Number.isFinite(rawRiderKg)) {
+      const clampedRider = Math.max(35, Math.min(160, rawRiderKg))
+      document.getElementById('tire-rider').value = String(clampedRider)
+      hasPrefill = true
+    }
+    const rawWet = (params.get('molhado') || '').toLowerCase()
+    if (rawWet === '1' || rawWet === 'true') {
+      document.getElementById('tire-wet').checked = true
+      hasPrefill = true
+    }
     const bikeName = (params.get('bike') || '').trim()
     if (hasPrefill) {
       if (bikeName) showPrefillNote(formEl, bikeName)

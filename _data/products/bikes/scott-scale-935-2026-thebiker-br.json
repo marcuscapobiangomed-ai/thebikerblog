@@ -58,5 +58,13 @@
   "createdAt": "2026-08-05",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-scott-scale-935-2026"
+  "sourceId": "thebiker-scott-scale-935-2026",
+  "cockpit": {
+    "handlebar": "Syncros alumínio 6061",
+    "stem": "Syncros alumínio 6061"
+  },
+  "saddle": {
+    "model": "Syncros Belcarra Regular 2.5",
+    "seatpost": "Syncros Duncan Dropper (100–150 mm)"
+  }
 }

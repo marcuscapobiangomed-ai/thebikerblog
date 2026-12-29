@@ -5679,10 +5679,10 @@ html.page-inner .site-header { position: static; }
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Lightbox Showroom 2.5D ──────────────────────────────── */
+/* ── Raio-X das Peças & Zoom Livre 1x–4x ─────────────────── */
 .comparator-studio .bike-zoom-dialog {
-  width: min(880px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
+  width: min(1040px, calc(100vw - 32px));
+  max-height: calc(100vh - 28px);
   margin: auto;
   padding: 0;
   overflow-x: hidden;
@@ -6409,6 +6409,240 @@ html.page-inner .site-header { position: static; }
 .comparator-studio .cell-calc-link:hover {
   text-decoration: underline;
 }
+.comparator-studio .cell-calc-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+.comparator-studio .cell-calc-btn:focus-visible {
+  outline: 2px solid var(--cmp-brand-ink);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Overzinho resumido de pressão de pneus */
+.comparator-studio .tire-quick-dialog {
+  width: min(460px, calc(100vw - 28px));
+  max-height: calc(100vh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--cmp-line);
+  border-radius: 10px;
+  background: var(--cmp-bg);
+  color: var(--cmp-ink);
+  box-shadow: 0 24px 64px rgba(17, 17, 17, 0.24);
+}
+.comparator-studio .tire-quick-dialog::backdrop {
+  background: rgba(17, 17, 17, 0.52);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.comparator-studio .tire-quick-inner {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px 20px;
+}
+.comparator-studio .tire-quick-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.comparator-studio .tire-quick-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--cmp-brand-ink);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.comparator-studio .tire-quick-head h2 {
+  margin: 0;
+  color: var(--cmp-ink);
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.comparator-studio .tire-quick-sub {
+  margin: 4px 0 0;
+  color: var(--cmp-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+.comparator-studio .tire-quick-close {
+  display: grid;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--cmp-line-strong);
+  border-radius: 50%;
+  background: var(--cmp-bg);
+  color: var(--cmp-ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.comparator-studio .tire-quick-close:hover {
+  border-color: var(--cmp-brand-deep);
+  background: var(--cmp-brand-deep);
+  color: #ffffff;
+}
+.comparator-studio .tire-quick-result {
+  display: grid;
+  gap: 8px;
+}
+.comparator-studio .tire-quick-output {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.comparator-studio .tire-quick-output.is-invalid {
+  opacity: 0.45;
+}
+.comparator-studio .tire-quick-wheel {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--cmp-line);
+  border-left: 3px solid var(--cmp-brand-deep);
+  border-radius: 7px;
+  background: var(--cmp-surface);
+}
+.comparator-studio .tire-quick-wheel span {
+  color: var(--cmp-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.comparator-studio .tire-quick-wheel strong {
+  color: var(--cmp-ink);
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.comparator-studio .tire-quick-wheel small {
+  color: var(--cmp-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+.comparator-studio .tire-quick-meta {
+  margin: 0;
+  color: var(--cmp-muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+.comparator-studio .tire-quick-meta:empty {
+  display: none;
+}
+.comparator-studio .tire-quick-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--cmp-brand-deep);
+  border-radius: 4px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.comparator-studio .tire-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+.comparator-studio .tire-quick-field {
+  display: grid;
+  gap: 4px;
+}
+.comparator-studio .tire-quick-field--full {
+  grid-column: 1 / -1;
+}
+.comparator-studio .tire-quick-field span {
+  color: var(--cmp-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.comparator-studio .tire-quick-field input,
+.comparator-studio .tire-quick-field select {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--cmp-line-strong);
+  border-radius: 6px;
+  background: var(--cmp-bg);
+  color: var(--cmp-ink);
+  font: 600 0.86rem var(--font-body);
+}
+.comparator-studio .tire-quick-field input:focus-visible,
+.comparator-studio .tire-quick-field select:focus-visible,
+.comparator-studio .tire-quick-close:focus-visible,
+.comparator-studio .tire-quick-more:focus-visible {
+  outline: 2px solid var(--cmp-brand-ink);
+  outline-offset: 2px;
+}
+.comparator-studio .tire-quick-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+  color: var(--cmp-ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.comparator-studio .tire-quick-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--cmp-brand-deep);
+}
+.comparator-studio .tire-quick-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--cmp-line);
+}
+.comparator-studio .tire-quick-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--cmp-ink);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.15s ease;
+}
+.comparator-studio .tire-quick-more:hover {
+  background: var(--cmp-brand-deep);
+  color: #ffffff;
+}
+@media (max-width: 420px) {
+  .comparator-studio .tire-quick-inner {
+    padding: 16px;
+  }
+  .comparator-studio .tire-quick-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .comparator-studio .comparison-store-actions {
   display: flex;
   flex-wrap: wrap;
@@ -6529,12 +6763,13 @@ html.page-inner .site-header { position: static; }
   font-size: 0.95rem;
 }
 
-/* Showroom 3D CSS Perspective + Lupa 2.5x + X-Ray Overlay */
+/* Raio-X Interativo das Peças + Zoom Livre 1x–4x */
 .comparator-studio .zoom-dialog-topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 14px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--cmp-line);
   background: var(--cmp-surface);
@@ -6542,18 +6777,18 @@ html.page-inner .site-header { position: static; }
 .comparator-studio .zoom-dialog-topbar .zoom-dialog-close {
   position: static;
   flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
 }
-.comparator-studio .zoom-mode-tabs {
+.comparator-studio .xray-bike-switcher {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
 }
-.comparator-studio .zoom-mode-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 12px;
+.comparator-studio .xray-bike-tab {
+  min-height: 34px;
+  padding: 5px 11px;
   border: 1px solid var(--cmp-line-strong);
   border-radius: 6px;
   background: var(--cmp-bg);
@@ -6561,84 +6796,328 @@ html.page-inner .site-header { position: static; }
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.comparator-studio .zoom-mode-tab:hover {
+.comparator-studio .xray-bike-tab:hover {
   border-color: var(--cmp-ink);
   color: var(--cmp-ink);
 }
-.comparator-studio .zoom-mode-tab.is-active {
+.comparator-studio .xray-bike-tab.is-active {
   border-color: var(--cmp-ink);
   background: var(--cmp-ink);
   color: #ffffff;
 }
-.comparator-studio .zoom-mode-tab:focus-visible,
-.comparator-studio .xray-pair-controls select:focus-visible,
-.comparator-studio .xray-swap-btn:focus-visible {
+.comparator-studio .xray-single-label {
+  color: var(--cmp-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.comparator-studio .xray-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.comparator-studio .xray-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--cmp-line-strong);
+  border-radius: 7px;
+  background: var(--cmp-bg);
+}
+.comparator-studio .xray-zoom-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--cmp-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.comparator-studio .xray-zoom-btn:hover:not(:disabled) {
+  background: var(--cmp-surface);
+  color: var(--cmp-brand-ink);
+}
+.comparator-studio .xray-zoom-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.comparator-studio .xray-zoom-btn--reset {
+  border-left: 1px solid var(--cmp-line);
+  border-radius: 0 5px 5px 0;
+  font-size: 0.6875rem;
+}
+.comparator-studio .xray-zoom-readout {
+  min-width: 44px;
+  color: var(--cmp-ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.comparator-studio .xray-stage-shell {
+  position: relative;
+}
+.comparator-studio .zoom-dialog-stage--xray-parts {
+  position: relative;
+  display: grid;
+  height: min(470px, 56vh);
+  min-height: 260px;
+  width: 100%;
+  padding: 14px 20px;
+  overflow: hidden;
+  place-items: center;
+  background: radial-gradient(ellipse 74% 60% at 50% 60%, #f2f2ed 0%, #e5e5dd 58%, #d8d8cf 100%);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.comparator-studio .zoom-dialog-stage--xray-parts::after {
+  display: none;
+}
+.comparator-studio .zoom-dialog-stage--xray-parts.is-zoomed {
+  cursor: grab;
+}
+.comparator-studio .zoom-dialog-stage--xray-parts.is-panning {
+  cursor: grabbing;
+}
+.comparator-studio .xray-canvas {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: min(100%, calc((min(470px, 56vh) - 28px) * 1.6));
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  min-height: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.comparator-studio .xray-canvas.is-animating {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.comparator-studio .xray-canvas img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(17, 17, 17, 0.22));
+  pointer-events: none;
+  transition: none;
+}
+.comparator-studio .xray-svg-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: var(--xray-mask-url);
+  mask-image: var(--xray-mask-url);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mix-blend-mode: hard-light;
+}
+.comparator-studio .xray-svg-part {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.comparator-studio .xray-svg-part.is-active {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.85));
+}
+.comparator-studio .xray-svg-part .xray-svg-tubes path {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.88);
+  stroke-width: 34;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.comparator-studio .xray-svg-part .xray-svg-fork {
+  stroke: rgba(250, 204, 21, 0.88);
+  stroke-width: 28;
+  stroke-linecap: round;
+}
+.comparator-studio .xray-svg-part .xray-svg-fork.is-mtb {
+  stroke-width: 40;
+}
+.comparator-studio .xray-svg-part .xray-svg-fill {
+  fill: rgba(250, 204, 21, 0.86);
+  stroke: #facc15;
+  stroke-width: 4;
+}
+.comparator-studio .xray-svg-part .xray-svg-derailleur {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.9);
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.comparator-studio .xray-svg-part .xray-svg-cockpit {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.9);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.comparator-studio .xray-svg-part .xray-svg-saddle {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.92);
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.comparator-studio .xray-svg-part .xray-svg-seatpost {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.9);
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+.comparator-studio .xray-svg-part .xray-svg-crank {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.92);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+.comparator-studio .xray-svg-part .xray-svg-chain {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.9);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.comparator-studio .xray-svg-part .xray-svg-rim {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.86);
+  stroke-width: 17;
+}
+.comparator-studio .xray-svg-part .xray-svg-rim.is-mtb {
+  stroke-width: 9;
+}
+.comparator-studio .xray-svg-part .xray-svg-tire {
+  fill: none;
+  stroke: rgba(250, 204, 21, 0.88);
+  stroke-width: 12;
+}
+.comparator-studio .xray-svg-part .xray-svg-tire.is-mtb {
+  stroke-width: 22;
+}
+.comparator-studio .xray-svg-part .is-secondary {
+  opacity: 0.55;
+}
+@keyframes xrayPulse {
+  0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.72); }
+  70% { box-shadow: 0 0 0 12px rgba(250, 204, 21, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+}
+.comparator-studio .xray-hotspot {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%) scale(var(--xray-pin-scale, 1));
+  cursor: pointer;
+}
+.comparator-studio .xray-hotspot-dot {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #111111;
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.34);
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.comparator-studio .xray-hotspot:hover .xray-hotspot-dot,
+.comparator-studio .xray-hotspot:focus-visible .xray-hotspot-dot {
+  transform: scale(1.22);
+  background: #facc15;
+  border-color: #111111;
+}
+.comparator-studio .xray-hotspot.is-active .xray-hotspot-dot {
+  width: 18px;
+  height: 18px;
+  border-color: #111111;
+  background: #facc15;
+  animation: xrayPulse 1.7s ease-out infinite;
+}
+.comparator-studio .xray-hotspot-tag {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  padding: 3px 7px;
+  border: 1px solid #111111;
+  border-radius: 4px;
+  background: rgba(17, 17, 17, 0.92);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.comparator-studio .xray-hotspot:hover .xray-hotspot-tag,
+.comparator-studio .xray-hotspot:focus-visible .xray-hotspot-tag,
+.comparator-studio .xray-hotspot.is-active .xray-hotspot-tag {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.comparator-studio .xray-hotspot.is-active .xray-hotspot-tag {
+  border-color: #111111;
+  background: #facc15;
+  color: #111111;
+}
+.comparator-studio .xray-hotspot:focus-visible,
+.comparator-studio .xray-bike-tab:focus-visible,
+.comparator-studio .xray-zoom-btn:focus-visible,
+.comparator-studio .xray-part-chip:focus-visible,
+.comparator-studio .xray-overlay-close:focus-visible,
+.comparator-studio .xray-compare-row:focus-visible,
+.comparator-studio .xray-fullbike-btn:focus-visible {
   outline: 2px solid var(--cmp-brand-ink);
   outline-offset: 2px;
 }
-.comparator-studio .zoom-dialog-stage--3d {
-  perspective: 1100px;
-}
-.comparator-studio .zoom-dialog-stage--3d::after {
-  display: none;
-}
-.comparator-studio .zoom-3d-rig {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  place-items: center;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-.comparator-studio .zoom-floor-shadow {
-  position: absolute;
-  z-index: 1;
-  right: 18%;
-  bottom: 22px;
-  left: 18%;
-  height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(17, 17, 17, 0.28), transparent 72%);
-  pointer-events: none;
-  will-change: transform;
-}
-.comparator-studio .zoom-specular {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  opacity: 0;
-  background: radial-gradient(360px 260px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.28), transparent 70%);
-  pointer-events: none;
-  transition: opacity 0.22s ease;
-}
-.comparator-studio .zoom-dialog-stage--loupe {
-  cursor: crosshair;
-  touch-action: none;
-}
-.comparator-studio .zoom-dialog-stage--loupe .zoom-3d-rig {
-  width: 100%;
-  height: 100%;
-}
-.comparator-studio .zoom-dialog-stage--loupe img {
-  transition: transform-origin 0.06s linear, transform 0.16s ease-out;
-}
-.comparator-studio .zoom-loupe-hint {
+.comparator-studio .xray-stage-hint {
   position: absolute;
   z-index: 4;
   bottom: 10px;
   left: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  max-width: calc(100% - 24px);
+  padding: 4px 11px;
   border: 1px solid var(--cmp-line-strong);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
@@ -6646,17 +7125,305 @@ html.page-inner .site-header { position: static; }
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transform: translateX(-50%);
+  pointer-events: none;
 }
-.comparator-studio .zoom-loupe-hint button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--cmp-brand-ink);
-  font: inherit;
+.comparator-studio .xray-part-overlay {
+  position: absolute;
+  z-index: 5;
+  top: 14px;
+  width: min(268px, 34%);
+  max-height: calc(100% - 28px);
+  padding: 10px 12px;
+  overflow-y: auto;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  border-top: 2px solid #111111;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.14);
+}
+.comparator-studio .xray-part-overlay.is-left {
+  left: 14px;
+  right: auto;
+}
+.comparator-studio .xray-part-overlay.is-right {
+  right: 14px;
+  left: auto;
+}
+.comparator-studio .xray-overlay-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.comparator-studio .xray-overlay-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 2px;
+  color: var(--cmp-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
   font-weight: 700;
-  text-decoration: underline;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.comparator-studio .xray-overlay-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #eab308;
+}
+.comparator-studio .xray-overlay-head h3 {
+  margin: 0;
+  color: var(--cmp-ink);
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.comparator-studio .xray-overlay-close {
+  display: grid;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.06);
+  color: var(--cmp-ink);
+  font-size: 0.65rem;
   cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.comparator-studio .xray-overlay-close:hover {
+  background: #111111;
+  color: #ffffff;
+}
+.comparator-studio .xray-overlay-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 10px;
+  margin: 0;
+}
+.comparator-studio .xray-overlay-specs div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.comparator-studio .xray-overlay-specs div.is-wide {
+  grid-column: 1 / -1;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.07);
+}
+.comparator-studio .xray-overlay-specs div.is-wide:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.comparator-studio .xray-overlay-specs dt {
+  color: var(--cmp-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.comparator-studio .xray-overlay-specs dd {
+  margin: 0;
+  color: var(--cmp-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.comparator-studio .xray-overlay-specs dd.is-missing {
+  color: var(--cmp-muted);
+  font-weight: 500;
+}
+.comparator-studio .xray-overlay-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-top: 9px;
+}
+.comparator-studio .xray-overlay-calc {
+  margin-top: 0;
+  font-size: 0.72rem;
+}
+.comparator-studio .xray-overlay-glossary {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(17, 17, 17, 0.07);
+}
+.comparator-studio .xray-overlay-glossary summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cmp-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.14s ease;
+}
+.comparator-studio .xray-overlay-glossary summary::-webkit-details-marker {
+  display: none;
+}
+.comparator-studio .xray-overlay-glossary summary:hover {
+  color: var(--cmp-brand-ink);
+}
+.comparator-studio .xray-overlay-glossary p {
+  margin: 6px 0 0;
+  color: var(--cmp-ink-soft);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+.comparator-studio .xray-overlay-glossary a {
+  color: var(--cmp-brand-ink);
+  font-weight: 600;
+}
+.comparator-studio .xray-overlay-compare {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+}
+.comparator-studio .xray-overlay-compare__title {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--cmp-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.comparator-studio .xray-overlay-compare ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.comparator-studio .xray-compare-row {
+  display: grid;
+  width: 100%;
+  gap: 1px;
+  padding: 4px 8px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--cmp-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.comparator-studio .xray-compare-row:hover {
+  background: rgba(17, 17, 17, 0.04);
+}
+.comparator-studio .xray-compare-row.is-current {
+  border-left-color: var(--cmp-brand-deep);
+  background: rgba(157, 35, 54, 0.06);
+}
+.comparator-studio .xray-compare-row strong {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.comparator-studio .xray-compare-row span {
+  color: var(--cmp-ink-soft);
+  font-size: 0.7rem;
+  line-height: 1.25;
+}
+.comparator-studio .xray-part-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--cmp-line);
+  background: var(--cmp-surface);
+}
+.comparator-studio .xray-part-bar__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.comparator-studio .xray-part-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--cmp-line-strong);
+  border-radius: 999px;
+  background: var(--cmp-bg);
+  color: var(--cmp-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.comparator-studio .xray-part-chip:hover {
+  border-color: #ca8a04;
+  color: var(--cmp-ink);
+}
+.comparator-studio .xray-part-chip.is-active {
+  border-color: #ca8a04;
+  background: #fef9c3;
+  color: #111111;
+}
+.comparator-studio .xray-fullbike-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--cmp-ink);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cmp-ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.comparator-studio .xray-fullbike-btn:hover {
+  background: var(--cmp-ink);
+  color: #ffffff;
+}
+.comparator-studio .zoom-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--cmp-line);
+  background: var(--cmp-bg);
+}
+.comparator-studio .zoom-dialog-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+.comparator-studio .xray-footer-price {
+  color: var(--cmp-ink);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .comparator-studio .zoom-dialog-actions {
   display: flex;
@@ -6664,121 +7431,42 @@ html.page-inner .site-header { position: static; }
   align-items: center;
   gap: 10px 14px;
 }
-
-/* X-Ray Overlay Stage */
-.comparator-studio .zoom-dialog-stage--xray {
-  position: relative;
-}
-.comparator-studio .zoom-dialog-stage--xray::after {
-  display: none;
-}
-.comparator-studio .xray-layer {
-  position: absolute;
-  inset: 20px 28px 34px;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-.comparator-studio .xray-layer img {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-.comparator-studio .xray-layer--base img {
-  filter: drop-shadow(0 8px 14px rgba(17, 17, 17, 0.16));
-}
-.comparator-studio .xray-layer--overlay img {
-  filter: sepia(100%) saturate(420%) hue-rotate(326deg) contrast(1.06);
-  mix-blend-mode: multiply;
-}
-.comparator-studio .xray-badge {
-  position: absolute;
-  z-index: 4;
-  bottom: 10px;
-  padding: 3px 9px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-}
-.comparator-studio .xray-badge--a {
-  left: 14px;
-  background: #111111;
-  color: #ffffff;
-}
-.comparator-studio .xray-badge--b {
-  right: 14px;
-  background: var(--cmp-brand-deep);
-  color: #ffffff;
-}
-.comparator-studio .zoom-xray-controls {
-  display: grid;
-  gap: 12px;
-  padding: 16px 24px 20px;
-  border-top: 1px solid var(--cmp-line);
-  background: var(--cmp-bg);
-}
-.comparator-studio .xray-slider-wrap {
-  display: grid;
-  gap: 6px;
-}
-.comparator-studio .xray-slider-wrap label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--cmp-ink);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.comparator-studio .xray-slider-wrap input[type="range"] {
-  width: 100%;
-  accent-color: var(--cmp-brand-deep);
-  cursor: pointer;
-}
-.comparator-studio .xray-pair-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.comparator-studio .xray-pair-controls select {
-  min-height: 38px;
-  padding: 4px 10px;
-  border: 1px solid var(--cmp-line-strong);
-  border-radius: 6px;
-  background: var(--cmp-bg);
-  color: var(--cmp-ink);
-  font: 600 0.78rem var(--font-body);
-}
-.comparator-studio .xray-swap-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 6px 12px;
-  border: 1px solid var(--cmp-line-strong);
-  border-radius: 6px;
-  background: var(--cmp-surface);
-  color: var(--cmp-ink);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.comparator-studio .xray-swap-btn:hover {
-  border-color: var(--cmp-brand-deep);
-  color: var(--cmp-brand-ink);
-}
-.comparator-studio .zoom-xray-disclaimer {
-  margin: 0;
-  color: var(--cmp-muted);
-  font-size: 0.75rem;
-  line-height: 1.45;
+@media (max-width: 760px) {
+  .comparator-studio .zoom-dialog-stage--xray-parts {
+    height: auto;
+    min-height: 220px;
+    padding: 10px;
+  }
+  .comparator-studio .xray-canvas {
+    width: 100%;
+    height: auto;
+  }
+  .comparator-studio .xray-part-overlay,
+  .comparator-studio .xray-part-overlay.is-left,
+  .comparator-studio .xray-part-overlay.is-right {
+    position: static;
+    width: 100%;
+    max-height: none;
+    padding: 10px 12px;
+    border-width: 1px 0 0 0;
+    border-top: 2px solid #111111;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--cmp-bg);
+  }
+  .comparator-studio .xray-toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+  .comparator-studio .xray-stage-hint {
+    display: none;
+  }
+  .comparator-studio .zoom-dialog-footer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
 }
 
 /* Hub SEO & Páginas Estáticas de Duelos (/comparar/<slug>/) */
@@ -7087,10 +7775,13 @@ html.page-inner .site-header { position: static; }
 }
 @media (prefers-reduced-motion: reduce) {
   .comparator-studio .comparator-results,
-  .comparator-studio .zoom-specular,
-  .comparator-studio .zoom-dialog-stage--loupe img,
+  .comparator-studio .xray-canvas.is-animating,
+  .comparator-studio .xray-svg-part,
   .comparator-studio .duel-card {
     transition: none;
+  }
+  .comparator-studio .xray-hotspot.is-active .xray-hotspot-dot {
+    animation: none;
   }
 }
 

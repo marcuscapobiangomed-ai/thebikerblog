@@ -79,6 +79,8 @@
     const stickyBarEl = document.getElementById('comparison-sticky-bar')
     const intentBarEl = document.getElementById('comparison-intent-bar')
     const zoomDialogEl = document.getElementById('bike-zoom-dialog')
+    const tireDialogEl = document.getElementById('tire-quick-dialog')
+    let lastRiderKg = 75
     const tableEl = document.querySelector('.comparison-table')
     const SHARE_COVER_IMAGE = '/assets/img/brand/story-aero-bike-1200x675.webp'
 
@@ -155,6 +157,14 @@
       return bike.image.startsWith('http') ? bike.image : `${BASE}${bike.image}`
     }
 
+    function hdImageUrl(bike) {
+      const raw = bike && bike.image ? String(bike.image) : ''
+      if (raw.startsWith('/assets/img/products/comparator/')) {
+        return `${BASE}${raw.replace('/assets/img/products/comparator/', '/assets/img/products/comparator-hd/')}`
+      }
+      return imageUrl(bike)
+    }
+
     function displayModel(bike) {
       const model = String(bike && bike.model || '').trim()
       const year = bike && bike.year ? String(bike.year) : ''
@@ -213,14 +223,207 @@
       return `${BASE}/calculadoras/relacao-marchas/?${params.toString()}`
     }
 
-    function buildTireCalcUrl(bike) {
+    function defaultBikeWeight(bike) {
+      const w = numericValue(bike && bike.weightKg)
+      if (w != null) return Math.max(5, Math.min(35, w))
+      const cat = String((bike && bike.category) || '').toLowerCase()
+      if (cat === 'e-mtb') return 20
+      if (cat.includes('mtb')) return 11.5
+      if (cat === 'gravel') return 9.5
+      return 8.5
+    }
+
+    function defaultTireWidth(bike) {
+      const w = numericValue(bike && bike.tireWidthMm)
+      if (w != null) return Math.max(23, Math.min(70, Math.round(w)))
+      const cat = String((bike && bike.category) || '').toLowerCase()
+      if (cat.includes('mtb') || cat === 'e-mtb') return 57
+      if (cat === 'gravel') return 40
+      return 28
+    }
+
+    function buildTireCalcUrl(bike, overrides) {
+      const opts = overrides || {}
       const params = new URLSearchParams()
-      if (numericValue(bike && bike.tireWidthMm)) params.set('largura', String(Math.round(bike.tireWidthMm)))
-      params.set('terreno', terrainForCategory(bike && bike.category))
-      if (bike && bike.tubelessReady === true) params.set('montagem', 'tubeless')
-      if (numericValue(bike && bike.weightKg)) params.set('pesoBike', String(bike.weightKg))
+      const width = opts.tireWidth != null ? Number(opts.tireWidth) : numericValue(bike && bike.tireWidthMm)
+      if (width != null && Number.isFinite(width)) params.set('largura', String(Math.max(23, Math.min(70, Math.round(width)))))
+      const terrain = opts.terrain || terrainForCategory(bike && bike.category)
+      params.set('terreno', terrain)
+      const setup = opts.setup || (bike && bike.tubelessReady === true ? 'tubeless' : '')
+      if (setup) params.set('montagem', setup)
+      const bikeKg = opts.bikeKg != null ? Number(opts.bikeKg) : numericValue(bike && bike.weightKg)
+      if (bikeKg != null && Number.isFinite(bikeKg)) params.set('pesoBike', String(Math.max(5, Math.min(35, bikeKg))))
+      const riderKg = opts.riderKg != null ? Number(opts.riderKg) : null
+      if (riderKg != null && Number.isFinite(riderKg)) params.set('pesoCiclista', String(Math.max(35, Math.min(160, riderKg))))
+      if (opts.wet) params.set('molhado', '1')
       params.set('bike', `${bike.brand} ${displayModel(bike)}`)
       return `${BASE}/calculadoras/pressao-pneus/?${params.toString()}`
+    }
+
+    function openTireQuickDialog(bike) {
+      if (!tireDialogEl || !bike) return
+      if (!window.TheBikerBlogCalculators || typeof window.TheBikerBlogCalculators.calculateTirePressure !== 'function') {
+        window.location.href = buildTireCalcUrl(bike)
+        return
+      }
+      const initWidth = defaultTireWidth(bike)
+      const initBikeKg = defaultBikeWeight(bike)
+      const initTerrain = terrainForCategory(bike.category)
+      const initSetup = bike.tubelessReady === true ? 'tubeless' : 'tube'
+      const initialUrl = buildTireCalcUrl(bike, {
+        riderKg: lastRiderKg,
+        bikeKg: initBikeKg,
+        tireWidth: initWidth,
+        terrain: initTerrain,
+        setup: initSetup,
+        wet: false
+      })
+
+      tireDialogEl.innerHTML = `<div class="tire-quick-inner">
+        <div class="tire-quick-head">
+          <div>
+            <span class="tire-quick-kicker">Pressão rápida</span>
+            <h2 id="tire-quick-title">${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}</h2>
+            <p class="tire-quick-sub">${escapeHtml(formatTires(bike))}</p>
+          </div>
+          <button type="button" class="tire-quick-close" data-tire-close aria-label="Fechar cálculo de pressão"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="tire-quick-result" aria-live="polite">
+          <div class="tire-quick-output" data-tire-output>
+            <div class="tire-quick-wheel">
+              <span>Dianteira</span>
+              <strong data-tire-front-psi>—</strong>
+              <small data-tire-front-bar>— bar</small>
+            </div>
+            <div class="tire-quick-wheel">
+              <span>Traseira</span>
+              <strong data-tire-rear-psi>—</strong>
+              <small data-tire-rear-bar>— bar</small>
+            </div>
+          </div>
+          <p class="tire-quick-meta" data-tire-meta></p>
+          <p class="tire-quick-error" data-tire-error role="alert" hidden></p>
+        </div>
+
+        <div class="tire-quick-grid">
+          <label class="tire-quick-field">
+            <span>Seu peso (kg)</span>
+            <input id="quick-tire-rider" type="number" min="35" max="160" step="1" value="${escapeHtml(lastRiderKg)}" inputmode="decimal">
+          </label>
+          <label class="tire-quick-field">
+            <span>Peso da bike (kg)</span>
+            <input id="quick-tire-bike" type="number" min="5" max="35" step="0.1" value="${escapeHtml(initBikeKg)}" inputmode="decimal">
+          </label>
+          <label class="tire-quick-field">
+            <span>Largura do pneu (mm)</span>
+            <input id="quick-tire-width" type="number" min="23" max="70" step="1" value="${escapeHtml(initWidth)}" inputmode="numeric">
+          </label>
+          <label class="tire-quick-field">
+            <span>Terreno</span>
+            <select id="quick-tire-terrain">
+              <option value="road-smooth"${initTerrain === 'road-smooth' ? ' selected' : ''}>Asfalto liso</option>
+              <option value="road-rough"${initTerrain === 'road-rough' ? ' selected' : ''}>Asfalto irregular</option>
+              <option value="gravel"${initTerrain === 'gravel' ? ' selected' : ''}>Cascalho / terra</option>
+              <option value="trail"${initTerrain === 'trail' ? ' selected' : ''}>Trilha e MTB</option>
+            </select>
+          </label>
+          <label class="tire-quick-field tire-quick-field--full">
+            <span>Montagem</span>
+            <select id="quick-tire-setup">
+              <option value="tubeless"${initSetup === 'tubeless' ? ' selected' : ''}>Tubeless (sem câmara)</option>
+              <option value="tpu"${initSetup === 'tpu' ? ' selected' : ''}>Câmara de TPU</option>
+              <option value="tube"${initSetup === 'tube' ? ' selected' : ''}>Câmara de butil</option>
+            </select>
+          </label>
+          <label class="tire-quick-check tire-quick-field--full">
+            <input id="quick-tire-wet" type="checkbox">
+            <span>Piso molhado / chuva (−5%)</span>
+          </label>
+        </div>
+
+        <div class="tire-quick-footer">
+          <a class="tire-quick-more" data-tire-more-link href="${escapeHtml(initialUrl)}">
+            <span>Mais informações na calculadora completa</span>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>`
+
+      const riderInput = tireDialogEl.querySelector('#quick-tire-rider')
+      const bikeInput = tireDialogEl.querySelector('#quick-tire-bike')
+      const widthInput = tireDialogEl.querySelector('#quick-tire-width')
+      const terrainInput = tireDialogEl.querySelector('#quick-tire-terrain')
+      const setupInput = tireDialogEl.querySelector('#quick-tire-setup')
+      const wetInput = tireDialogEl.querySelector('#quick-tire-wet')
+      const frontPsiEl = tireDialogEl.querySelector('[data-tire-front-psi]')
+      const frontBarEl = tireDialogEl.querySelector('[data-tire-front-bar]')
+      const rearPsiEl = tireDialogEl.querySelector('[data-tire-rear-psi]')
+      const rearBarEl = tireDialogEl.querySelector('[data-tire-rear-bar]')
+      const metaEl = tireDialogEl.querySelector('[data-tire-meta]')
+      const errorEl = tireDialogEl.querySelector('[data-tire-error]')
+      const outputEl = tireDialogEl.querySelector('[data-tire-output]')
+      const moreLinkEl = tireDialogEl.querySelector('[data-tire-more-link]')
+      const closeBtn = tireDialogEl.querySelector('[data-tire-close]')
+
+      function recalc() {
+        const payload = {
+          riderKg: riderInput.value,
+          bikeKg: bikeInput.value,
+          tireWidth: widthInput.value,
+          terrain: terrainInput.value,
+          setup: setupInput.value,
+          wet: wetInput.checked
+        }
+        try {
+          const res = window.TheBikerBlogCalculators.calculateTirePressure(payload)
+          const parsedRider = Number(payload.riderKg)
+          if (Number.isFinite(parsedRider) && parsedRider >= 35 && parsedRider <= 160) {
+            lastRiderKg = parsedRider
+          }
+          errorEl.hidden = true
+          outputEl.classList.remove('is-invalid')
+          frontPsiEl.textContent = `${res.front.psi} PSI`
+          frontBarEl.textContent = `${res.front.bar.toFixed(1).replace('.', ',')} bar`
+          rearPsiEl.textContent = `${res.rear.psi} PSI`
+          rearBarEl.textContent = `${res.rear.bar.toFixed(1).replace('.', ',')} bar`
+          metaEl.textContent = `Peso total: ${res.systemKg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kg · Respeite o limite impresso no pneu e no aro.`
+          moreLinkEl.href = buildTireCalcUrl(bike, {
+            riderKg: payload.riderKg,
+            bikeKg: payload.bikeKg,
+            tireWidth: payload.tireWidth,
+            terrain: payload.terrain,
+            setup: payload.setup,
+            wet: payload.wet
+          })
+        } catch (err) {
+          outputEl.classList.add('is-invalid')
+          frontPsiEl.textContent = '—'
+          frontBarEl.textContent = '— bar'
+          rearPsiEl.textContent = '—'
+          rearBarEl.textContent = '— bar'
+          metaEl.textContent = ''
+          errorEl.textContent = err && err.message ? err.message : 'Confira os valores informados.'
+          errorEl.hidden = false
+          moreLinkEl.href = buildTireCalcUrl(bike)
+        }
+      }
+
+      ;[riderInput, bikeInput, widthInput, terrainInput, setupInput, wetInput].forEach(el => {
+        el.addEventListener('input', recalc)
+        el.addEventListener('change', recalc)
+      })
+      if (closeBtn) closeBtn.addEventListener('click', () => tireDialogEl.close())
+
+      recalc()
+      if (window.TheBikerBlog && typeof window.TheBikerBlog.track === 'function') {
+        window.TheBikerBlog.track('tool', 'tire_quick_overlay', bike.id)
+      }
+      if (!tireDialogEl.open) {
+        if (typeof tireDialogEl.showModal === 'function') tireDialogEl.showModal()
+        else tireDialogEl.setAttribute('open', '')
+      }
+      if (riderInput && typeof riderInput.focus === 'function') riderInput.focus({ preventScroll: true })
     }
 
     function bikeAlt(bike) {
@@ -845,234 +1048,668 @@
       }
     }
 
-    function openShowroomDialog(initialBike, initialMode) {
+    const XRAY_PARTS = [
+      { id: 'frame', label: 'Quadro', chip: 'Quadro', icon: 'bi-hexagon' },
+      { id: 'fork', label: 'Garfo / Suspensão', chip: 'Garfo / Susp.', icon: 'bi-diagram-2' },
+      { id: 'cockpit', label: 'Cockpit (Guidão & Mesa)', chip: 'Cockpit', icon: 'bi-arrows-expand-vertical' },
+      { id: 'saddle', label: 'Selim & Canote', chip: 'Selim', icon: 'bi-distribute-vertical' },
+      { id: 'drivetrain', label: 'Transmissão', chip: 'Transmissão', icon: 'bi-gear-wide-connected' },
+      { id: 'brakes', label: 'Freios', chip: 'Freios', icon: 'bi-record-circle' },
+      { id: 'wheels', label: 'Rodas', chip: 'Rodas', icon: 'bi-vinyl' },
+      { id: 'tires', label: 'Pneus', chip: 'Pneus', icon: 'bi-circle' }
+    ]
+
+    const XRAY_MESHES = {
+      road: {
+        frame: { x: 54, y: 40, zoom: 1.75, svg: '<g class="xray-svg-tubes"><path d="M 390 190 L 614 156 L 444 398 L 390 190 M 398 228 L 266 362 M 266 382 L 424 398 M 372 128 L 390 192 M 610 144 L 628 196" /></g>' },
+        fork: { x: 70, y: 46, zoom: 1.95, svg: '<line x1="636" y1="204" x2="716" y2="366" class="xray-svg-fork" />' },
+        cockpit: { x: 70, y: 17, zoom: 2.1, svg: '<g><path d="M 608 110 L 664 102 Q 730 92 738 142 Q 736 184 688 184" class="xray-svg-cockpit" /><path d="M 718 102 L 732 162" class="xray-svg-cockpit" /></g>' },
+        saddle: { x: 35, y: 15, zoom: 2.1, svg: '<g><path d="M 284 78 L 402 82" class="xray-svg-saddle" /><line x1="354" y1="86" x2="386" y2="188" class="xray-svg-seatpost" /></g>' },
+        drivetrain: { x: 43, y: 66.5, zoom: 1.9, svg: '<g><circle cx="236" cy="378" r="34" class="xray-svg-fill" /><path d="M 232 412 L 254 476" class="xray-svg-derailleur" /><circle cx="434" cy="408" r="44" class="xray-svg-fill" /><line x1="434" y1="408" x2="522" y2="422" class="xray-svg-crank" /><path d="M 240 356 L 434 368 M 254 476 L 434 458" class="xray-svg-chain" /></g>' },
+        brakes: { x: 74, y: 60, zoom: 2.15, svg: '<g><circle cx="718" cy="364" r="32" class="xray-svg-fill" /><circle cx="244" cy="378" r="28" class="xray-svg-fill is-secondary" /></g>' },
+        wheels: { x: 24, y: 48, zoom: 1.5, svg: '<g><circle cx="236" cy="375" r="142" class="xray-svg-rim" /><circle cx="723" cy="375" r="142" class="xray-svg-rim is-secondary" /></g>' },
+        tires: { x: 89, y: 78, zoom: 1.55, svg: '<g><circle cx="723" cy="375" r="157" class="xray-svg-tire" /><circle cx="236" cy="375" r="157" class="xray-svg-tire is-secondary" /></g>' }
+      },
+      mtb: {
+        frame: { x: 53, y: 42, zoom: 1.75, svg: '<g class="xray-svg-tubes"><path d="M 392 222 L 626 164 L 444 394 L 392 222 M 404 256 L 266 364 M 266 382 L 426 396 M 372 132 L 392 222 M 618 152 L 642 204" /></g>' },
+        fork: { x: 72, y: 45.5, zoom: 1.95, svg: '<line x1="664" y1="196" x2="722" y2="364" class="xray-svg-fork is-mtb" />' },
+        cockpit: { x: 66, y: 18, zoom: 2.15, svg: '<path d="M 596 116 L 642 114 L 716 122" class="xray-svg-cockpit" />' },
+        saddle: { x: 35, y: 19, zoom: 2.1, svg: '<g><path d="M 294 112 L 406 116" class="xray-svg-saddle" /><line x1="352" y1="120" x2="390" y2="218" class="xray-svg-seatpost" /></g>' },
+        drivetrain: { x: 44, y: 65, zoom: 1.9, svg: '<g><circle cx="236" cy="375" r="44" class="xray-svg-fill" /><path d="M 236 414 L 268 486" class="xray-svg-derailleur" /><circle cx="430" cy="400" r="30" class="xray-svg-fill" /><line x1="430" y1="400" x2="504" y2="402" class="xray-svg-crank" /><path d="M 244 338 L 430 374 M 268 486 L 430 426" class="xray-svg-chain" /></g>' },
+        brakes: { x: 75, y: 61, zoom: 2.15, svg: '<g><circle cx="722" cy="371" r="36" class="xray-svg-fill" /><circle cx="240" cy="376" r="30" class="xray-svg-fill is-secondary" /></g>' },
+        wheels: { x: 22, y: 46, zoom: 1.5, svg: '<g><circle cx="236" cy="373" r="133" class="xray-svg-rim is-mtb" /><circle cx="723" cy="373" r="133" class="xray-svg-rim is-mtb is-secondary" /></g>' },
+        tires: { x: 89.5, y: 78, zoom: 1.55, svg: '<g><circle cx="723" cy="373" r="152" class="xray-svg-tire is-mtb" /><circle cx="236" cy="373" r="152" class="xray-svg-tire is-mtb is-secondary" /></g>' }
+      }
+    }
+
+    function xrayMeshKey(bike) {
+      const cat = String(bike?.category || '').toLowerCase()
+      return (cat.includes('mtb') || cat === 'e-mtb') ? 'mtb' : 'road'
+    }
+
+    function buildPartDetails(bike, partId) {
+      if (partId === 'frame') {
+        const material = frameLabel(bike.frameMaterial)
+        const tech = confirmedText(bike.frameTechnology)
+        return {
+          title: 'Quadro',
+          subtitle: material,
+          summary: tech !== 'Não informado' ? `${material} · ${tech}` : material,
+          rows: [
+            ['Material', material],
+            ['Peso declarado', formatWeight(bike.weightKg, bike.weightApproximate)],
+            ['Categoria', categoryLabel(bike.category)],
+            ['Tecnologia', tech]
+          ],
+          extraHtml: '',
+          glossary: findGlossary(bike.frameTechnology || bike.frameMaterial),
+          calc: null
+        }
+      }
+      if (partId === 'fork') {
+        const model = confirmedText(bike.forkModel)
+        return {
+          title: 'Garfo / Suspensão',
+          subtitle: categoryLabel(bike.category),
+          summary: model,
+          rows: [
+            ['Modelo', model],
+            ['Proposta', categoryLabel(bike.category)]
+          ],
+          extraHtml: '',
+          glossary: findGlossary(bike.forkModel),
+          calc: null
+        }
+      }
+      if (partId === 'cockpit') {
+        const handlebar = confirmedText(bike.handlebar)
+        const stem = confirmedText(bike.stem)
+        return {
+          title: 'Cockpit',
+          subtitle: 'Guidão & Mesa',
+          summary: handlebar !== 'Não informado' ? handlebar : stem,
+          rows: [
+            ['Guidão', handlebar],
+            ['Mesa / Avanço', stem],
+            ['Proposta', categoryLabel(bike.category)]
+          ],
+          extraHtml: '',
+          glossary: null,
+          calc: null
+        }
+      }
+      if (partId === 'saddle') {
+        const saddleModel = confirmedText(bike.saddleModel)
+        const seatpost = confirmedText(bike.seatpost)
+        const cat = String(bike.category || '').toLowerCase()
+        const isRoadOrGravel = cat.startsWith('road') || cat === 'gravel' || cat === 'triathlon'
+        return {
+          title: 'Selim & Canote',
+          subtitle: categoryLabel(bike.category),
+          summary: saddleModel !== 'Não informado' ? saddleModel : seatpost,
+          rows: [
+            ['Selim', saddleModel],
+            ['Canote', seatpost]
+          ],
+          extraHtml: '',
+          glossary: null,
+          calc: isRoadOrGravel ? { href: `${BASE}/calculadoras/tamanho-road-bike/`, label: 'Calcular tamanho do quadro →' } : null
+        }
+      }
+      if (partId === 'drivetrain') {
+        const grp = formatGroupset(bike)
+        const gUrl = buildGearCalcUrl(bike)
+        const cat = String(bike.category || '').toLowerCase()
+        const pedalNote = (cat.startsWith('road') || cat === 'triathlon')
+          ? 'Vendidos à parte · padrão SPD-SL / Look'
+          : cat === 'mtb-infantil'
+            ? 'Plataforma (uso recreativo)'
+            : 'Vendidos à parte · padrão SPD clip'
+        return {
+          title: 'Transmissão',
+          subtitle: shiftingLabel(bike.shifting),
+          summary: grp,
+          rows: [
+            ['Grupo', grp],
+            ['Velocidades', bike.speeds ? `${bike.speeds}v` : 'Não informado'],
+            ['Acionamento', shiftingLabel(bike.shifting)],
+            ['Relação', formatGearing(bike)],
+            ['Pedais', pedalNote]
+          ],
+          extraHtml: !isMissingValue(grp) ? renderSpecTier(bike.groupset) : '',
+          glossary: findGlossary(bike.groupset),
+          calc: gUrl ? { href: gUrl, label: 'Simular marchas →' } : null
+        }
+      }
+      if (partId === 'brakes') {
+        const type = translateValue(bike.brakeType, { 'hydraulic-disc': 'Disco hidráulico', 'mechanical-disc': 'Disco mecânico', rim: 'Aro' })
+        const model = confirmedText(bike.brakeModel)
+        return {
+          title: 'Freios',
+          subtitle: type,
+          summary: model !== 'Não informado' ? model : type,
+          rows: [
+            ['Tipo', type],
+            ['Modelo', model]
+          ],
+          extraHtml: '',
+          glossary: findGlossary(bike.brakeModel),
+          calc: null
+        }
+      }
+      if (partId === 'wheels') {
+        const model = confirmedText(bike.wheelsModel)
+        const mat = wheelMaterialLabel(bike.wheelsMaterial)
+        return {
+          title: 'Rodas',
+          subtitle: mat || 'Conjunto de rodas',
+          summary: model,
+          rows: [
+            ['Modelo', model],
+            ['Material', mat || 'Não informado']
+          ],
+          extraHtml: mat ? `<span class="wheel-material-badge${mat === 'Carbono' ? ' is-carbon' : ''}">${escapeHtml(mat)}</span>` : '',
+          glossary: findGlossary(bike.wheelsModel),
+          calc: null
+        }
+      }
+      const tires = confirmedText(bike.tiresModel)
+      const width = Number.isFinite(Number(bike.tireWidthMm)) ? `${bike.tireWidthMm} mm` : 'Não informado'
+      const tubeless = bike.tubelessReady === true ? 'Sim' : bike.tubelessReady === false ? 'Não' : 'Não informado'
+      const tUrl = buildTireCalcUrl(bike)
+      return {
+        title: 'Pneus',
+        subtitle: Number.isFinite(Number(bike.tireWidthMm)) ? `${bike.tireWidthMm} mm` : 'Conjunto de pneus',
+        summary: formatTires(bike),
+        rows: [
+          ['Modelo', tires],
+          ['Largura', width],
+          ['Tubeless Ready', tubeless]
+        ],
+        extraHtml: '',
+        glossary: findGlossary(bike.tiresModel),
+        calc: tUrl ? { href: tUrl, label: 'Calcular pressão →', tireBikeId: bike.id } : null
+      }
+    }
+
+    function openPartXrayDialog(initialBike) {
       if (!zoomDialogEl) return
       const compared = (hasComparison() ? lastComparedIds.map(bikeById).filter(Boolean) : selectedIds.map(bikeById).filter(Boolean))
-      const bike = initialBike || compared[0]
-      if (!bike) return
-      const canXray = compared.length >= 2
-      let mode = (initialMode === 'xray' && canXray) ? 'xray' : (initialMode === 'loupe' ? 'loupe' : '3d')
-      let pairA = Math.max(0, compared.findIndex(b => b.id === bike.id))
-      let pairB = pairA === 0 ? 1 : 0
-      let xrayOpacity = 50
+      if (!compared.length && !initialBike) return
+      const pool = compared.length ? compared : [initialBike]
+      let bikeIndex = initialBike ? Math.max(0, pool.findIndex(b => b.id === initialBike.id)) : 0
+      let activePartId = null
       const reduced = prefersReducedMotion()
-      const coarse = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+      const MIN_SCALE = 1
+      const MAX_SCALE = 4
 
       function renderDialog() {
         teardownZoomLoop()
-        const activeBike = compared[pairA] || bike
-        const secondBike = compared[pairB] || compared[1] || activeBike
+        const activeBike = pool[bikeIndex] || pool[0]
+        const mesh = XRAY_MESHES[xrayMeshKey(activeBike)]
         const url = buildStoreUrl(activeBike)
         const fUrl = bikePageUrl(activeBike)
-        const specs = [
-          ['Categoria', categoryLabel(activeBike.category)],
-          ['Quadro', `${frameLabel(activeBike.frameMaterial)} (${confirmedText(activeBike.frameTechnology)})`],
-          ['Grupo', formatGroupset(activeBike)],
-          ['Rodas', confirmedText(activeBike.wheelsModel)],
-          ['Pneus', formatTires(activeBike)],
-          ['Preço observado', formatPrice(activeBike.priceLowest)]
-        ]
 
-        const modeTabs = `<div class="zoom-mode-tabs" role="tablist" aria-label="Modo de visualização">
-          <button type="button" role="tab" class="zoom-mode-tab${mode === '3d' ? ' is-active' : ''}" data-zoom-mode="3d" aria-selected="${mode === '3d'}"><i class="bi bi-box" aria-hidden="true"></i> Vista 3D</button>
-          <button type="button" role="tab" class="zoom-mode-tab${mode === 'loupe' ? ' is-active' : ''}" data-zoom-mode="loupe" aria-selected="${mode === 'loupe'}"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lupa 2.5x</button>
-          ${canXray ? `<button type="button" role="tab" class="zoom-mode-tab${mode === 'xray' ? ' is-active' : ''}" data-zoom-mode="xray" aria-selected="${mode === 'xray'}"><i class="bi bi-layers-half" aria-hidden="true"></i> X-Ray</button>` : ''}
-        </div>`
+        let scale = 1
+        let tx = 0
+        let ty = 0
+        let animTimer = 0
+        let isDragging = false
+        let dragMoved = false
+        let startX = 0
+        let startY = 0
+        let startTx = 0
+        let startTy = 0
+        const pointers = new Map()
+        let pinchStartDist = 0
+        let pinchStartScale = 1
 
-        let stageHtml = ''
-        let infoHtml = ''
-        if (mode === 'xray' && canXray) {
-          const selectOpts = (selectedIdx) => compared.map((item, i) => `<option value="${i}"${i === selectedIdx ? ' selected' : ''}>${escapeHtml(displayModel(item))}</option>`).join('')
-          stageHtml = `<div class="zoom-dialog-stage zoom-dialog-stage--xray" data-xray-stage>
-            <div class="xray-layer xray-layer--base">
-              <img src="${escapeHtml(imageUrl(activeBike))}" alt="${escapeHtml(bikeAlt(activeBike))}" width="960" height="600">
-            </div>
-            <div class="xray-layer xray-layer--overlay" data-xray-overlay style="opacity:${xrayOpacity / 100}">
-              <img src="${escapeHtml(imageUrl(secondBike))}" alt="${escapeHtml(bikeAlt(secondBike))}" width="960" height="600">
-            </div>
-            <span class="xray-badge xray-badge--a">A · ${escapeHtml(displayModel(activeBike))}</span>
-            <span class="xray-badge xray-badge--b">B · ${escapeHtml(displayModel(secondBike))}</span>
-          </div>`
-          infoHtml = `<div class="zoom-xray-controls">
-            <div class="xray-slider-wrap">
-              <label for="xray-opacity-range">Mistura A ↔ B <strong data-xray-pct>${xrayOpacity}%</strong></label>
-              <input id="xray-opacity-range" type="range" min="0" max="100" value="${xrayOpacity}" step="1">
-            </div>
-            <div class="xray-pair-controls">
-              ${compared.length > 2 ? `<label class="sr-only" for="xray-sel-a">Bike A</label><select id="xray-sel-a">${selectOpts(pairA)}</select><label class="sr-only" for="xray-sel-b">Bike B</label><select id="xray-sel-b">${selectOpts(pairB)}</select>` : ''}
-              <button type="button" class="xray-swap-btn" data-xray-swap><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Inverter ordem</button>
-            </div>
-            <p class="zoom-xray-disclaimer">Sobreposição ilustrativa em enquadramento 16:10 para leitura de proporção e postura — confira a geometria oficial em milímetros na ficha de cada modelo.</p>
-          </div>`
-        } else {
-          stageHtml = `<div class="zoom-dialog-stage zoom-dialog-stage--${mode}" data-zoom-stage>
-            <div class="zoom-3d-rig" data-zoom-rig>
-              <img src="${escapeHtml(imageUrl(activeBike))}" alt="${escapeHtml(bikeAlt(activeBike))}" width="960" height="600">
-            </div>
-            <div class="zoom-floor-shadow" data-zoom-shadow aria-hidden="true"></div>
-            <div class="zoom-specular" data-zoom-specular aria-hidden="true"></div>
-            ${mode === 'loupe' ? `<span class="zoom-loupe-hint"><i class="bi bi-arrows-move" aria-hidden="true"></i> ${coarse ? 'Arraste para inspecionar' : 'Mova o mouse para inspecionar'} · <button type="button" data-loupe-reset>Resetar</button></span>` : (!reduced && !coarse ? '<span class="zoom-loupe-hint">Mova o cursor para girar em 3D</span>' : '')}
-          </div>`
-          infoHtml = `<div class="zoom-dialog-info">
-            <div class="zoom-dialog-head">
-              <span>${escapeHtml(activeBike.brand)} · ${escapeHtml(activeBike.year)}</span>
-              <h2 id="zoom-dialog-title">${escapeHtml(displayModel(activeBike))}</h2>
-            </div>
-            <dl class="zoom-dialog-specs">
-              ${specs.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join('')}
-            </dl>
-            <div class="zoom-dialog-actions">
-              ${fUrl ? `<a class="spec-sheet-link" href="${escapeHtml(fUrl)}">Ficha completa <i class="bi bi-file-text" aria-hidden="true"></i></a>` : ''}
-              ${url ? `<a class="store-cta-link store-cta-link--lg" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(activeBike.id)}">Ver na TheBiker Shop <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : ''}
-            </div>
-          </div>`
-        }
+        const switcherHtml = pool.length >= 2
+          ? `<div class="xray-bike-switcher" role="tablist" aria-label="Selecionar bike para inspecionar">
+              ${pool.map((item, idx) => `<button type="button" role="tab" class="xray-bike-tab${idx === bikeIndex ? ' is-active' : ''}" data-xray-bike="${idx}" aria-selected="${idx === bikeIndex}">${escapeHtml(displayModel(item))}</button>`).join('')}
+            </div>`
+          : `<span class="xray-single-label">${escapeHtml(activeBike.brand)} · ${escapeHtml(displayModel(activeBike))}</span>`
+
+        const svgPartsHtml = XRAY_PARTS.map(part => {
+          const geo = mesh[part.id]
+          return `<g class="xray-svg-part" data-svg-part="${part.id}">${geo.svg}</g>`
+        }).join('')
+
+        const hotspotsHtml = XRAY_PARTS.map(part => {
+          const geo = mesh[part.id]
+          return `<button type="button" class="xray-hotspot" data-part="${part.id}" style="left:${geo.x}%;top:${geo.y}%" aria-label="Inspecionar ${escapeHtml(part.label)}" aria-pressed="false">
+            <span class="xray-hotspot-dot" aria-hidden="true"></span>
+            <span class="xray-hotspot-tag" aria-hidden="true">${escapeHtml(part.chip)}</span>
+          </button>`
+        }).join('')
+
+        const chipsHtml = XRAY_PARTS.map(part => {
+          return `<button type="button" class="xray-part-chip" data-part-chip="${part.id}" aria-pressed="false">
+            <i class="bi ${part.icon}" aria-hidden="true"></i>
+            <span>${escapeHtml(part.chip)}</span>
+          </button>`
+        }).join('')
 
         zoomDialogEl.innerHTML = `<div class="zoom-dialog-inner">
           <div class="zoom-dialog-topbar">
-            ${modeTabs}
-            <button type="button" class="zoom-dialog-close" data-zoom-close aria-label="Fechar visualização"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            ${switcherHtml}
+            <div class="xray-toolbar-right">
+              <div class="xray-zoom-controls" aria-label="Controle de zoom">
+                <button type="button" class="xray-zoom-btn" data-zoom-out aria-label="Diminuir zoom"><i class="bi bi-dash" aria-hidden="true"></i></button>
+                <span class="xray-zoom-readout" data-zoom-readout aria-live="polite">100%</span>
+                <button type="button" class="xray-zoom-btn" data-zoom-in aria-label="Aumentar zoom"><i class="bi bi-plus" aria-hidden="true"></i></button>
+                <button type="button" class="xray-zoom-btn xray-zoom-btn--reset" data-zoom-reset aria-label="Resetar zoom para 1x" disabled>1x</button>
+              </div>
+              <button type="button" class="zoom-dialog-close" data-zoom-close aria-label="Fechar Raio-X"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            </div>
           </div>
-          ${stageHtml}
-          ${infoHtml}
+          <div class="xray-stage-shell">
+            <div class="zoom-dialog-stage zoom-dialog-stage--xray-parts" data-xray-stage>
+              <div class="xray-canvas" data-xray-canvas>
+                <img src="${escapeHtml(hdImageUrl(activeBike))}" data-fallback-src="${escapeHtml(imageUrl(activeBike))}" alt="${escapeHtml(bikeAlt(activeBike))}" width="2048" height="1280" decoding="async" fetchpriority="high" draggable="false">
+                <svg class="xray-svg-overlay" data-xray-svg viewBox="0 0 960 600" style="--xray-mask-url:url(&quot;${escapeHtml(hdImageUrl(activeBike))}&quot;)" aria-hidden="true">${svgPartsHtml}</svg>
+                ${hotspotsHtml}
+              </div>
+              <span class="xray-stage-hint" data-stage-hint>Clique em uma peça para inspecionar · Scroll ou +/− para zoom até 4x</span>
+            </div>
+            <aside class="xray-part-overlay" data-part-overlay aria-live="polite" hidden></aside>
+          </div>
+          <div class="xray-part-bar" aria-label="Selecionar peça">
+            <div class="xray-part-bar__chips">${chipsHtml}</div>
+            <button type="button" class="xray-fullbike-btn" data-fullbike-btn hidden>Ver bike inteira</button>
+          </div>
+          <div class="zoom-dialog-footer">
+            <div class="zoom-dialog-head">
+              <span>${escapeHtml(activeBike.brand)} · ${escapeHtml(activeBike.year)} · ${escapeHtml(categoryLabel(activeBike.category))}</span>
+              <h2 id="zoom-dialog-title">${escapeHtml(displayModel(activeBike))}</h2>
+            </div>
+            <div class="zoom-dialog-footer-meta">
+              <strong class="xray-footer-price">${escapeHtml(formatPrice(activeBike.priceLowest))}</strong>
+              <div class="zoom-dialog-actions">
+                ${fUrl ? `<a class="spec-sheet-link" href="${escapeHtml(fUrl)}">Ficha completa <i class="bi bi-file-text" aria-hidden="true"></i></a>` : ''}
+                ${url ? `<a class="store-cta-link store-cta-link--lg" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-store-bike="${escapeHtml(activeBike.id)}">Ver na TheBiker Shop <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>` : ''}
+              </div>
+            </div>
+          </div>
         </div>`
 
-        zoomDialogEl.querySelectorAll('[data-zoom-mode]').forEach(tab => {
-          tab.addEventListener('click', () => {
-            const next = tab.getAttribute('data-zoom-mode')
-            if (next && next !== mode) {
-              mode = next
-              if (typeof TheBikerBlog.trackCompareShowroom === 'function') {
-                TheBikerBlog.trackCompareShowroom(mode, compared.map(b => b.id))
+        const stage = zoomDialogEl.querySelector('[data-xray-stage]')
+        const canvas = zoomDialogEl.querySelector('[data-xray-canvas]')
+        const overlayEl = zoomDialogEl.querySelector('[data-part-overlay]')
+        const readoutEl = zoomDialogEl.querySelector('[data-zoom-readout]')
+        const zoomOutBtn = zoomDialogEl.querySelector('[data-zoom-out]')
+        const zoomInBtn = zoomDialogEl.querySelector('[data-zoom-in]')
+        const resetBtn = zoomDialogEl.querySelector('[data-zoom-reset]')
+        const fullBikeBtn = zoomDialogEl.querySelector('[data-fullbike-btn]')
+        const hintEl = zoomDialogEl.querySelector('[data-stage-hint]')
+        const closeBtn = zoomDialogEl.querySelector('[data-zoom-close]')
+        const imgEl = canvas.querySelector('img')
+        const svgOverlayEl = canvas.querySelector('[data-xray-svg]')
+        if (imgEl) {
+          imgEl.addEventListener('error', () => {
+            const fb = imgEl.getAttribute('data-fallback-src')
+            if (fb && imgEl.getAttribute('src') !== fb) {
+              imgEl.setAttribute('src', fb)
+              if (svgOverlayEl) svgOverlayEl.style.setProperty('--xray-mask-url', `url("${fb}")`)
+            }
+          }, { once: true })
+        }
+
+        function clampTransform(nextScale, nextTx, nextTy) {
+          const s = Math.max(MIN_SCALE, Math.min(MAX_SCALE, nextScale))
+          if (s <= 1.001) return { scale: 1, tx: 0, ty: 0 }
+          const stageRect = stage.getBoundingClientRect()
+          const baseW = canvas.offsetWidth || stageRect.width
+          const baseH = canvas.offsetHeight || stageRect.height
+          const maxTx = Math.max(0, (baseW * s - stageRect.width) / 2) + baseW * 0.24
+          const maxTy = Math.max(0, (baseH * s - stageRect.height) / 2) + baseH * 0.2
+          return {
+            scale: s,
+            tx: Math.max(-maxTx, Math.min(maxTx, nextTx)),
+            ty: Math.max(-maxTy, Math.min(maxTy, nextTy))
+          }
+        }
+
+        function updateUiState() {
+          const pct = Math.round(scale * 100)
+          if (readoutEl) readoutEl.textContent = `${pct}%`
+          if (zoomOutBtn) zoomOutBtn.disabled = scale <= MIN_SCALE + 0.01
+          if (zoomInBtn) zoomInBtn.disabled = scale >= MAX_SCALE - 0.01
+          const pristine = scale <= MIN_SCALE + 0.01 && !activePartId
+          if (resetBtn) resetBtn.disabled = pristine
+          if (fullBikeBtn) fullBikeBtn.hidden = pristine
+          if (hintEl) hintEl.hidden = !pristine
+          stage.classList.toggle('is-zoomed', scale > 1.01)
+        }
+
+        function applyTransform(nextScale, nextTx, nextTy, animate) {
+          const clamped = clampTransform(nextScale, nextTx, nextTy)
+          scale = clamped.scale
+          tx = clamped.tx
+          ty = clamped.ty
+          if (animTimer) { window.clearTimeout(animTimer); animTimer = 0 }
+          if (animate && !reduced) {
+            canvas.classList.add('is-animating')
+            animTimer = window.setTimeout(() => { canvas.classList.remove('is-animating') }, 360)
+          } else {
+            canvas.classList.remove('is-animating')
+          }
+          canvas.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`
+          canvas.style.setProperty('--xray-pin-scale', (1 / Math.pow(scale, 0.78)).toFixed(3))
+          updateUiState()
+        }
+
+        function zoomAroundClientPoint(nextScale, clientX, clientY, animate) {
+          const stageRect = stage.getBoundingClientRect()
+          const s = Math.max(MIN_SCALE, Math.min(MAX_SCALE, nextScale))
+          if (s <= 1.001) {
+            applyTransform(1, 0, 0, animate)
+            return
+          }
+          const cx = clientX - (stageRect.left + stageRect.width / 2)
+          const cy = clientY - (stageRect.top + stageRect.height / 2)
+          const ratio = s / scale
+          const nextTx = cx - (cx - tx) * ratio
+          const nextTy = cy - (cy - ty) * ratio
+          applyTransform(s, nextTx, nextTy, animate)
+        }
+
+        function focusPart(partId, shouldZoom) {
+          const geo = mesh[partId]
+          if (!geo) return
+          const baseW = canvas.offsetWidth || 640
+          const baseH = canvas.offsetHeight || 400
+          const s = geo.zoom
+          const partOffsetX = (geo.x / 100 - 0.5) * baseW
+          const partOffsetY = (geo.y / 100 - 0.5) * baseH
+          let nextTx = -partOffsetX * s
+          let nextTy = -partOffsetY * s
+          if (window.innerWidth > 760) {
+            const stageW = stage.clientWidth || baseW
+            // Shift bike toward the open half opposite the floating card
+            nextTx += geo.x >= 50 ? stageW * 0.14 : -stageW * 0.14
+          }
+          if (shouldZoom) applyTransform(s, nextTx, nextTy, true)
+        }
+
+        function renderOverlay(partId) {
+          if (!overlayEl) return
+          if (!partId) {
+            overlayEl.hidden = true
+            overlayEl.classList.remove('is-left', 'is-right')
+            overlayEl.innerHTML = ''
+            return
+          }
+          const geo = mesh[partId]
+          const details = buildPartDetails(activeBike, partId)
+          const sideClass = geo.x >= 50 ? 'is-left' : 'is-right'
+          overlayEl.classList.remove('is-left', 'is-right')
+          overlayEl.classList.add(sideClass)
+          const SHORT_SPEC_KEYS = new Set(['Velocidades', 'Acionamento', 'Material', 'Largura', 'Tubeless Ready', 'Tipo', 'Peso declarado'])
+          const glossaryHtml = details.glossary
+            ? `<details class="xray-overlay-glossary">
+                <summary><i class="bi bi-info-circle" aria-hidden="true"></i><span>${escapeHtml(details.glossary.title)}</span></summary>
+                <p>${escapeHtml(details.glossary.text)} <a href="${BASE}${escapeHtml(details.glossary.href)}">${escapeHtml(details.glossary.linkLabel)} →</a></p>
+              </details>`
+            : ''
+          const calcHtml = details.calc
+            ? (details.calc.tireBikeId
+              ? `<button type="button" class="cell-calc-link cell-calc-btn xray-overlay-calc" data-tire-calc-bike="${escapeHtml(details.calc.tireBikeId)}">${escapeHtml(details.calc.label)}</button>`
+              : `<a class="cell-calc-link xray-overlay-calc" href="${escapeHtml(details.calc.href)}">${escapeHtml(details.calc.label)}</a>`)
+            : ''
+          const metaRowHtml = (details.extraHtml || calcHtml)
+            ? `<div class="xray-overlay-meta-row">${details.extraHtml || ''}${calcHtml}</div>`
+            : ''
+          const compareHtml = pool.length >= 2
+            ? `<div class="xray-overlay-compare">
+                <span class="xray-overlay-compare__title">Na sua comparação</span>
+                <ul>
+                  ${pool.map((item, idx) => {
+                    const itemDetails = buildPartDetails(item, partId)
+                    const current = idx === bikeIndex
+                    return `<li><button type="button" class="xray-compare-row${current ? ' is-current' : ''}" data-overlay-bike="${idx}" aria-pressed="${current}">
+                      <strong>${escapeHtml(displayModel(item))}</strong>
+                      <span>${escapeHtml(itemDetails.summary)}</span>
+                    </button></li>`
+                  }).join('')}
+                </ul>
+              </div>`
+            : ''
+
+          overlayEl.innerHTML = `<div class="xray-overlay-head">
+              <div>
+                <span class="xray-overlay-kicker"><i class="xray-overlay-dot" aria-hidden="true"></i>Raio-X</span>
+                <h3>${escapeHtml(details.title)}</h3>
+              </div>
+              <button type="button" class="xray-overlay-close" data-overlay-close aria-label="Fechar detalhes da peça"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            </div>
+            <dl class="xray-overlay-specs">
+              ${details.rows.map(([k, v]) => `<div class="${SHORT_SPEC_KEYS.has(k) ? '' : 'is-wide'}"><dt>${escapeHtml(k)}</dt><dd${isMissingValue(v) ? ' class="is-missing"' : ''}>${escapeHtml(v)}</dd></div>`).join('')}
+            </dl>
+            ${metaRowHtml}
+            ${glossaryHtml}
+            ${compareHtml}`
+          overlayEl.hidden = false
+
+          const closeOverlayBtn = overlayEl.querySelector('[data-overlay-close]')
+          if (closeOverlayBtn) closeOverlayBtn.addEventListener('click', () => selectPart(null, true))
+          overlayEl.querySelectorAll('[data-overlay-bike]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-overlay-bike'))
+              if (!Number.isNaN(idx) && idx !== bikeIndex) {
+                bikeIndex = idx
+                renderDialog()
               }
+            })
+          })
+        }
+
+        function syncPartHighlight() {
+          zoomDialogEl.querySelectorAll('[data-svg-part]').forEach(el => {
+            el.classList.toggle('is-active', el.getAttribute('data-svg-part') === activePartId)
+          })
+          zoomDialogEl.querySelectorAll('[data-part]').forEach(el => {
+            const on = el.getAttribute('data-part') === activePartId
+            el.classList.toggle('is-active', on)
+            el.setAttribute('aria-pressed', String(on))
+          })
+          zoomDialogEl.querySelectorAll('[data-part-chip]').forEach(el => {
+            const on = el.getAttribute('data-part-chip') === activePartId
+            el.classList.toggle('is-active', on)
+            el.setAttribute('aria-pressed', String(on))
+          })
+        }
+
+        function selectPart(partId, shouldZoom) {
+          if (partId && partId === activePartId) {
+            activePartId = null
+          } else {
+            activePartId = partId || null
+          }
+          syncPartHighlight()
+          renderOverlay(activePartId)
+          if (activePartId) {
+            focusPart(activePartId, shouldZoom)
+          } else if (shouldZoom) {
+            applyTransform(1, 0, 0, true)
+          }
+          updateUiState()
+        }
+
+        function resetView() {
+          activePartId = null
+          syncPartHighlight()
+          renderOverlay(null)
+          applyTransform(1, 0, 0, true)
+        }
+
+        // Initial wiring
+        zoomDialogEl.querySelectorAll('[data-xray-bike]').forEach(tab => {
+          tab.addEventListener('click', () => {
+            const idx = Number(tab.getAttribute('data-xray-bike'))
+            if (!Number.isNaN(idx) && idx !== bikeIndex) {
+              bikeIndex = idx
               renderDialog()
             }
           })
         })
-        const closeBtn = zoomDialogEl.querySelector('[data-zoom-close]')
+        zoomDialogEl.querySelectorAll('[data-part]').forEach(btn => {
+          btn.addEventListener('click', ev => {
+            ev.stopPropagation()
+            selectPart(btn.getAttribute('data-part'), true)
+          })
+        })
+        zoomDialogEl.querySelectorAll('[data-part-chip]').forEach(btn => {
+          btn.addEventListener('click', () => selectPart(btn.getAttribute('data-part-chip'), true))
+        })
         if (closeBtn) closeBtn.addEventListener('click', () => { teardownZoomLoop(); zoomDialogEl.close() })
+        if (resetBtn) resetBtn.addEventListener('click', resetView)
+        if (fullBikeBtn) fullBikeBtn.addEventListener('click', resetView)
+        if (zoomInBtn) {
+          zoomInBtn.addEventListener('click', () => {
+            const rect = stage.getBoundingClientRect()
+            zoomAroundClientPoint(scale + 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2, true)
+          })
+        }
+        if (zoomOutBtn) {
+          zoomOutBtn.addEventListener('click', () => {
+            const rect = stage.getBoundingClientRect()
+            zoomAroundClientPoint(scale - 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2, true)
+          })
+        }
 
-        if (mode === '3d' && !reduced && !coarse) {
-          const stage = zoomDialogEl.querySelector('[data-zoom-stage]')
-          const rig = zoomDialogEl.querySelector('[data-zoom-rig]')
-          const shadow = zoomDialogEl.querySelector('[data-zoom-shadow]')
-          const specular = zoomDialogEl.querySelector('[data-zoom-specular]')
-          if (stage && rig) {
-            let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0, rafId = 0, running = false
-            const step = () => {
-              curRx += (targetRx - curRx) * 0.14
-              curRy += (targetRy - curRy) * 0.14
-              rig.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg) translateZ(14px)`
-              if (shadow) shadow.style.transform = `translate3d(${(-curRy * 2.2).toFixed(1)}px, 0, 0) scaleX(${(1 - Math.abs(curRy) * 0.008).toFixed(3)})`
-              if (Math.abs(targetRx - curRx) > 0.04 || Math.abs(targetRy - curRy) > 0.04) {
-                rafId = window.requestAnimationFrame(step)
-              } else {
-                running = false
-              }
-            }
-            const onMove = ev => {
-              const rect = stage.getBoundingClientRect()
-              const px = (ev.clientX - rect.left) / rect.width - 0.5
-              const py = (ev.clientY - rect.top) / rect.height - 0.5
-              targetRy = px * 16
-              targetRx = -py * 10
-              if (specular) {
-                specular.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`)
-                specular.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`)
-                specular.style.opacity = '1'
-              }
-              if (!running) { running = true; rafId = window.requestAnimationFrame(step) }
-            }
-            const onLeave = () => {
-              targetRx = 0; targetRy = 0
-              if (specular) specular.style.opacity = '0'
-              if (!running) { running = true; rafId = window.requestAnimationFrame(step) }
-            }
-            stage.addEventListener('pointermove', onMove)
-            stage.addEventListener('pointerleave', onLeave)
-            activeZoomCleanup = () => {
-              if (rafId) window.cancelAnimationFrame(rafId)
-              stage.removeEventListener('pointermove', onMove)
-              stage.removeEventListener('pointerleave', onLeave)
+        const onWheel = ev => {
+          ev.preventDefault()
+          const factor = ev.deltaY < 0 ? 1.18 : 1 / 1.18
+          zoomAroundClientPoint(scale * factor, ev.clientX, ev.clientY, false)
+        }
+
+        const onPointerDown = ev => {
+          if (ev.target.closest('button, a, [data-part-overlay]')) return
+          pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY })
+          if (pointers.size === 2) {
+            const pts = Array.from(pointers.values())
+            pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y)
+            pinchStartScale = scale
+            isDragging = false
+            return
+          }
+          if (pointers.size === 1) {
+            isDragging = true
+            dragMoved = false
+            startX = ev.clientX
+            startY = ev.clientY
+            startTx = tx
+            startTy = ty
+            if (scale > 1.01) stage.classList.add('is-panning')
+            if (stage.setPointerCapture) {
+              try { stage.setPointerCapture(ev.pointerId) } catch (e) {}
             }
           }
-        } else if (mode === 'loupe') {
-          const stage = zoomDialogEl.querySelector('[data-zoom-stage]')
-          const img = stage && stage.querySelector('img')
-          const resetBtn = zoomDialogEl.querySelector('[data-loupe-reset]')
-          if (stage && img) {
-            img.style.transformOrigin = '50% 50%'
-            img.style.transform = 'scale(2.5)'
-            const applyLoupe = (clientX, clientY) => {
-              const rect = stage.getBoundingClientRect()
-              const ox = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100))
-              const oy = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100))
-              img.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`
-              img.style.transform = 'scale(2.5)'
-            }
-            const onMove = ev => applyLoupe(ev.clientX, ev.clientY)
-            stage.addEventListener('pointermove', onMove)
-            stage.addEventListener('pointerdown', onMove)
-            if (resetBtn) {
-              resetBtn.addEventListener('click', () => {
-                img.style.transformOrigin = '50% 50%'
-                img.style.transform = 'scale(1)'
-              })
-            }
-            activeZoomCleanup = () => {
-              stage.removeEventListener('pointermove', onMove)
-              stage.removeEventListener('pointerdown', onMove)
-            }
+        }
+
+        const onPointerMove = ev => {
+          if (pointers.has(ev.pointerId)) pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY })
+          if (pointers.size === 2 && pinchStartDist > 0) {
+            const pts = Array.from(pointers.values())
+            const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y)
+            const midX = (pts[0].x + pts[1].x) / 2
+            const midY = (pts[0].y + pts[1].y) / 2
+            zoomAroundClientPoint(pinchStartScale * (dist / pinchStartDist), midX, midY, false)
+            return
           }
-        } else if (mode === 'xray') {
-          const range = zoomDialogEl.querySelector('#xray-opacity-range')
-          const overlay = zoomDialogEl.querySelector('[data-xray-overlay]')
-          const pct = zoomDialogEl.querySelector('[data-xray-pct]')
-          const swapBtn = zoomDialogEl.querySelector('[data-xray-swap]')
-          const selA = zoomDialogEl.querySelector('#xray-sel-a')
-          const selB = zoomDialogEl.querySelector('#xray-sel-b')
-          if (range && overlay) {
-            range.addEventListener('input', () => {
-              xrayOpacity = Number(range.value)
-              overlay.style.opacity = String(xrayOpacity / 100)
-              if (pct) pct.textContent = `${xrayOpacity}%`
-            })
+          if (!isDragging || scale <= 1.01) return
+          const dx = ev.clientX - startX
+          const dy = ev.clientY - startY
+          if (Math.hypot(dx, dy) > 5) dragMoved = true
+          if (dragMoved) applyTransform(scale, startTx + dx, startTy + dy, false)
+        }
+
+        const onPointerUp = ev => {
+          pointers.delete(ev.pointerId)
+          if (pointers.size < 2) pinchStartDist = 0
+          if (pointers.size === 0) {
+            isDragging = false
+            stage.classList.remove('is-panning')
           }
-          if (swapBtn) {
-            swapBtn.addEventListener('click', () => {
-              const tmp = pairA; pairA = pairB; pairB = tmp
-              renderDialog()
-            })
+        }
+
+        const onDblClick = ev => {
+          if (ev.target.closest('button, a, [data-part-overlay]')) return
+          if (scale > 1.2) {
+            applyTransform(1, 0, 0, true)
+          } else {
+            zoomAroundClientPoint(2.2, ev.clientX, ev.clientY, true)
           }
-          if (selA) {
-            selA.addEventListener('change', () => {
-              const val = Number(selA.value)
-              if (val === pairB) pairB = pairA
-              pairA = val
-              renderDialog()
-            })
+        }
+
+        const onKeyDown = ev => {
+          if (!zoomDialogEl.open) return
+          if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return
+          if (ev.key === '+' || ev.key === '=') {
+            ev.preventDefault()
+            const rect = stage.getBoundingClientRect()
+            zoomAroundClientPoint(scale + 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2, true)
+          } else if (ev.key === '-' || ev.key === '_') {
+            ev.preventDefault()
+            const rect = stage.getBoundingClientRect()
+            zoomAroundClientPoint(scale - 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2, true)
+          } else if (ev.key === '0') {
+            ev.preventDefault()
+            resetView()
+          } else if (ev.key === 'Escape' && activePartId) {
+            ev.preventDefault()
+            selectPart(null, true)
           }
-          if (selB) {
-            selB.addEventListener('change', () => {
-              const val = Number(selB.value)
-              if (val === pairA) pairA = pairB
-              pairB = val
-              renderDialog()
-            })
-          }
+        }
+
+        const onResize = () => {
+          applyTransform(scale, tx, ty, false)
+        }
+
+        stage.addEventListener('wheel', onWheel, { passive: false })
+        stage.addEventListener('pointerdown', onPointerDown)
+        stage.addEventListener('pointermove', onPointerMove)
+        stage.addEventListener('pointerup', onPointerUp)
+        stage.addEventListener('pointercancel', onPointerUp)
+        stage.addEventListener('dblclick', onDblClick)
+        zoomDialogEl.addEventListener('keydown', onKeyDown)
+        window.addEventListener('resize', onResize, { passive: true })
+
+        activeZoomCleanup = () => {
+          if (animTimer) window.clearTimeout(animTimer)
+          stage.removeEventListener('wheel', onWheel)
+          stage.removeEventListener('pointerdown', onPointerDown)
+          stage.removeEventListener('pointermove', onPointerMove)
+          stage.removeEventListener('pointerup', onPointerUp)
+          stage.removeEventListener('pointercancel', onPointerUp)
+          stage.removeEventListener('dblclick', onDblClick)
+          zoomDialogEl.removeEventListener('keydown', onKeyDown)
+          window.removeEventListener('resize', onResize)
+        }
+
+        if (activePartId) {
+          syncPartHighlight()
+          renderOverlay(activePartId)
+          window.requestAnimationFrame(() => {
+            focusPart(activePartId, true)
+            updateUiState()
+          })
+        } else {
+          updateUiState()
         }
       }
 
       renderDialog()
       if (typeof TheBikerBlog.trackCompareShowroom === 'function') {
-        TheBikerBlog.trackCompareShowroom(mode, compared.map(b => b.id))
+        TheBikerBlog.trackCompareShowroom('xray_parts', pool.map(b => b.id))
       }
       if (!zoomDialogEl.open) {
         if (typeof zoomDialogEl.showModal === 'function') zoomDialogEl.showModal()
         else zoomDialogEl.setAttribute('open', '')
       }
-      const activeTab = zoomDialogEl.querySelector('.zoom-mode-tab.is-active')
-      if (activeTab && typeof activeTab.focus === 'function') activeTab.focus({ preventScroll: true })
+      const initialFocus = zoomDialogEl.querySelector('[data-zoom-close]')
+      if (initialFocus && typeof initialFocus.focus === 'function') initialFocus.focus({ preventScroll: true })
     }
 
     function updateStickyBar() {
@@ -1145,8 +1782,7 @@
         if (gUrl) extraMarkup += `<a class="cell-calc-link" href="${escapeHtml(gUrl)}">Simular marchas →</a>`
       }
       if (row.spec.key === 'tiresModel' && !missing) {
-        const tUrl = buildTireCalcUrl(bike)
-        if (tUrl) extraMarkup += `<a class="cell-calc-link" href="${escapeHtml(tUrl)}">Calcular pressão →</a>`
+        extraMarkup += `<button type="button" class="cell-calc-link cell-calc-btn" data-tire-calc-bike="${escapeHtml(bike.id)}">Calcular pressão →</button>`
       }
 
       const glossary = findGlossary(value)
@@ -1167,7 +1803,10 @@
           ? `<small class="mobile-delta${row.deltas[index] === 0 ? ' is-base' : ''}">${escapeHtml(delta)}</small>`
           : ''
         const tierMarkup = row.spec.key === 'groupset' && !missing ? renderSpecTier(selected[index].groupset) : ''
-        return `<p${missing ? ' class="is-missing"' : ''}><span>${escapeHtml(selected[index].brand)} ${escapeHtml(displayModel(selected[index]))}</span><strong>${escapeHtml(value)}${deltaMarkup}${tierMarkup}</strong></p>`
+        const tireBtnMarkup = row.spec.key === 'tiresModel' && !missing
+          ? `<br><button type="button" class="cell-calc-link cell-calc-btn" data-tire-calc-bike="${escapeHtml(selected[index].id)}">Calcular pressão →</button>`
+          : ''
+        return `<p${missing ? ' class="is-missing"' : ''}><span>${escapeHtml(selected[index].brand)} ${escapeHtml(displayModel(selected[index]))}</span><strong>${escapeHtml(value)}${deltaMarkup}${tierMarkup}${tireBtnMarkup}</strong></p>`
       }).join('')
       return `<section class="mobile-criteria-card${row.different ? ' has-difference' : ''}">
         <h3><span><i class="bi ${row.spec.icon}" aria-hidden="true"></i>${escapeHtml(row.spec.label)}</span>${row.different ? '<b class="criteria-flag" aria-label="Difere entre os modelos">Δ</b>' : ''}</h3>
@@ -1213,9 +1852,9 @@
         <th class="criteria-col" scope="col"><span class="th-kicker">Ficha técnica</span>Critério</th>
         ${selected.map((bike, index) => `<th scope="col" class="bike-col" data-bike-index="${index}">
           <div class="th-bike th-bike--studio">
-            <button type="button" class="th-bike-stage" data-zoom-bike="${escapeHtml(bike.id)}" aria-label="Abrir showroom 3D de ${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}">
+            <button type="button" class="th-bike-stage" data-zoom-bike="${escapeHtml(bike.id)}" aria-label="Abrir Raio-X das peças de ${escapeHtml(bike.brand)} ${escapeHtml(displayModel(bike))}">
               <img src="${escapeHtml(imageUrl(bike))}" alt="${escapeHtml(bikeAlt(bike))}" width="240" height="150" loading="eager">
-              <span class="th-bike-zoom-badge" aria-hidden="true"><i class="bi bi-box"></i></span>
+              <span class="th-bike-zoom-badge" aria-hidden="true"><i class="bi bi-crosshair"></i></span>
             </button>
             <div class="th-bike-copy">
               <span>${escapeHtml(bike.brand)}</span>
@@ -1228,7 +1867,7 @@
       headerEl.querySelectorAll('[data-zoom-bike]').forEach(btn => {
         btn.addEventListener('click', () => {
           const bike = bikeById(btn.getAttribute('data-zoom-bike'))
-          openShowroomDialog(bike, '3d')
+          openPartXrayDialog(bike)
         })
       })
 
@@ -1528,11 +2167,33 @@
         if (event.target === zoomDialogEl) {
           teardownZoomLoop()
           zoomDialogEl.close()
+          return
+        }
+        const tireBtn = event.target.closest && event.target.closest('[data-tire-calc-bike]')
+        if (tireBtn) {
+          const bike = bikeById(tireBtn.getAttribute('data-tire-calc-bike'))
+          if (bike) openTireQuickDialog(bike)
+          return
+        }
+        const storeLink = event.target.closest && event.target.closest('[data-store-bike]')
+        if (storeLink && window.TheBikerBlog && typeof window.TheBikerBlog.track === 'function') {
+          window.TheBikerBlog.track('commerce', 'store_click', storeLink.getAttribute('data-store-bike'))
         }
       })
       zoomDialogEl.addEventListener('close', teardownZoomLoop)
     }
+    if (tireDialogEl) {
+      tireDialogEl.addEventListener('click', event => {
+        if (event.target === tireDialogEl) tireDialogEl.close()
+      })
+    }
     container.addEventListener('click', event => {
+      const tireBtn = event.target.closest && event.target.closest('[data-tire-calc-bike]')
+      if (tireBtn) {
+        const bike = bikeById(tireBtn.getAttribute('data-tire-calc-bike'))
+        if (bike) openTireQuickDialog(bike)
+        return
+      }
       const storeLink = event.target.closest && event.target.closest('[data-store-bike]')
       if (storeLink && window.TheBikerBlog && typeof window.TheBikerBlog.track === 'function') {
         window.TheBikerBlog.track('commerce', 'store_click', storeLink.getAttribute('data-store-bike'))
@@ -1562,7 +2223,7 @@
       })
     }
     if (xrayBtnEl) {
-      xrayBtnEl.addEventListener('click', () => openShowroomDialog(null, 'xray'))
+      xrayBtnEl.addEventListener('click', () => openPartXrayDialog(null))
     }
     if (shareBtnEl) shareBtnEl.addEventListener('click', () => openComparisonShare('share'))
     if ('IntersectionObserver' in window) {

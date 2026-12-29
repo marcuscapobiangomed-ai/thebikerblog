@@ -19,7 +19,7 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "Web",
       "inLanguage": "pt-BR",
-      "description": "Ferramenta técnica gratuita para comparar até 3 bicicletas verificadas no Brasil em 14 critérios, com visualização 3D, lupa e sobreposição X-Ray."
+      "description": "Ferramenta técnica gratuita para comparar até 3 bicicletas verificadas no Brasil em 14 critérios, com Raio-X interativo das peças e zoom livre até 4x."
     },
     {
       "@type": "BreadcrumbList",
@@ -47,10 +47,10 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
     <div class="comparator-hero-copy">
       <span class="comparator-hero-kicker"><i class="bi bi-cpu" aria-hidden="true"></i> Painel técnico · TheBiker</span>
       <h1>Comparador de<br><span>bicicletas</span></h1>
-      <p class="page-subtitle">Escolha 2 ou 3 modelos e compare 14 critérios confirmados lado a lado, com nível de grupo, resumo objetivo, Vista 3D, Lupa 2.5x e sobreposição X-Ray.</p>
+      <p class="page-subtitle">Escolha 2 ou 3 modelos e compare 14 critérios confirmados lado a lado, com nível de grupo, resumo objetivo, Raio-X das peças e zoom até&nbsp;4x.</p>
       <ul class="comparator-hero-chips" aria-label="Recursos do comparador">
         <li><i class="bi bi-columns-gap" aria-hidden="true"></i> 14 critérios</li>
-        <li><i class="bi bi-layers-half" aria-hidden="true"></i> 3D &amp; X-Ray</li>
+        <li><i class="bi bi-crosshair" aria-hidden="true"></i> Raio-X das peças</li>
         <li><i class="bi bi-shield-check" aria-hidden="true"></i> Dados conferidos</li>
       </ul>
     </div>
@@ -133,8 +133,8 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
         </div>
         <div class="comparison-heading-aside">
           <button id="open-xray-button" class="xray-compare-button" type="button" hidden>
-            <i class="bi bi-layers-half" aria-hidden="true"></i>
-            <span>X-Ray</span>
+            <i class="bi bi-crosshair" aria-hidden="true"></i>
+            <span>Raio-X das peças</span>
           </button>
           <button id="toggle-diff-only" class="diff-only-toggle" type="button" aria-pressed="false" hidden>
             <i class="bi bi-funnel" aria-hidden="true"></i>
@@ -208,7 +208,9 @@ image_alt: "Comparador técnico lado a lado de bicicletas do TheBiker Blog"
   <button id="mobile-compare-button" type="button" disabled>Comparar</button>
 </div>
 <dialog id="bike-zoom-dialog" class="bike-zoom-dialog" aria-labelledby="zoom-dialog-title"></dialog>
+<dialog id="tire-quick-dialog" class="tire-quick-dialog" aria-labelledby="tire-quick-title"></dialog>
 </div>
 
 <script src="{{ site.baseurl }}/assets/js/catalog.js"></script>
-<script src="{{ site.baseurl }}/assets/js/comparator.js?v=13"></script>
+<script src="{{ site.baseurl }}/assets/js/calculator-core.js"></script>
+<script src="{{ site.baseurl }}/assets/js/comparator.js?v=23"></script>

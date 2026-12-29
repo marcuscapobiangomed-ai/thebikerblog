@@ -55,5 +55,13 @@
   "createdAt": "2026-12-28",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "scott-foil-rc-20-2027-thebiker-br"
+  "sourceId": "scott-foil-rc-20-2027-thebiker-br",
+  "cockpit": {
+    "handlebar": "Syncros Creston 2.0 Aero",
+    "stem": "Syncros Foil 1.5 Aero"
+  },
+  "saddle": {
+    "model": "Syncros Belcarra V 2.0 Cut-out, trilhos em CrMo",
+    "seatpost": "Syncros Duncan SL Aero CFT"
+  }
 }

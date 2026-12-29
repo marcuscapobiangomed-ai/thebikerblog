@@ -55,5 +55,13 @@
   "createdAt": "2026-12-28",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "scott-scale-60-2027-thebiker-br"
+  "sourceId": "scott-scale-60-2027-thebiker-br",
+  "cockpit": {
+    "handlebar": "Syncros Alloy 6061, formato T, flat",
+    "stem": "Syncros Alloy 6061"
+  },
+  "saddle": {
+    "model": "Syncros Belcarra R 2.5",
+    "seatpost": "Syncros Alloy"
+  }
 }

@@ -65,5 +65,12 @@
   "createdAt": "2026-08-05",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-scott-scale-940-2026"
+  "sourceId": "thebiker-scott-scale-940-2026",
+  "cockpit": {
+    "handlebar": "Syncros",
+    "stem": "Syncros"
+  },
+  "saddle": {
+    "model": "Syncros Belcarra Regular 2.5"
+  }
 }

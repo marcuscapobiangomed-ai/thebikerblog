@@ -58,5 +58,8 @@
   "createdAt": "2026-08-05",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-bicicleta-scott-spark-rc-expert-2027"
+  "sourceId": "thebiker-bicicleta-scott-spark-rc-expert-2027",
+  "saddle": {
+    "seatpost": "Canote retrátil Syncros"
+  }
 }

@@ -58,5 +58,12 @@
   "createdAt": "2026-08-05",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "thebiker-bicicleta-scott-spark-rc-world-cup-20271"
+  "sourceId": "thebiker-bicicleta-scott-spark-rc-world-cup-20271",
+  "cockpit": {
+    "handlebar": "Syncros IC-M100-SL2 HMF Carbon, 740mm"
+  },
+  "saddle": {
+    "model": "Syncros Celista Cut Out, Cr-Mo rails",
+    "seatpost": "Syncros SP-M100-AL2 dropper 31.6mm"
+  }
 }

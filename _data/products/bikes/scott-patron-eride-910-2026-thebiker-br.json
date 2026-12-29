@@ -55,5 +55,8 @@
   "createdAt": "2026-09-01",
   "updatedAt": "2026-12-28",
   "reviewStatus": "verified",
-  "sourceId": "scott-patron-eride-910-2026-thebiker-br"
+  "sourceId": "scott-patron-eride-910-2026-thebiker-br",
+  "saddle": {
+    "seatpost": "Syncros Duncan Dropper Post 2.0"
+  }
 }
