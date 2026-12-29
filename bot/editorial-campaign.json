@@ -82,7 +82,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-28T15:57:31.449Z"
+        "issuedAt": "2026-12-29T21:18:28.457Z"
       }
     },
     {
@@ -160,7 +160,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-28T15:57:31.455Z"
+        "issuedAt": "2026-12-29T21:18:28.462Z"
       }
     },
     {
@@ -229,12 +229,12 @@
         "origin": "pipeline",
         "reviewedContentHash": "sha256:b44d138f93fc7174e02b0e5f625d03cb651415e59e0a17b7970565ffe82b9fe8",
         "scheduledContentHash": "sha256:b44d138f93fc7174e02b0e5f625d03cb651415e59e0a17b7970565ffe82b9fe8",
+        "publishedContentHash": "sha256:b44d138f93fc7174e02b0e5f625d03cb651415e59e0a17b7970565ffe82b9fe8",
         "researchHash": null,
         "sourceHash": null,
         "finalScore": 95,
         "finalBlockers": 0,
-        "issuedAt": "2026-12-28T15:57:31.286Z",
-        "publishedContentHash": "sha256:b44d138f93fc7174e02b0e5f625d03cb651415e59e0a17b7970565ffe82b9fe8"
+        "issuedAt": "2026-12-28T15:57:31.286Z"
       },
       "visualDecision": {
         "schemaVersion": 1,
@@ -253,7 +253,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-28T15:57:31.456Z"
+        "issuedAt": "2026-12-29T21:18:28.463Z"
       }
     },
     {
@@ -264,13 +264,73 @@
       "summary": "Panorama dos artigos, calculadoras e produtos mais consultados pelos leitores do blog ao longo de 2026.",
       "category": "engenharia",
       "freshness": "event-driven",
-      "status": "planned",
-      "productIds": [],
+      "status": "published",
+      "productIds": [
+        "bicicleta-scott-addict-gravel-30-2026-pre-venda",
+        "bicicleta-scott-spark-rc-team-issue-2026",
+        "bicicleta-scott-addict-rc-20-di2-2026-pre-venda-vzvx9",
+        "capacete-scott-centric-preto",
+        "pedal-shimano-m520",
+        "sinalizador-traseiro-radar-garmin-varia-rtl515"
+      ],
       "heroImage": {
-        "mode": "conceptual"
+        "mode": "exact-product",
+        "productId": "bicicleta-scott-addict-gravel-30-2026-pre-venda"
       },
-      "imageAssetIds": [],
-      "attempts": 0
+      "postPath": "_posts/2026-12-29-retrospectiva-thebiker-2026-mais-lidos.md",
+      "imageManifestPath": "assets/img/posts/retrospectiva-thebiker-2026-mais-lidos/image-manifest.json",
+      "imageStatus": "approved",
+      "imageAssetIds": [
+        "thebiker-bicicleta-scott-addict-gravel-30-2026-pre-venda-e60f05d57b"
+      ],
+      "imageValidatedAt": "2026-12-29T15:00:00.000Z",
+      "publishedAt": "2026-12-29T15:00:00.000Z",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-29T15:00:00.000Z",
+      "aiReview": {
+        "score": 95,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "premiumEditUsed": false,
+        "providers": {
+          "editorialReview": "human-local-review",
+          "gates": "local-evidence-suite"
+        },
+        "generatedAt": "2026-12-29T15:00:00.000Z",
+        "contentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328"
+      },
+      "visualDecision": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-visual-autonomy-v1",
+        "inputHash": "sha256:ff06ba3c3aee87bc16e10820b111d34d5e9f7e381032de44f09d276c10070804",
+        "mode": "exact-product",
+        "productId": "bicicleta-scott-addict-gravel-30-2026-pre-venda",
+        "score": 100,
+        "hardGates": {
+          "semanticMatch": true,
+          "realAsset": true,
+          "explicitProduct": true,
+          "officialSource": true,
+          "approvedRights": true,
+          "publishableResolution": true,
+          "uniqueAsset": true
+        },
+        "blockers": [],
+        "issuedAt": "2026-12-29T21:18:28.464Z"
+      },
+      "editorialReceipt": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-editorial-2026-08-v3",
+        "origin": "pipeline",
+        "reviewedContentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328",
+        "scheduledContentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328",
+        "researchHash": null,
+        "sourceHash": null,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "issuedAt": "2026-12-29T21:19:04.590Z",
+        "publishedContentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328"
+      }
     },
     {
       "day": 6,
