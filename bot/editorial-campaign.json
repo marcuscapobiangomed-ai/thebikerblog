@@ -82,7 +82,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-29T21:18:28.457Z"
+        "issuedAt": "2026-12-30T13:48:31.386Z"
       }
     },
     {
@@ -160,7 +160,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-29T21:18:28.462Z"
+        "issuedAt": "2026-12-30T13:48:31.408Z"
       }
     },
     {
@@ -253,7 +253,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-29T21:18:28.463Z"
+        "issuedAt": "2026-12-30T13:48:31.415Z"
       }
     },
     {
@@ -316,7 +316,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-29T21:18:28.464Z"
+        "issuedAt": "2026-12-30T13:48:31.421Z"
       },
       "editorialReceipt": {
         "schemaVersion": 1,
@@ -340,13 +340,73 @@
       "summary": "Como estruturar volume, progressão gradual e recuperação anual usando recomendações de atividade física e métricas simples.",
       "category": "engenharia",
       "freshness": "evergreen",
-      "status": "planned",
-      "productIds": [],
+      "status": "published",
+      "productIds": [
+        "ciclocomputador-gps-garmin-edge-mtb",
+        "ciclocomputador-gps-garmin-edge-540-solar",
+        "ciclocomputador-gps-garmin-edge-1050",
+        "ciclocomputador-gps-garmin-edge-550",
+        "sensor-cardiaco-garmin-hrm200",
+        "suporte-de-garmin-syncros-mt-r200"
+      ],
       "heroImage": {
-        "mode": "conceptual"
+        "mode": "exact-product",
+        "productId": "ciclocomputador-gps-garmin-edge-mtb"
       },
-      "imageAssetIds": [],
-      "attempts": 0
+      "imageAssetIds": [
+        "thebiker-ciclocomputador-gps-garmin-edge-mtb-adf052eda5"
+      ],
+      "attempts": 1,
+      "postPath": "_posts/2026-12-30-metas-de-pedal-2027-planejamento.md",
+      "imageManifestPath": "assets/img/posts/metas-de-pedal-2027-planejamento/image-manifest.json",
+      "imageStatus": "approved",
+      "imageValidatedAt": "2026-12-30T15:00:00.000Z",
+      "publishedAt": "2026-12-30T15:00:00.000Z",
+      "lastAttemptAt": "2026-12-30T15:00:00.000Z",
+      "aiReview": {
+        "score": 95,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "premiumEditUsed": false,
+        "providers": {
+          "editorialReview": "human-local-review",
+          "gates": "local-evidence-suite"
+        },
+        "generatedAt": "2026-12-30T13:48:30.971Z",
+        "contentHash": "sha256:493d2d118d988dfb65991f43cf4ff45eae16194a840901a2ef95bcd78ecd1e4d"
+      },
+      "editorialReceipt": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-editorial-2026-08-v3",
+        "origin": "pipeline",
+        "reviewedContentHash": "sha256:493d2d118d988dfb65991f43cf4ff45eae16194a840901a2ef95bcd78ecd1e4d",
+        "scheduledContentHash": "sha256:493d2d118d988dfb65991f43cf4ff45eae16194a840901a2ef95bcd78ecd1e4d",
+        "publishedContentHash": "sha256:493d2d118d988dfb65991f43cf4ff45eae16194a840901a2ef95bcd78ecd1e4d",
+        "researchHash": null,
+        "sourceHash": null,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "issuedAt": "2026-12-30T13:48:30.971Z"
+      },
+      "visualDecision": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-visual-autonomy-v1",
+        "inputHash": "sha256:66a758207a20f47481e6d774b04542db53ff50d67dc3c8cc2318ff27e99364b8",
+        "mode": "exact-product",
+        "productId": "ciclocomputador-gps-garmin-edge-mtb",
+        "score": 100,
+        "hardGates": {
+          "semanticMatch": true,
+          "realAsset": true,
+          "explicitProduct": true,
+          "officialSource": true,
+          "approvedRights": true,
+          "publishableResolution": true,
+          "uniqueAsset": true
+        },
+        "blockers": [],
+        "issuedAt": "2026-12-30T13:48:31.424Z"
+      }
     },
     {
       "day": 7,

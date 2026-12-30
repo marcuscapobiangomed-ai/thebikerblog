@@ -3,7 +3,7 @@
   "source": "https://thebikershop.com.br/",
   "discoveredAt": "2026-08-21T17:32:55.647Z",
   "rightsPolicyId": "thebiker-official-editorial-v1",
-  "total": 485,
+  "total": 488,
   "products": [
     {
       "id": "quadro-scott-scale-rc-team-hmf-2026",
@@ -5351,6 +5351,39 @@
         "https://acdn-us.mitiendanube.com/stores/001/062/247/products/fork-servicekit-1912847-8173335d4ce719cf4d17803506184697-640-0.webp"
       ],
       "sku": null
+    },
+    {
+      "id": "ciclocomputador-gps-garmin-edge-mtb",
+      "name": "Ciclocomputador GPS Garmin Edge MTB",
+      "brand": "Garmin",
+      "category": "acessorios",
+      "productUrl": "https://thebikershop.com.br/produtos/ciclocomputador-gps-garmin-edge-mtb/",
+      "images": [
+        "https://acdn-us.mitiendanube.com/stores/001/062/247/products/00126660400610____3__1200x1200-0650da54813ef6e3df17561577990603-1024-1024.webp"
+      ],
+      "sku": "010-02993-00"
+    },
+    {
+      "id": "ciclocomputador-gps-garmin-edge-1050",
+      "name": "Ciclocomputador GPS Garmin Edge 1050",
+      "brand": "Garmin",
+      "category": "acessorios",
+      "productUrl": "https://thebikershop.com.br/produtos/ciclocomputador-gps-garmin-edge-1050/",
+      "images": [
+        "https://acdn-us.mitiendanube.com/stores/001/062/247/products/161554-1200-auto-a84fbf6ca62567d21e17218240414023-1024-1024.webp"
+      ],
+      "sku": "010-02890-00"
+    },
+    {
+      "id": "ciclocomputador-gps-garmin-edge-540-solar",
+      "name": "Ciclocomputador GPS Garmin Edge 540 Solar",
+      "brand": "Garmin",
+      "category": "acessorios",
+      "productUrl": "https://thebikershop.com.br/produtos/ciclocomputador-gps-garmin-edge-540-solar/",
+      "images": [
+        "https://acdn-us.mitiendanube.com/stores/001/062/247/products/159284-1200-auto1-f1f6307fdf440295f216891781967295-1024-1024.webp"
+      ],
+      "sku": "010-02694-22"
     }
   ]
 }
