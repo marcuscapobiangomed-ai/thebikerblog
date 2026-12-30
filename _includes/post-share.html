@@ -11,7 +11,7 @@
 {% assign share_words = content | number_of_words %}
 {% assign share_reading_time = share_words | divided_by: 200 %}
 {% if share_reading_time < 1 %}{% assign share_reading_time = 1 %}{% endif %}
-{% assign share_hero = page.image_mobile | default: page.image | default: site.logo %}
+{% assign share_hero = page.image | default: page.image_mobile | default: site.logo %}
 {% assign share_carousel = site.data.carousels[page.slug] %}
 
 <button type="button" id="tb-share-fab" class="tb-share-fab" data-tb-share-trigger aria-label="Compartilhar este artigo e gerar carrossel para Instagram" aria-haspopup="dialog">
@@ -43,7 +43,7 @@
   "logoLight": {{ "/assets/img/brand/the-biker-blog-logo-light.png" | prepend: site.baseurl | jsonify }},
   "santaHat": {{ "/assets/img/system/santa-hat-realistic.png" | prepend: site.baseurl | jsonify }},
   "baseUrl": {{ site.baseurl | jsonify }},
-  "scriptUrl": {{ "/assets/js/post-share.js?v=9" | prepend: site.baseurl | jsonify }},
+  "scriptUrl": {{ "/assets/js/post-share.js?v=11" | prepend: site.baseurl | jsonify }},
   "carousel": {% if share_carousel %}{{ share_carousel | jsonify }}{% else %}null{% endif %}
 }
 </script>
@@ -85,7 +85,7 @@
     var cfg = {};
     try { cfg = JSON.parse(dataEl.textContent || '{}'); } catch (e) {}
     var s = document.createElement('script');
-    s.src = cfg.scriptUrl || '/assets/js/post-share.js?v=9';
+    s.src = cfg.scriptUrl || '/assets/js/post-share.js?v=11';
     s.async = true;
     s.onload = function() {
       loading = false;

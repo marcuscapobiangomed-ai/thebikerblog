@@ -18,3 +18,10 @@ Este padrão é obrigatório para todos os posts, comparativos, hubs e páginas 
 2. **`a11y-debugging`:** validação de contraste WCAG AA+, hierarquia de headings e alvos de clique.
 3. **`chrome-devtools`:** inspeção visual e de estilos computados ao vivo no navegador após deploy.
 4. **`seo-audit` + `ai-seo` + `cro`:** `direct_answer`, FAQs estruturadas, `npm run links:thebiker`, `npm run validate:ci` (0 erros/avisos) e disparo automático do **IndexNow**.
+
+## 4. Padrão Obrigatório de Carrossel Instagram & Story (`_data/carousels.yml`)
+- **Cobertura obrigatória:** todo post publicado a partir de `2026-12-25` deve possuir entrada curada em `_data/carousels.yml` (validado automaticamente por `npm run test:carousels` no CI e em `validate:artifacts`).
+- **Capa editorial:** usar foto de cena/editorial de `assets/img/brand/` (ou imagem escura HD) na capa e no `backdrop` — nunca depender de packshot em fundo branco ampliado.
+- **Zero slide só-texto corrido:** priorizar cards escaneáveis (`type: "list"` com tags curtas de até 14 chars). Slides `type: "text"` são limitados a no máximo 1 por carrossel e `<= 320` caracteres.
+- **Fotos reais dos produtos:** todo post com 2 ou mais fotos no corpo deve incluir ao menos 1 slide `list` exibindo fotos reais dos produtos (`item_bg: "light"` para packshots em fundo branco, preços conferidos em `R$`).
+- **Fluxo para novos posts:** gerar o rascunho base com `npm run carousel:scaffold -- <slug> [--write]`, revisar copy/legenda e validar com `npm run test:carousels`.

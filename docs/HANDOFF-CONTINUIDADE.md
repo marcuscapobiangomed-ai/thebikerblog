@@ -85,6 +85,7 @@
 
 Consulte sempre [docs/padrao-editorial-visual-hd.md](padrao-editorial-visual-hd.md):
 - **Imagens 100% HD oficiais da `thebikershop.com.br`** (mínimo `800×800 px`, preferência `-1024-1024.webp`; Lanczos3 + WebP `90/88/86` sobre fundo branco `#ffffff`).
+- **Carrosséis Instagram & Story obrigatórios (`_data/carousels.yml`):** todo post publicado a partir de `2026-12-25` exige entrada curada com capa editorial, fotos reais dos produtos (quando houver 2+ imagens no corpo) e zero paredão de texto corrido. Use `npm run carousel:scaffold -- <slug>` e valide com `npm run test:carousels` (integrado a `npm run validate:artifacts`, `npm test` e `pr-validate.yml`).
 - **Contraste WCAG AA+ e zero links azuis:** botões vermelhos com texto `#ffffff` (`.post-content a:not(.btn)`) e links editoriais em `#990000`.
 - **Regra permanente do painel de métricas (22/12/2026):** **toda vez** que formos atualizar o painel de métricas (`painel-seo-marcus`), rodar **obrigatoriamente** as buscas com IA (prompts simples e naturais, como um humano escreveria) para comprovar e atualizar onde `blog.thebiker.com.br` está aparecendo/sendo citado.
 - **Geração de pautas e posts (24/12/2026):** pautas e artigos são gerados diretamente aqui no chat/assistente (sem usar APIs externas como DeepSeek/Groq/Gemini via GitHub Actions). Manter `AUTOMATION_ENABLED=false` e `replenish-buffer.yml` desabilitado; não pedir recarga de API para compor buffer.

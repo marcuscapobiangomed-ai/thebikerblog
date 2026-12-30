@@ -26,6 +26,7 @@
   }
 
   var imageCache = {}
+  var backdropInfoCache = {}
   var modalEl = null
   var storyCanvas = null
   var carouselCanvas = null
@@ -91,6 +92,313 @@
     return s.slice(0, max - 1).replace(/\s+\S*$/, '') + '…'
   }
 
+  function truncateSentence(str, max) {
+    var s = String(str || '').replace(/\s+/g, ' ').trim()
+    if (!s) return ''
+    if (s.length <= max) return s.replace(/:\s*$/, '').trim()
+    var slice = s.slice(0, max)
+    var minCut = Math.floor(max * 0.55)
+    var lastEnd = -1
+    var re = /[.!?](?=\s|$)/g
+    var m
+    while ((m = re.exec(slice)) !== null) {
+      if (m.index >= minCut) lastEnd = m.index
+    }
+    if (lastEnd >= minCut) return slice.slice(0, lastEnd + 1).trim()
+    var cut = s.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[:;,—–-]\s*$/, '').trim()
+    return (cut || slice.trim()) + '…'
+  }
+
+  function analyzeImageBackdrop(img) {
+    var fallback = { isLightStudio: false, isTransparent: false, trimBox: null }
+    if (!img) return fallback
+    var key = img.currentSrc || img.src || ''
+    if (key && backdropInfoCache[key]) return backdropInfoCache[key]
+    var info = fallback
+    try {
+      var S = 64
+      var probe = document.createElement('canvas')
+      probe.width = S
+      probe.height = S
+      var pctx = probe.getContext('2d')
+      pctx.clearRect(0, 0, S, S)
+      pctx.drawImage(img, 0, 0, S, S)
+      var data = pctx.getImageData(0, 0, S, S).data
+      var points = [
+        [2, 2], [S - 3, 2], [2, S - 3], [S - 3, S - 3],
+        [Math.floor(S / 2), 2], [Math.floor(S / 2), S - 3],
+        [2, Math.floor(S / 2)], [S - 3, Math.floor(S / 2)]
+      ]
+      var transparentCount = 0
+      var lightCount = 0
+      for (var i = 0; i < points.length; i++) {
+        var idx = (points[i][1] * S + points[i][0]) * 4
+        var r = data[idx]
+        var g = data[idx + 1]
+        var b = data[idx + 2]
+        var a = data[idx + 3]
+        if (a < 20) transparentCount += 1
+        else if (a > 240 && r > 232 && g > 232 && b > 232) lightCount += 1
+      }
+      var isTransparent = transparentCount >= 6
+      var isLightStudio = !isTransparent && lightCount >= 6
+      var trimBox = null
+
+      if (isLightStudio) {
+        var colCounts = new Array(S)
+        var rowCounts = new Array(S)
+        for (var k = 0; k < S; k++) { colCounts[k] = 0; rowCounts[k] = 0 }
+        for (var y = 0; y < S; y++) {
+          for (var x = 0; x < S; x++) {
+            var p = (y * S + x) * 4
+            if (data[p + 3] > 20 && (data[p] < 235 || data[p + 1] < 235 || data[p + 2] < 235)) {
+              colCounts[x] += 1
+              rowCounts[y] += 1
+            }
+          }
+        }
+        var minX = S, maxX = -1, minY = S, maxY = -1
+        for (var cx = 0; cx < S; cx++) {
+          var minReqX = (cx <= 2 || cx >= S - 3) ? 3 : 2
+          if (colCounts[cx] >= minReqX) {
+            if (cx < minX) minX = cx
+            if (cx > maxX) maxX = cx
+          }
+        }
+        for (var ry = 0; ry < S; ry++) {
+          var minReqY = (ry <= 2 || ry >= S - 3) ? 3 : 2
+          if (rowCounts[ry] >= minReqY) {
+            if (ry < minY) minY = ry
+            if (ry > maxY) maxY = ry
+          }
+        }
+        if (maxX > minX && maxY > minY) {
+          var pad = 0.03
+          var nx0 = Math.max(0, (minX / S) - pad)
+          var ny0 = Math.max(0, (minY / S) - pad)
+          var nx1 = Math.min(1, ((maxX + 1) / S) + pad)
+          var ny1 = Math.min(1, ((maxY + 1) / S) + pad)
+          var nw = nx1 - nx0
+          var nh = ny1 - ny0
+          if (nw < 0.88 || nh < 0.88) {
+            trimBox = { x: nx0, y: ny0, w: nw, h: nh }
+          }
+        }
+      }
+
+      info = {
+        isTransparent: isTransparent,
+        isLightStudio: isLightStudio,
+        trimBox: trimBox
+      }
+    } catch (e) {
+      info = fallback
+    }
+    if (key) backdropInfoCache[key] = info
+    return info
+  }
+
+  function drawCarbonBackdrop(ctx, w, h) {
+    var bg = ctx.createLinearGradient(0, 0, 0, h)
+    bg.addColorStop(0, '#141418')
+    bg.addColorStop(1, '#08080a')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, w, h)
+
+    ctx.save()
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.032)'
+    ctx.lineWidth = 1
+    ctx.beginPath()
+    for (var gx = 0; gx <= w; gx += 48) {
+      ctx.moveTo(gx + 0.5, 0)
+      ctx.lineTo(gx + 0.5, h)
+    }
+    for (var gy = 0; gy <= h; gy += 48) {
+      ctx.moveTo(0, gy + 0.5)
+      ctx.lineTo(w, gy + 0.5)
+    }
+    ctx.stroke()
+    ctx.restore()
+
+    var g1 = ctx.createRadialGradient(w * 0.86, h * 0.14, 16, w * 0.86, h * 0.14, w * 0.68)
+    g1.addColorStop(0, 'rgba(200, 0, 0, 0.24)')
+    g1.addColorStop(1, 'rgba(200, 0, 0, 0)')
+    ctx.fillStyle = g1
+    ctx.fillRect(0, 0, w, h)
+
+    var g2 = ctx.createRadialGradient(w * 0.14, h * 0.86, 16, w * 0.14, h * 0.86, w * 0.58)
+    g2.addColorStop(0, 'rgba(200, 0, 0, 0.14)')
+    g2.addColorStop(1, 'rgba(200, 0, 0, 0)')
+    ctx.fillStyle = g2
+    ctx.fillRect(0, 0, w, h)
+  }
+
+  function formatShortPrice(raw) {
+    return String(raw || '').replace(/\s+/g, ' ').trim().replace(/,00$/, '')
+  }
+
+  function tokenizeProductName(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .split(/[^a-z0-9]+/)
+      .filter(function (t) {
+        if (!t) return false
+        if (/^(em|de|da|do|das|dos|para|com|thebiker|shop|foto|fotografia|oficial|preto|preta|branco|branca|cor|unidade|unidades)$/.test(t)) return false
+        return t.length >= 3 || /^\d+$/.test(t)
+      })
+  }
+
+  function extractContentProducts() {
+    var root = document.querySelector('.post-content')
+    if (!root) return []
+
+    // Map table rows for quick price & technical spec lookup
+    var tableRows = []
+    Array.prototype.slice.call(root.querySelectorAll('table tbody tr')).forEach(function (tr) {
+      var cells = Array.prototype.slice.call(tr.querySelectorAll('td')).map(function (td) {
+        return (td.textContent || '').replace(/\s+/g, ' ').trim()
+      }).filter(Boolean)
+      if (!cells.length) return
+      var name = cells[0]
+      var price = ''
+      var note = ''
+      cells.forEach(function (cell, ci) {
+        if (!price) {
+          var pm = cell.match(/R\$\s*[\d\.]+(?:,\d{2})?/)
+          if (pm) price = formatShortPrice(pm[0])
+        }
+        if (ci > 0 && !/^R\$/.test(cell) && !/^(ver ficha|ficha|ver na loja|comprar)$/i.test(cell)) {
+          if (cell.length > note.length) note = cell
+        }
+      })
+      tableRows.push({
+        name: name,
+        tokens: tokenizeProductName(name),
+        price: price,
+        note: note
+      })
+    })
+
+    var seenSrc = {}
+    var products = []
+    var imgs = Array.prototype.slice.call(root.querySelectorAll('img'))
+    imgs.forEach(function (img) {
+      if (products.length >= 8) return
+      var src = (img.getAttribute('src') || '').trim()
+      if (!src || /\.svg(\?|$)/i.test(src) || seenSrc[src]) return
+      if (img.complete && img.naturalWidth > 0 && img.naturalWidth < 120) return
+      seenSrc[src] = true
+
+      var rawAlt = (img.getAttribute('alt') || '')
+        .replace(/\s+em fotografia oficial (?:de|da)\s+TheBiker\s+Shop.*$/i, '')
+        .replace(/\s*\|\s*TheBiker.*$/i, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+      var label = rawAlt
+      if (label.length > 44) {
+        label = label.replace(/^(?:Bicicleta|Ciclocomputador GPS|Sinalizador Traseiro|Sensor Cardíaco|Combo \d+ unidades de|Pneu)\s+/i, '').trim()
+      }
+      if (!label) {
+        var fileBase = src.split('/').pop().replace(/\.[a-z0-9]+(\?.*)?$/i, '').replace(/[-_]+/g, ' ')
+        label = fileBase
+      }
+
+      var container = img.closest ? (img.closest('p, figure') || img) : img
+      var afterTexts = []
+      var beforeTexts = []
+      var cur = container.nextElementSibling
+      for (var ai = 0; ai < 2 && cur && cur.tagName !== 'H2'; ai++) {
+        if (cur.tagName === 'P' || cur.tagName === 'FIGCAPTION') {
+          var t = (cur.textContent || '').replace(/\s+/g, ' ').trim()
+          if (t) afterTexts.push(t)
+        }
+        cur = cur.nextElementSibling
+      }
+      var prev = container.previousElementSibling
+      if (prev && prev.tagName !== 'H2' && (prev.tagName === 'P' || prev.tagName === 'H3')) {
+        var pt = (prev.textContent || '').replace(/\s+/g, ' ').trim()
+        if (pt) beforeTexts.push(pt)
+      }
+
+      var price = ''
+      var contextJoin = afterTexts.concat(beforeTexts).join(' ')
+      var nearMatch = contextJoin.match(/R\$\s*[\d\.]+(?:,\d{2})?/)
+      if (nearMatch) price = formatShortPrice(nearMatch[0])
+
+      // Token-match against table rows
+      var imgTokens = tokenizeProductName(label)
+      var bestRow = null
+      var bestScore = 0
+      tableRows.forEach(function (row) {
+        if (!row.tokens.length || !imgTokens.length) return
+        var overlap = 0
+        imgTokens.forEach(function (tk) {
+          if (row.tokens.indexOf(tk) >= 0) overlap += (/^\d+$/.test(tk) ? 2 : 1)
+        })
+        if (overlap > bestScore && overlap >= 2) {
+          bestScore = overlap
+          bestRow = row
+        }
+      })
+      if (!price && bestRow && bestRow.price) price = bestRow.price
+
+      var desc = ''
+      if (bestRow && bestRow.note && bestRow.note.length >= 18) {
+        desc = truncateSentence(bestRow.note, 115)
+      } else if (afterTexts.length) {
+        desc = truncateSentence(afterTexts[0], 115)
+      } else if (beforeTexts.length) {
+        desc = truncateSentence(beforeTexts[0], 115)
+      } else {
+        desc = 'Confira ficha técnica e preço atualizado no guia.'
+      }
+
+      products.push({
+        tag: price || pad2(products.length + 1),
+        label: truncate(label, 52),
+        desc: desc,
+        image: src
+      })
+    })
+
+    return products
+  }
+
+  function buildAnswerCards(answerText) {
+    var s = String(answerText || '').replace(/\s+/g, ' ').trim()
+    if (!s) return []
+    var parts = s.split(/(?<=[.!?])\s+|\s*;\s*/).map(function (p) { return p.trim().replace(/[.;]+$/, '') }).filter(function (p) { return p.length >= 16 })
+    if (parts.length < 2 && /:\s/.test(s)) {
+      var afterColon = s.slice(s.indexOf(':') + 1).trim()
+      var listSplit = afterColon.split(/,\s+(?![^()]*\))|\s+e\s+(?=[a-zà-ú0-9])/i)
+        .map(function (p) { return p.trim().replace(/\.$/, '') })
+        .filter(function (p) { return p.length >= 14 })
+      if (listSplit.length >= 2) parts = listSplit
+    }
+    if (parts.length < 2) return []
+
+    var defaultLabels = ['NA PRÁTICA', 'DESTAQUE', 'ATENÇÃO']
+    return parts.slice(0, 3).map(function (part, idx) {
+      var colonIdx = part.indexOf(':')
+      var label = ''
+      var desc = part
+      if (colonIdx > 2 && colonIdx < 40) {
+        label = part.slice(0, colonIdx).trim()
+        desc = part.slice(colonIdx + 1).trim()
+      } else {
+        label = defaultLabels[idx] || ('PONTO ' + pad2(idx + 1))
+      }
+      desc = desc.replace(/^(?:e|mas|ou|pois)\s+/i, '').trim()
+      if (desc) desc = desc.charAt(0).toUpperCase() + desc.slice(1)
+      return {
+        tag: pad2(idx + 1),
+        label: truncate(label, 48),
+        desc: truncateSentence(desc, 165)
+      }
+    })
+  }
+
   function buildFallbackSlides() {
     var list = []
     var hero = config.image || ''
@@ -106,13 +414,46 @@
       image: hero
     })
 
-    if (config.directAnswer) {
+    // Structured answer cards (never a raw paragraph wall)
+    var answerCards = buildAnswerCards(config.directAnswer)
+    if (answerCards.length >= 2) {
       list.push({
-        type: 'text',
-        eyebrow: 'RESPOSTA DIRETA',
-        title: 'O ESSENCIAL EM 10 SEGUNDOS',
-        body: truncate(config.directAnswer, 260),
+        type: 'list',
+        eyebrow: 'RESUMO DO GUIA',
+        title: 'O ESSENCIAL EM PONTOS-CHAVE',
+        items: answerCards,
         footer: 'DESLIZE →'
+      })
+    }
+
+    // Automatically surface product photos from the article body
+    var products = extractContentProducts()
+    if (products.length > 0 && products.length <= 4) {
+      list.push({
+        type: 'list',
+        eyebrow: 'PRODUTOS DO ARTIGO',
+        title: 'EQUIPAMENTOS EM DESTAQUE',
+        item_bg: 'auto',
+        items: products,
+        footer: 'NO GUIA →'
+      })
+    } else if (products.length > 4) {
+      var splitAt = Math.ceil(products.length / 2)
+      list.push({
+        type: 'list',
+        eyebrow: 'EQUIPAMENTOS EM DESTAQUE • 1/2',
+        title: 'PRODUTOS CITADOS NO ARTIGO',
+        item_bg: 'auto',
+        items: products.slice(0, splitAt),
+        footer: 'MAIS PRODUTOS →'
+      })
+      list.push({
+        type: 'list',
+        eyebrow: 'EQUIPAMENTOS EM DESTAQUE • 2/2',
+        title: 'PRODUTOS CITADOS NO ARTIGO',
+        item_bg: 'auto',
+        items: products.slice(splitAt),
+        footer: 'NO GUIA →'
       })
     }
 
@@ -120,23 +461,66 @@
       document.querySelectorAll('.post-content h2')
     ).filter(function (h) {
       var txt = (h.textContent || '').trim()
-      return txt && !/ferramentas e próximos|fontes e referências|perguntas frequentes/i.test(txt)
-    }).slice(0, 3)
+      return txt && !/ferramentas e próximos|fontes|referências|perguntas frequentes|faq/i.test(txt)
+    }).slice(0, 4)
 
     if (headings.length) {
       var items = headings.map(function (h, idx) {
+        var rawTitle = (h.textContent || '').replace(/\s+/g, ' ').trim()
+        var cleanTitle = rawTitle.replace(/^\d+[\.\)\-–:]\s*/, '').trim()
         var next = h.nextElementSibling
         var desc = ''
+        var subHeadings = []
         while (next && next.tagName !== 'H2') {
+          if (next.tagName === 'H3') {
+            var h3Text = (next.textContent || '').replace(/\s+/g, ' ').replace(/^\d+[\.\)\-–:]\s*/, '').trim()
+            if (h3Text) subHeadings.push(h3Text)
+            next = next.nextElementSibling
+            continue
+          }
+          if (subHeadings.length > 0) {
+            next = next.nextElementSibling
+            continue
+          }
           if (next.tagName === 'P') {
-            desc = truncate(next.textContent || '', 96)
-            break
+            var pText = (next.textContent || '').replace(/\s+/g, ' ').trim()
+            if (pText && !/:\s*$/.test(pText)) {
+              desc = truncateSentence(pText, 128)
+              break
+            }
+          } else if (next.tagName === 'UL' || next.tagName === 'OL') {
+            var liTexts = Array.prototype.slice.call(next.querySelectorAll('li'))
+              .slice(0, 2)
+              .map(function (li) { return (li.textContent || '').replace(/\s+/g, ' ').trim() })
+              .filter(Boolean)
+            if (liTexts.length) {
+              desc = truncateSentence(liTexts.join(' • '), 128)
+              break
+            }
+          } else if (next.tagName === 'TABLE') {
+            var rowTexts = Array.prototype.slice.call(next.querySelectorAll('tbody tr'))
+              .slice(0, 2)
+              .map(function (tr) {
+                var cells = Array.prototype.slice.call(tr.querySelectorAll('td'))
+                  .slice(0, 2)
+                  .map(function (td) { return (td.textContent || '').replace(/\s+/g, ' ').trim() })
+                  .filter(Boolean)
+                return cells.join(' — ')
+              })
+              .filter(Boolean)
+            if (rowTexts.length) {
+              desc = truncateSentence(rowTexts.join(' • '), 128)
+              break
+            }
           }
           next = next.nextElementSibling
         }
+        if (!desc && subHeadings.length) {
+          desc = truncateSentence(subHeadings.slice(0, 3).join(' • '), 128)
+        }
         return {
           tag: '0' + (idx + 1),
-          label: truncate((h.textContent || '').trim(), 54),
+          label: truncate(cleanTitle || rawTitle, 68),
           desc: desc || 'Confira os detalhes técnicos completos no artigo.'
         }
       })
@@ -154,7 +538,7 @@
       eyebrow: 'THEBIKER BLOG',
       title: 'QUER LER A ANÁLISE COMPLETA?',
       body: 'Acesse o artigo completo no blog e compare fichas verificadas na TheBiker Shop.',
-      cta: 'THEBIKERSHOP.COM.BR • LINK NA BIO',
+      cta: 'BLOG.THEBIKER.COM.BR • LINK NA BIO',
       sub: 'Salve este post ou mande no grupo do pedal.'
     })
 
@@ -229,20 +613,22 @@
     off.width = w
     off.height = h
     var octx = off.getContext('2d')
+    if (!img || analyzeImageBackdrop(img).isLightStudio) {
+      drawCarbonBackdrop(octx, w, h)
+      return off
+    }
     octx.fillStyle = '#080808'
     octx.fillRect(0, 0, w, h)
-    if (img) {
-      octx.save()
-      try {
-        octx.filter = 'blur(' + blurPx + 'px) brightness(' + brightness + ') saturate(1.22)'
-      } catch (e) {}
-      var pad = blurPx * 2.2
-      drawCoverImage(octx, img, -pad, -pad, w + pad * 2, h + pad * 2, 0.5)
-      octx.restore()
-      if (octx.filter === 'none' || typeof octx.filter === 'undefined') {
-        octx.fillStyle = 'rgba(8,8,8,' + (1 - brightness * 0.85).toFixed(2) + ')'
-        octx.fillRect(0, 0, w, h)
-      }
+    octx.save()
+    try {
+      octx.filter = 'blur(' + blurPx + 'px) brightness(' + brightness + ') saturate(1.22)'
+    } catch (e) {}
+    var pad = blurPx * 2.2
+    drawCoverImage(octx, img, -pad, -pad, w + pad * 2, h + pad * 2, 0.5)
+    octx.restore()
+    if (octx.filter === 'none' || typeof octx.filter === 'undefined') {
+      octx.fillStyle = 'rgba(8,8,8,' + (1 - brightness * 0.85).toFixed(2) + ')'
+      octx.fillRect(0, 0, w, h)
     }
     return off
   }
@@ -607,10 +993,20 @@
     if (img) {
       var iw = img.naturalWidth || img.width || 1
       var ih = img.naturalHeight || img.height || 1
-      var scale = Math.min((w - pad * 2) / iw, (h - pad * 2) / ih)
-      var dw = iw * scale
-      var dh = ih * scale
-      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh)
+      var sx = 0, sy = 0, sw = iw, sh = ih
+      if (!dark) {
+        var tb = analyzeImageBackdrop(img).trimBox
+        if (tb) {
+          sx = tb.x * iw
+          sy = tb.y * ih
+          sw = Math.max(1, tb.w * iw)
+          sh = Math.max(1, tb.h * ih)
+        }
+      }
+      var scale = Math.min((w - pad * 2) / sw, (h - pad * 2) / sh)
+      var dw = sw * scale
+      var dh = sh * scale
+      ctx.drawImage(img, sx, sy, sw, sh, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh)
     }
     ctx.restore()
 
@@ -636,8 +1032,11 @@
     ctx.fillStyle = BRAND.bg
     ctx.fillRect(0, 0, w, h)
 
-    var heroSrc = (slide && slide.image) || config.image || ''
-    var fallbackHero = config.image || ''
+    var coverFallback = (config.carousel && config.carousel.backdrop) ||
+      (slides[0] && slides[0].image) ||
+      config.image || ''
+    var heroSrc = (slide && slide.image) || coverFallback
+    var fallbackHero = coverFallback
 
     var itemImageUrls = (slide && slide.type === 'list' && Array.isArray(slide.items))
       ? slide.items.map(function (it) { return it && it.image ? it.image : '' })
@@ -662,49 +1061,7 @@
       var baseImg = slideImg || heroImg
 
       if (type === 'cover' || type === 'story') {
-        // Full-bleed hero image
-        drawCoverImage(ctx, baseImg, 0, 0, w, h, 0.48, slide.focus_x)
-
-        // Dark editorial vignette
-        var vig = ctx.createLinearGradient(0, 0, 0, h)
-        vig.addColorStop(0, 'rgba(8, 8, 8, 0.72)')
-        vig.addColorStop(0.28, 'rgba(8, 8, 8, 0.14)')
-        vig.addColorStop(0.56, 'rgba(8, 8, 8, 0.40)')
-        vig.addColorStop(1, 'rgba(8, 8, 8, 0.94)')
-        ctx.fillStyle = vig
-        ctx.fillRect(0, 0, w, h)
-
-        if (isNatal) drawNatalAtmosphere(ctx, w, h)
-
-        // Subtle top-left scrim so the white logo stays readable over bright skies
-        var topVig = ctx.createLinearGradient(0, 0, w * 0.65, isStory ? 460 : 280)
-        topVig.addColorStop(0, 'rgba(8, 8, 8, 0.72)')
-        topVig.addColorStop(0.55, 'rgba(8, 8, 8, 0.28)')
-        topVig.addColorStop(1, 'rgba(8, 8, 8, 0)')
-        ctx.fillStyle = topVig
-        ctx.fillRect(0, 0, w, isStory ? 460 : 280)
-
-        // Top bar
-        drawLogo(ctx, logoImg, pad, isStory ? 250 : 62, isStory ? 62 : 56)
-        if (!isStory) {
-          drawPill(ctx, pad2(index + 1) + ' / ' + pad2(total), w - pad, 66, {
-            alignRight: true,
-            fontSize: 22,
-            height: 46,
-            bg: 'rgba(12, 12, 14, 0.62)',
-            border: 'rgba(255, 255, 255, 0.24)'
-          })
-        } else {
-          drawPill(ctx, 'THEBIKER BLOG', w - pad, 256, {
-            alignRight: true,
-            fontSize: 20,
-            height: 44,
-            bg: 'rgba(12, 12, 14, 0.62)',
-            border: 'rgba(255, 255, 255, 0.24)'
-          })
-        }
-
-        // Measure title & meta before sizing card so there is no blank void
+        // Measure title & meta before drawing backdrop so packshot covers frame the product cleanly
         var cardX = pad
         var cardW = w - pad * 2
         var innerPadX = 52
@@ -717,6 +1074,87 @@
         var metaTxt = String(slide.meta || (config.readingTime ? config.readingTime + ' MIN DE LEITURA' : '')).toUpperCase()
         var cardH = 52 + 72 + tLines.length * tLineH + (metaTxt ? 54 : 24) + 36 + 86
         var cardY = h - cardH - (isStory ? 400 : 68)
+
+        var isLightProductCover = Boolean(baseImg && analyzeImageBackdrop(baseImg).isLightStudio && slide.full_bleed !== true)
+
+        if (isLightProductCover) {
+          drawCarbonBackdrop(ctx, w, h)
+          if (isNatal) drawNatalAtmosphere(ctx, w, h)
+
+          // Top bar
+          drawLogo(ctx, logoImg, pad, isStory ? 250 : 62, isStory ? 62 : 56)
+          if (!isStory) {
+            drawPill(ctx, pad2(index + 1) + ' / ' + pad2(total), w - pad, 66, {
+              alignRight: true,
+              fontSize: 22,
+              height: 46,
+              bg: 'rgba(255, 255, 255, 0.08)',
+              border: 'rgba(255, 255, 255, 0.22)'
+            })
+          } else {
+            drawPill(ctx, 'THEBIKER BLOG', w - pad, 256, {
+              alignRight: true,
+              fontSize: 20,
+              height: 44,
+              bg: 'rgba(255, 255, 255, 0.08)',
+              border: 'rgba(255, 255, 255, 0.22)'
+            })
+          }
+
+          // Showcase frame keeps studio packshot crisp and uncropped above the card
+          var topLimit = isStory ? 350 : 154
+          var bottomLimit = cardY - 38
+          var stageW = Math.min(w - pad * 2, 780)
+          var stageH = Math.min(bottomLimit - topLimit, isStory ? 620 : 520)
+          var stageX = Math.round((w - stageW) / 2)
+          var stageY = topLimit + Math.round((bottomLimit - topLimit - stageH) / 2)
+          if (stageH >= 180) {
+            drawProductInset(ctx, baseImg, stageX, stageY, stageW, stageH, 32, 28, false)
+          }
+        } else {
+          // Full-bleed hero image
+          drawCoverImage(ctx, baseImg, 0, 0, w, h, 0.48, slide.focus_x)
+
+          // Dark editorial vignette
+          var vig = ctx.createLinearGradient(0, 0, 0, h)
+          vig.addColorStop(0, 'rgba(8, 8, 8, 0.72)')
+          vig.addColorStop(0.28, 'rgba(8, 8, 8, 0.14)')
+          vig.addColorStop(0.56, 'rgba(8, 8, 8, 0.40)')
+          vig.addColorStop(1, 'rgba(8, 8, 8, 0.94)')
+          ctx.fillStyle = vig
+          ctx.fillRect(0, 0, w, h)
+
+          if (isNatal) drawNatalAtmosphere(ctx, w, h)
+
+          // Seamless top scrim so the white logo stays readable over bright skies
+          var topVigH = isStory ? 520 : 340
+          var topVig = ctx.createLinearGradient(0, 0, 0, topVigH)
+          topVig.addColorStop(0, 'rgba(8, 8, 8, 0.68)')
+          topVig.addColorStop(0.55, 'rgba(8, 8, 8, 0.22)')
+          topVig.addColorStop(1, 'rgba(8, 8, 8, 0)')
+          ctx.fillStyle = topVig
+          ctx.fillRect(0, 0, w, topVigH)
+
+          // Top bar
+          drawLogo(ctx, logoImg, pad, isStory ? 250 : 62, isStory ? 62 : 56)
+          if (!isStory) {
+            drawPill(ctx, pad2(index + 1) + ' / ' + pad2(total), w - pad, 66, {
+              alignRight: true,
+              fontSize: 22,
+              height: 46,
+              bg: 'rgba(12, 12, 14, 0.62)',
+              border: 'rgba(255, 255, 255, 0.24)'
+            })
+          } else {
+            drawPill(ctx, 'THEBIKER BLOG', w - pad, 256, {
+              alignRight: true,
+              fontSize: 20,
+              height: 44,
+              bg: 'rgba(12, 12, 14, 0.62)',
+              border: 'rgba(255, 255, 255, 0.24)'
+            })
+          }
+        }
 
         // Offscreen snapshot of cover backdrop so glass card blurs cleanly without self-draw
         var coverSnap = document.createElement('canvas')
@@ -805,16 +1243,19 @@
         return canvas
       }
 
-      // Internal slides (text / list / cta): blurred dark atmospheric hero backdrop
+      // Internal slides (text / list / cta): blurred dark atmospheric hero backdrop (or Carbon Dark for packshots)
+      var internalUsesCarbon = !baseImg || analyzeImageBackdrop(baseImg).isLightStudio
       var blurred = makeBlurredCanvas(baseImg, w, h, 36, 0.34)
       ctx.drawImage(blurred, 0, 0)
 
-      // Ambient radial crimson/gold accents
-      var rad = ctx.createRadialGradient(w * 0.85, h * 0.14, 20, w * 0.85, h * 0.14, w * 0.65)
-      rad.addColorStop(0, 'rgba(200, 0, 0, 0.24)')
-      rad.addColorStop(1, 'rgba(0, 0, 0, 0)')
-      ctx.fillStyle = rad
-      ctx.fillRect(0, 0, w, h)
+      // Ambient radial crimson accent (skipped when drawCarbonBackdrop already painted glows)
+      if (!internalUsesCarbon) {
+        var rad = ctx.createRadialGradient(w * 0.85, h * 0.14, 20, w * 0.85, h * 0.14, w * 0.65)
+        rad.addColorStop(0, 'rgba(200, 0, 0, 0.24)')
+        rad.addColorStop(1, 'rgba(0, 0, 0, 0)')
+        ctx.fillStyle = rad
+        ctx.fillRect(0, 0, w, h)
+      }
 
       if (isNatal) drawNatalAtmosphere(ctx, w, h)
 
@@ -905,13 +1346,46 @@
       // Text or List slide glass card
       var panelX = pad
       var panelW = w - pad * 2
-      var panelY = 166
-      var panelH = h - panelY - 124
+      var maxPanelY = 166
+      var maxPanelH = h - maxPanelY - 124
+      var panelY = maxPanelY
+      var panelH = maxPanelH
+      var px = panelX + 54
+      var pw = panelW - 108
+
+      // Pre-measure text slide height so short text cards stay balanced instead of leaving a tall empty void
+      var preText = null
+      if (type !== 'list') {
+        ctx.font = '700 58px ' + BRAND.fontHeading
+        var tHeadLines = wrapLines(ctx, String(slide.title || '').toUpperCase(), pw, 3)
+        ctx.font = '400 34px ' + BRAND.fontBody
+        var tBodyLines = wrapLines(ctx, slide.body || '', pw - 28, 9)
+        var tBodyLineH = 52
+        var tCalloutLines = []
+        var tCalloutH = 0
+        var tCalloutGap = 36
+        if (slide.callout) {
+          ctx.font = '600 25px ' + BRAND.fontBody
+          tCalloutLines = wrapLines(ctx, String(slide.callout), pw - 60, 4)
+          tCalloutH = 40 + tCalloutLines.length * 36
+        }
+        var tHeaderBlockH = 46 + tHeadLines.length * 64 + 34
+        var tContentH = tBodyLines.length * tBodyLineH + (tCalloutLines.length ? tCalloutGap + tCalloutH : 0)
+        var desiredH = Math.max(600, Math.min(maxPanelH, 54 + tHeaderBlockH + tContentH + 74))
+        panelH = desiredH
+        panelY = maxPanelY + Math.round((maxPanelH - panelH) / 2)
+        preText = {
+          bodyLines: tBodyLines,
+          bodyLineH: tBodyLineH,
+          calloutLines: tCalloutLines,
+          calloutH: tCalloutH,
+          calloutGap: tCalloutGap,
+          contentH: tContentH
+        }
+      }
 
       drawGlassCard(ctx, blurred, panelX, panelY, panelW, panelH, 36, { isNatal: isNatal })
 
-      var px = panelX + 54
-      var pw = panelW - 108
       var py = panelY + 54
 
       // Header row inside panel (per-item photos take priority over single header inset)
@@ -957,11 +1431,33 @@
         var availH = (panelY + panelH - 46) - py
         var itemCount = slide.items.length
         var gap = hasItemImages ? 22 : 20
-        var maxRow = hasItemImages ? (itemCount <= 2 ? 290 : 235) : 182
+        var maxRow = hasItemImages ? (itemCount <= 2 ? 290 : 235) : (itemCount <= 3 ? 236 : 198)
         var rowH = Math.min(maxRow, Math.floor((availH - gap * (itemCount - 1)) / Math.max(1, itemCount)))
 
+        var totalListH = itemCount * rowH + Math.max(0, itemCount - 1) * gap
+        var listOffsetY = hasItemImages ? 0 : Math.max(0, Math.round((availH - totalListH) * 0.35))
+
+        var uniformTagW = 78
+        var tagFontSize = 26
+        if (!hasItemImages) {
+          var maxTagLen = 0
+          slide.items.forEach(function (it) {
+            var t = String((it && it.tag) || '').trim()
+            if (t.length > maxTagLen) maxTagLen = t.length
+          })
+          tagFontSize = maxTagLen > 7 ? 20 : (maxTagLen > 4 ? 22 : 26)
+          ctx.font = '700 ' + tagFontSize + 'px ' + BRAND.fontMono
+          var maxMeasuredW = 0
+          slide.items.forEach(function (it, i) {
+            var t = String((it && it.tag) || pad2(i + 1))
+            var mw = ctx.measureText(t).width
+            if (mw > maxMeasuredW) maxMeasuredW = mw
+          })
+          uniformTagW = Math.max(78, Math.min(224, Math.ceil(maxMeasuredW) + 30))
+        }
+
         slide.items.forEach(function (item, idx) {
-          var ry = py + idx * (rowH + gap)
+          var ry = py + listOffsetY + idx * (rowH + gap)
           drawRoundedRect(ctx, px, ry, pw, rowH, 24)
           ctx.fillStyle = 'rgba(255, 255, 255, 0.065)'
           ctx.fill()
@@ -973,7 +1469,11 @@
             var thumbSize = Math.min(rowH - 28, 210)
             var thumbX = px + 18
             var thumbY = ry + Math.round((rowH - thumbSize) / 2)
-            drawProductInset(ctx, itemImgs[idx], thumbX, thumbY, thumbSize, thumbSize, 20, 12, carouselTheme === 'carbon')
+            var itemBackdrop = analyzeImageBackdrop(itemImgs[idx])
+            var useDarkInset = slide.item_bg === 'dark'
+              ? true
+              : (slide.item_bg === 'light' ? false : (carouselTheme === 'carbon' && itemBackdrop.isTransparent))
+            drawProductInset(ctx, itemImgs[idx], thumbX, thumbY, thumbSize, thumbSize, 20, 14, useDarkInset)
 
             var tx = thumbX + thumbSize + 28
             var tw = pw - (thumbSize + 18 + 28 + 24)
@@ -1023,51 +1523,101 @@
               })
             }
           } else {
-            // Classic row without per-item image (auto-extracted fallback slides)
+            // Classic row without per-item image (auto-aligned tag width + up to 2 title lines)
             var tagTxt2 = String(item.tag || pad2(idx + 1))
-            var isPrice = /R\$/.test(tagTxt2)
-            var tagBoxW = isPrice ? 168 : 74
-            drawRoundedRect(ctx, px + 22, ry + (rowH - 58) / 2, tagBoxW, 58, 14)
+            var rowTagFont = tagFontSize
+            ctx.font = '700 ' + rowTagFont + 'px ' + BRAND.fontMono
+            while (ctx.measureText(tagTxt2).width > uniformTagW - 20 && rowTagFont > 14) {
+              rowTagFont -= 1
+              ctx.font = '700 ' + rowTagFont + 'px ' + BRAND.fontMono
+            }
+            drawRoundedRect(ctx, px + 22, ry + (rowH - 58) / 2, uniformTagW, 58, 14)
             ctx.fillStyle = isNatal ? 'rgba(200, 0, 0, 0.88)' : BRAND.accent
             ctx.fill()
 
-            ctx.font = '700 ' + (isPrice ? 24 : 26) + 'px ' + BRAND.fontMono
+            ctx.font = '700 ' + rowTagFont + 'px ' + BRAND.fontMono
             ctx.fillStyle = '#ffffff'
             ctx.textAlign = 'center'
             ctx.textBaseline = 'middle'
-            ctx.fillText(tagTxt2, px + 22 + tagBoxW / 2, ry + rowH / 2 + 1)
+            ctx.fillText(tagTxt2, px + 22 + uniformTagW / 2, ry + rowH / 2 + 1)
             ctx.textAlign = 'left'
 
-            var tx2 = px + 22 + tagBoxW + 26
-            var tw2 = pw - (22 + tagBoxW + 26 + 24)
+            var tx2 = px + 22 + uniformTagW + 26
+            var tw2 = pw - (22 + uniformTagW + 26 + 24)
             ctx.textBaseline = 'top'
-            ctx.font = '700 31px ' + BRAND.fontHeading
-            var titleLines = wrapLines(ctx, String(item.label || '').toUpperCase(), tw2, 1)
-            ctx.font = '400 24px ' + BRAND.fontBody
-            var descLines = wrapLines(ctx, item.desc || '', tw2, 2)
+            ctx.font = '700 30px ' + BRAND.fontHeading
+            var titleLines = wrapLines(ctx, String(item.label || '').toUpperCase(), tw2, 2)
+            var titleLineH = 35
+            ctx.font = '400 23px ' + BRAND.fontBody
+            var maxDescLines = rowH >= 190 ? 3 : 2
+            var descLines = wrapLines(ctx, item.desc || '', tw2, maxDescLines)
+            var descLineH = 30
 
-            var blockH = 38 + (descLines.length ? descLines.length * 31 + 4 : 0)
-            var ty = ry + (rowH - blockH) / 2
+            var blockH = titleLines.length * titleLineH + (descLines.length ? 6 + descLines.length * descLineH : 0)
+            var ty = ry + Math.round((rowH - blockH) / 2)
 
-            ctx.font = '700 31px ' + BRAND.fontHeading
+            ctx.font = '700 30px ' + BRAND.fontHeading
             ctx.fillStyle = '#ffffff'
-            ctx.fillText(titleLines[0] || '', tx2, ty)
-
-            ctx.font = '400 24px ' + BRAND.fontBody
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.80)'
-            descLines.forEach(function (dl, di) {
-              ctx.fillText(dl, tx2, ty + 40 + di * 31)
+            titleLines.forEach(function (tl, ti) {
+              ctx.fillText(tl, tx2, ty + ti * titleLineH)
             })
+
+            if (descLines.length) {
+              ctx.font = '400 23px ' + BRAND.fontBody
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.80)'
+              var descStartY = ty + titleLines.length * titleLineH + 6
+              descLines.forEach(function (dl, di) {
+                ctx.fillText(dl, tx2, descStartY + di * descLineH)
+              })
+            }
           }
         })
       } else {
-        // Text body
-        ctx.font = '400 33px ' + BRAND.fontBody
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)'
-        var bodyLines2 = wrapLines(ctx, slide.body || '', pw, 8)
+        // Editorial quote-style text body (+ crimson side bar + optional callout)
+        var availTextH = (panelY + panelH - 54) - py
+        var bodyLines2 = preText ? preText.bodyLines : wrapLines(ctx, slide.body || '', pw - 36, 9)
+        var bodyLineH2 = preText ? preText.bodyLineH : 52
+        var bodyBlockH = bodyLines2.length * bodyLineH2
+        var calloutLines = preText ? preText.calloutLines : []
+        var calloutH = preText ? preText.calloutH : 0
+        var calloutGap = preText ? preText.calloutGap : 36
+        var totalTextH = bodyBlockH + (calloutLines.length ? calloutGap + calloutH : 0)
+        var textOffsetY = Math.max(0, Math.round((availTextH - totalTextH) * 0.35))
+        var bodyStartY = py + textOffsetY
+
+        // Subtle divider below header
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.10)'
+        ctx.fillRect(px, py - 10, pw, 1.5)
+
+        // Crimson editorial bar alongside body text
+        ctx.fillStyle = BRAND.accent
+        drawRoundedRect(ctx, px, bodyStartY + 6, 5, Math.max(24, bodyBlockH - 12), 3)
+        ctx.fill()
+
+        ctx.font = '400 34px ' + BRAND.fontBody
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)'
+        ctx.textBaseline = 'top'
         bodyLines2.forEach(function (ln, i) {
-          ctx.fillText(ln, px, py + i * 50)
+          ctx.fillText(ln, px + 28, bodyStartY + i * bodyLineH2)
         })
+
+        if (calloutLines.length) {
+          var boxY = bodyStartY + bodyBlockH + calloutGap
+          drawRoundedRect(ctx, px, boxY, pw, calloutH, 16)
+          ctx.fillStyle = 'rgba(200, 0, 0, 0.14)'
+          ctx.fill()
+          ctx.save()
+          drawRoundedRect(ctx, px, boxY, pw, calloutH, 16)
+          ctx.clip()
+          ctx.fillStyle = BRAND.accent
+          ctx.fillRect(px, boxY, 6, calloutH)
+          ctx.restore()
+          ctx.font = '600 25px ' + BRAND.fontBody
+          ctx.fillStyle = '#ffffff'
+          calloutLines.forEach(function (cl, ci) {
+            ctx.fillText(cl, px + 30, boxY + 20 + ci * 36)
+          })
+        }
       }
 
       // Bottom footer outside card
@@ -1571,6 +2121,12 @@
     open: openModal,
     openWith: openModalWithConfig,
     close: closeModal,
-    renderSlideToCanvas: renderSlideToCanvas
+    renderSlideToCanvas: renderSlideToCanvas,
+    _testHelpers: {
+      buildFallbackSlides: buildFallbackSlides,
+      extractContentProducts: extractContentProducts,
+      buildAnswerCards: buildAnswerCards,
+      truncateSentence: truncateSentence
+    }
   }
 })()

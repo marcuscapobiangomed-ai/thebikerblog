@@ -2,7 +2,7 @@
   'use strict'
 
   const BASE = window.location.pathname.includes('/thebikerblog') ? '/thebikerblog' : ''
-  const SHARE_SCRIPT_URL = `${BASE}/assets/js/post-share.js?v=9`
+  const SHARE_SCRIPT_URL = `${BASE}/assets/js/post-share.js?v=11`
   const CATEGORY_LABELS = {
     'road-endurance': 'Estrada endurance',
     'road-race': 'Estrada performance',

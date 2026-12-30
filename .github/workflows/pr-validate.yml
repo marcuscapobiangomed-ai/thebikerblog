@@ -133,9 +133,10 @@ jobs:
       - name: Audit technical SEO
         run: npm run audit:seo
 
-      - name: Validate analytics tracking and n8n exports
+      - name: Validate analytics tracking, carousels and n8n exports
         run: |
           npm run test:analytics
+          npm run test:carousels
           npm run check:n8n
 
       - name: Check for fictional authorship

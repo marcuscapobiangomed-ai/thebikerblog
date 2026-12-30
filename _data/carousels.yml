@@ -220,3 +220,477 @@ comparador-de-bicicletas-thebiker:
       body: "Monte sua comparação em segundos e escolha a bike com dados na mão."
       cta: "BLOG.THEBIKER.COM.BR/COMPARAR"
       sub: "Salve este post e mande para quem está escolhendo bike."
+
+metas-de-pedal-2027-planejamento:
+  theme: "carbon"
+  footer_label: "Guia Técnico TheBiker"
+  backdrop: "/assets/img/brand/hero-road-culture-1600x900.webp"
+  badge: "PLANEJAMENTO 2027 • GUIA TÉCNICO"
+  meta: "OMS + ACSM • 4 BLOCOS • CHECKLIST DE JANEIRO"
+  caption: |
+    Subir volume e intensidade de uma vez em janeiro costuma acabar em dor articular ou treino abandonado em fevereiro. 🚴
+
+    Montamos um guia prático para planejar suas metas de pedal em 2027 com base nas diretrizes da OMS (2020) e do ACSM (2011):
+
+    • Piso semanal: 150–300 min aeróbios moderados (ou 75–150 min vigorosos) + 2 dias de força muscular
+    • 4 blocos anuais: Base, Construção, Pico e Recuperação
+    • Prevenção: semana de descarga a cada 3 ou 4 semanas e atenção a sinais de alerta
+    • Ergonomia antes de subir carga: medida do quadro, selim, relação de marchas e calibragem
+    • Métricas simples: tempo semanal, zonas de FC, cadência e altimetria (sem depender só de velocidade média)
+
+    Aviso: conteúdo informativo baseado em diretrizes públicas; não substitui avaliação médica nem prescrição individualizada.
+
+    Preços e disponibilidade dos equipamentos Garmin e Syncros conferidos em 30/12/2026 (sujeitos a alteração).
+
+    💾 Salve este post para montar seu calendário de janeiro
+    📲 Mande no grupo do pedal
+    🔗 Guia completo + calculadoras gratuitas no link da bio → blog.thebiker.com.br
+
+    #thebiker #ciclismo #planejamento2027 #treino #ciclismodeestrada #mtb #garmin #saude #ciclismobrasil
+  slides:
+    - type: "cover"
+      eyebrow: "PLANEJAMENTO 2027 • GUIA TÉCNICO"
+      title: "METAS DE PEDAL PARA 2027 SEM SE MACHUCAR"
+      meta: "OMS + ACSM • 4 BLOCOS • CHECKLIST DE JANEIRO"
+      footer: "DESLIZE →"
+      image: "/assets/img/brand/hero-road-culture-1600x900.webp"
+      focus_x: 0.62
+    - type: "list"
+      eyebrow: "BASE CIENTÍFICA • OMS 2020 & ACSM"
+      title: "O PISO SEMANAL QUE SUSTENTA O ANO"
+      footer: "OS 4 BLOCOS →"
+      items:
+        - tag: "150–300m"
+          label: "Aeróbio moderado por semana"
+          desc: "Ou 75–150 min vigorosos (equivalente a 500–1.000 MET·min/sem)."
+        - tag: "2+ DIAS"
+          label: "Treino de força muscular"
+          desc: "Grandes grupos musculares para blindar quadril, core e joelhos."
+        - tag: "2+ VEZES"
+          label: "Mobilidade e controle motor"
+          desc: "Flexibilidade e equilíbrio úteis em trilhas, serras e retornos."
+        - tag: "1 POR VEZ"
+          label: "Progressão escalonada (FITT-VP)"
+          desc: "Amplie frequência e duração antes de subir a intensidade."
+    - type: "list"
+      eyebrow: "PERIODIZAÇÃO ANUAL"
+      title: "OS 4 BLOCOS DO SEU ANO DE PEDAL"
+      footer: "SINAIS DE ALERTA →"
+      items:
+        - tag: "BASE"
+          label: "8 a 12 semanas"
+          desc: "Frequência, cadência e força. Mais duração moderada antes de tiros."
+        - tag: "CONSTRUÇÃO"
+          label: "6 a 10 semanas"
+          desc: "Subidas e blocos de ritmo: 3 semanas progressivas + 1 de descarga."
+        - tag: "PICO"
+          label: "3 a 6 semanas"
+          desc: "Preparação para prova ou desafio; reduza volume nas 2 semanas finais."
+        - tag: "RECUPERAÇÃO"
+          label: "2 a 4 semanas"
+          desc: "Saídas leves, sono em dia, ausência de dor e revisão da bike."
+    - type: "list"
+      eyebrow: "PREVENÇÃO DE LESÃO"
+      title: "DESCARGA E QUANDO RECUAR A CARGA"
+      footer: "METAS POR PERFIL →"
+      items:
+        - tag: "3–4 SEM."
+          label: "Semana de descarga obrigatória"
+          desc: "Reduza o volume a cada 3 ou 4 semanas para consolidar adaptação."
+        - tag: "DOR"
+          label: "Dor articular persistente"
+          desc: "Se não passa após aquecer ou piora entre pedais, recue e avalie."
+        - tag: "FADIGA"
+          label: "Cansaço e sono ruim"
+          desc: "Fadiga recorrente ou irritabilidade mesmo após dias de folga."
+        - tag: "FC ALTA"
+          label: "Frequência de repouso elevada"
+          desc: "Sinal persistente de sobrecarga acumulada no organismo."
+    - type: "list"
+      eyebrow: "RESULTADO VS PROCESSO"
+      title: "EXEMPLOS DE METAS MENSURÁVEIS"
+      footer: "AJUSTE DA BIKE →"
+      items:
+        - tag: "INICIANTE"
+          label: "Pedal contínuo de 40–50 km"
+          desc: "3 saídas (150–180 min/sem) + 2 forças • Foco: tempo e esforço."
+        - tag: "ESTRADA"
+          label: "Desafio de 100 km com serra"
+          desc: "4 saídas (5–7 h/sem) controladas • Foco: tempo, FC e cadência."
+        - tag: "MTB"
+          label: "Maratona local em 2027"
+          desc: "3–4 saídas + 2 treinos de core/força • Foco: altimetria e recuperação."
+    - type: "list"
+      eyebrow: "ANTES DE SUBIR VOLUME"
+      title: "4 AJUSTES NA BIKE CONTRA SOBRECARGA"
+      footer: "FERRAMENTAS →"
+      items:
+        - tag: "QUADRO"
+          label: "Medida do quadro e canote"
+          desc: "Cruze altura e cavalo antes de mexer em mesa ou posição do selim."
+        - tag: "SELIM"
+          label: "Largura e ergonomia do selim"
+          desc: "Dormência acima de 90 min pede revisão de apoio e altura."
+        - tag: "MARCHAS"
+          label: "Relação leve e pressão certa"
+          desc: "Cassete adequado em subidas e calibragem correta poupam joelhos."
+        - tag: "REVISÃO"
+          label: "Pastilhas e corrente em dia"
+          desc: "Conferir desgaste antes de aumentar volume evita falhas no treino."
+    - type: "list"
+      eyebrow: "CICLOCOMPUTADORES GPS • EM ESTOQUE"
+      title: "GPS GARMIN PARA MEDIR A EVOLUÇÃO"
+      item_bg: "light"
+      footer: "TELEMETRIA E COCKPIT →"
+      items:
+        - tag: "R$ 7.149"
+          label: "Garmin Edge 1050"
+          desc: "Tela touch colorida, mapas, FTP/VO2 máx. e até 24 h de bateria"
+          image: "/assets/img/posts/metas-de-pedal-2027-planejamento/garmin-edge-1050.webp"
+        - tag: "R$ 5.799"
+          label: "Garmin Edge 540 Solar"
+          desc: "Carregamento solar, GNSS multibanda e ClimbPro para serras"
+          image: "/assets/img/posts/metas-de-pedal-2027-planejamento/garmin-edge-540-solar.webp"
+        - tag: "R$ 4.799"
+          label: "Garmin Edge MTB"
+          desc: "58 g, tela 2,13\", 32 GB e mapas Trailforks para trilhas"
+          image: "/assets/img/posts/metas-de-pedal-2027-planejamento/hero-1600.webp"
+    - type: "list"
+      eyebrow: "TELEMETRIA E COCKPIT • EM ESTOQUE"
+      title: "ZONA DE FC E LEITURA ESTÁVEL"
+      item_bg: "light"
+      footer: "CHECKLIST →"
+      items:
+        - tag: "R$ 899"
+          label: "Sensor Cardíaco Garmin HRM-200"
+          desc: "FC e HRV (ANT+ / 3 BLE), bateria de até 1 ano de treino"
+          image: "/assets/img/posts/garmin-edge-varia-e-hrm200-2026/garmin-hrm200.webp"
+        - tag: "R$ 399"
+          label: "Suporte Syncros MT-R200"
+          desc: "Fixação no guidão para leitura firme no campo visual"
+          image: "/assets/img/posts/metas-de-pedal-2027-planejamento/suporte-garmin-syncros-mt-r200.webp"
+    - type: "cta"
+      eyebrow: "CHECKLIST DE JANEIRO"
+      title: "COMECE 2027 COM PLANO, NÃO NO IMPROVISO"
+      body: "Leia o guia completo com as 4 fases, calculadoras gratuitas de bike e checklist pronto para janeiro."
+      cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
+      sub: "Salve para consultar em janeiro e mande no grupo do pedal."
+
+retrospectiva-thebiker-2026-mais-lidos:
+  theme: "carbon"
+  footer_label: "Retrospectiva 2026 • TheBiker"
+  backdrop: "/assets/img/brand/story-aero-bike-1200x675.webp"
+  badge: "RETROSPECTIVA 2026 • THEBIKER BLOG"
+  meta: "CALCULADORAS • 33 BIKES • 6 DESTAQUES EM ESTOQUE"
+  caption: |
+    Em 2026, o ciclista brasileiro buscou dados concretos antes de trocar bike ou peça. 🚴
+
+    Reunimos na Retrospectiva TheBiker 2026 o que mais foi consultado no blog (dados GSC e Bing/Copilot até 24/12/2026):
+
+    • Top 3 calculadoras (90d): Tamanho de Road Bike (365 impr.), Relação de Marchas (233 impr.) e Pressão de Pneus (116 impr.)
+    • Guias e estudos em destaque: Alinhamento de pinça e rotores (11 citações de IA), Estudo do mercado de bikes no Brasil (215 impr.) e Comparator Studio com 33 bicicletas verificadas
+    • 6 destaques conferidos na TheBiker Shop em 29/12/2026: Scott Addict Gravel 30, Spark RC Team Issue, Addict RC 20 Di2, Capacete Scott Centric, Radar Garmin Varia RTL515 e Pedal Shimano M520
+
+    Preços e estoque sujeitos a alteração.
+
+    💾 Salve este resumo para planejar 2027
+    🔗 Acesse todos os guias e calculadoras → blog.thebiker.com.br
+
+    #thebiker #retrospectiva2026 #ciclismo #scott #shimano #garmin #bikedestrada #gravelbike #mtb
+  slides:
+    - type: "cover"
+      eyebrow: "RETROSPECTIVA 2026 • THEBIKER BLOG"
+      title: "O QUE MAIS LEMOS E COMPARAMOS EM 2026"
+      meta: "CALCULADORAS • 33 BIKES • 6 DESTAQUES EM ESTOQUE"
+      footer: "DESLIZE →"
+      image: "/assets/img/brand/story-aero-bike-1200x675.webp"
+      focus_x: 0.55
+    - type: "list"
+      eyebrow: "FERRAMENTAS EM ALTA • 90D GSC"
+      title: "TOP 3 CALCULADORAS MAIS USADAS"
+      footer: "GUIAS E DUELOS →"
+      items:
+        - tag: "365 IMPR."
+          label: "Calculadora de Tamanho de Road Bike"
+          desc: "Cruzamento rápido de altura e cavalo antes de escolher o quadro."
+        - tag: "233 IMPR."
+          label: "Calculadora de Relação de Marchas"
+          desc: "Cadência, velocidade e faixas de cassete em subidas e planos."
+        - tag: "116 IMPR."
+          label: "Calculadora de Pressão de Pneus"
+          desc: "Calibragem por peso, aro e opção de piso molhado."
+    - type: "list"
+      eyebrow: "CONTEÚDO TÉCNICO • 2026"
+      title: "GUIAS E DUELOS MAIS CONSULTADOS"
+      footer: "AS 3 SCOTT →"
+      items:
+        - tag: "11 CIT."
+          label: "Alinhamento de pinça e rotores"
+          desc: "Liderou as citações de IA no Bing/Copilot no último trimestre."
+        - tag: "33 BIKES"
+          label: "Comparator Studio + 10 duelos"
+          desc: "Estrada, aero, gravel, hardtail, XC full e e-MTB lado a lado."
+        - tag: "215 IMPR."
+          label: "Estudo do mercado de bikes no Brasil"
+          desc: "Panorama de faixas de preço e tecnologia disponíveis no país."
+        - tag: "41 CIT."
+          label: "Citações em buscas de IA no trimestre"
+          desc: "Salto de 8 para 41 citações monitoradas em dezembro de 2026."
+    - type: "list"
+      eyebrow: "DESTAQUES 2026 • BIKES EM ESTOQUE"
+      title: "AS 3 SCOTT MAIS BUSCADAS DO ANO"
+      item_bg: "light"
+      footer: "ACESSÓRIOS →"
+      items:
+        - tag: "R$ 25.897"
+          label: "Scott Addict Gravel 30 2026"
+          desc: "Gravel em carbono para estradas secundárias, terra e asfalto"
+          image: "/assets/img/posts/retrospectiva-thebiker-2026-mais-lidos/hero-1600.webp"
+        - tag: "R$ 54.997"
+          label: "Scott Spark RC Team Issue 2026"
+          desc: "MTB XC full com suspensão integrada para maratonas e XCO"
+          image: "/assets/img/posts/retrospectiva-thebiker-2026-mais-lidos/scott-spark-rc-team-issue-2026.webp"
+        - tag: "R$ 59.990"
+          label: "Scott Addict RC 20 Di2 2026"
+          desc: "Estrada race em carbono com transmissão eletrônica Di2"
+          image: "/assets/img/posts/retrospectiva-thebiker-2026-mais-lidos/scott-addict-rc-20-di2-2026.webp"
+    - type: "list"
+      eyebrow: "DESTAQUES 2026 • ACESSÓRIOS"
+      title: "PROTEÇÃO, RADAR E PEDAL CLIP"
+      item_bg: "light"
+      footer: "PREPARAR 2027 →"
+      items:
+        - tag: "R$ 1.799"
+          label: "Capacete Scott Centric"
+          desc: "Alta ventilação e ajuste preciso para estrada e MTB"
+          image: "/assets/img/posts/retrospectiva-thebiker-2026-mais-lidos/capacete-scott-centric-preto.webp"
+        - tag: "R$ 1.749"
+          label: "Radar Garmin Varia RTL515"
+          desc: "Segurança ativa com alerta traseiro de veículos"
+          image: "/assets/img/posts/presente-de-natal-para-ciclista-2026/garmin-varia-rtl515.webp"
+        - tag: "R$ 397"
+          label: "Pedal Shimano MTB M520"
+          desc: "Clássico SPD dupla face de excelente custo-benefício"
+          image: "/assets/img/posts/retrospectiva-thebiker-2026-mais-lidos/pedal-shimano-m520.webp"
+    - type: "list"
+      eyebrow: "PRÓXIMO PASSO • 2027"
+      title: "3 PASSOS PARA VIRAR O ANO PREPARADO"
+      footer: "VER NO BLOG →"
+      items:
+        - tag: "01"
+          label: "Valide tamanho e calibragem"
+          desc: "Use as calculadoras gratuitas antes de subir volume no verão."
+        - tag: "02"
+          label: "Revise a bike antes de viajar"
+          desc: "Confira pneus, transmissão, torque e pastilhas de freio."
+        - tag: "03"
+          label: "Compare fichas antes de investir"
+          desc: "Coloque modelos 2026/2027 lado a lado no Comparator Studio."
+    - type: "cta"
+      eyebrow: "RETROSPECTIVA COMPLETA"
+      title: "ACESSE TODOS OS GUIAS E FERRAMENTAS"
+      body: "Veja os dados completos de 2026, calculadoras gratuitas e comparativos verificados."
+      cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
+      sub: "Salve este post e compartilhe no grupo do pedal."
+
+pneu-verao-chuva-largura-pressao-tubeless:
+  theme: "carbon"
+  footer_label: "Guia Técnico • Pneus & Tubeless"
+  backdrop: "/assets/img/brand/card-winter-training-1200x675.webp"
+  badge: "GUIA TÉCNICO • VERÃO E CHUVA"
+  meta: "-5% A -10% NO MOLHADO • SELANTE A CADA 30–60 DIAS"
+  caption: |
+    Calibragem de inverno no verão brasileiro custa aderência na curva e aumenta o risco de furo na chuva. 🌧️🚴
+
+    Resumo prático do guia de pneus para verão e pista molhada:
+    • Reduza entre 5% e 10% da pressão no molhado (respeitando o mínimo do aro e do pneu)
+    • Não calibre no teto logo cedo: o calor do asfalto eleva a pressão interna
+    • Nos primeiros 15 minutos de chuva, redobre o cuidado com óleo, faixas pintadas e tampões
+    • No calor, cheque o nível do selante tubeless a cada 30 a 60 dias
+
+    Preços conferidos na TheBiker Shop em 28/12/2026 (sujeitos a alteração).
+
+    💾 Salve para calibrar certo antes do próximo pedal
+    🔗 Calcule sua pressão exata → blog.thebiker.com.br/calculadoras/pressao-pneus
+
+    #thebiker #pneus #tubeless #ciclismo #calibragem #pirelli #mucoff #bikedestrada #mtb #gravelbike
+  slides:
+    - type: "cover"
+      eyebrow: "GUIA TÉCNICO • VERÃO E CHUVA"
+      title: "PNEU NA CHUVA: LARGURA, PRESSÃO E TUBELESS"
+      meta: "-5% A -10% NO MOLHADO • SELANTE A CADA 30–60 DIAS"
+      footer: "DESLIZE →"
+      image: "/assets/img/brand/card-winter-training-1200x675.webp"
+      focus_x: 0.58
+    - type: "list"
+      eyebrow: "CALIBRAGEM NA CHUVA (-5% A -10%)"
+      title: "REFERÊNCIA DE PRESSÃO POR MODALIDADE"
+      footer: "ERROS DE VERÃO →"
+      items:
+        - tag: "ROAD RACE"
+          label: "700×28 a 30C → 60 a 70 PSI"
+          desc: "Seco (75 kg, TLR): 65–76 PSI • Foco: composto aderente em freadas."
+        - tag: "ENDURANCE"
+          label: "700×32 a 34C → 46 a 56 PSI"
+          desc: "Seco: 50–62 PSI • Foco: absorção em remendos e faixas úmidas."
+        - tag: "GRAVEL"
+          label: "700×40 a 45C → 27 a 36 PSI"
+          desc: "Seco: 30–40 PSI • Foco: estabilidade em cascalho encharcado."
+        - tag: "MTB XC"
+          label: "29×2.25\" a 2.4\" → 16 a 22 PSI"
+          desc: "Seco: 18–25 PSI • Foco: cravos espaçados para soltar barro."
+    - type: "list"
+      eyebrow: "CALOR E PISTA MOLHADA"
+      title: "3 ERROS COMUNS NO VERÃO"
+      footer: "OPÇÕES PIRELLI →"
+      items:
+        - tag: "CALOR"
+          label: "Calibrar no teto logo de manhã"
+          desc: "A dilatação térmica do ar no asfalto quente deixa a bike arisca."
+        - tag: "15 MIN"
+          label: "Abusar nos primeiros minutos de chuva"
+          desc: "Óleo e poeira se soltam no início; evite faixas pintadas e tampões."
+        - tag: "SELANTE"
+          label: "Esquecer o líquido tubeless no calor"
+          desc: "A evaporação acelera; cheque o nível a cada 30 a 60 dias."
+    - type: "list"
+      eyebrow: "PNEUS TUBELESS • 28/12/2026"
+      title: "OPÇÕES PIRELLI PARA ESTRADA E MTB"
+      item_bg: "light"
+      footer: "ROTINA TUBELESS →"
+      items:
+        - tag: "R$ 1.219"
+          label: "Combo Pirelli P Zero Race TLR 700x28"
+          desc: "Par tubeless ready (R$ 609,50/un.) para grip em asfalto úmido"
+          image: "/assets/img/posts/pneu-verao-chuva-tubeless/hero-1600.webp"
+        - tag: "R$ 599"
+          label: "Pirelli Scorpion 29x2.4 XC M Prowall"
+          desc: "Cravos médios para soltar barro e proteção lateral em pedras"
+          image: "/assets/img/posts/pneu-verao-chuva-tubeless/pneu-pirelli-scorpion-xc-m-29x2-4.webp"
+    - type: "list"
+      eyebrow: "ROTINA TUBELESS • MUC-OFF"
+      title: "KIT PARA NÃO RODAR COM SELANTE SECO"
+      item_bg: "light"
+      footer: "PÓS-CHUVA →"
+      items:
+        - tag: "R$ 229"
+          label: "Selante Muc-Off Road & Gravel 500 ml"
+          desc: "Vedação ágil para furos causados por detritos de enxurrada"
+          image: "/assets/img/posts/pneu-verao-chuva-tubeless/selante-muc-off-road-gravel-500ml.webp"
+        - tag: "R$ 109"
+          label: "Medidor Muc-Off Hey Dipstick"
+          desc: "Confere o nível do selante pela válvula sem desmontar o pneu"
+          image: "/assets/img/posts/pneu-verao-chuva-tubeless/medidor-selante-muc-off-hey-dipstick.webp"
+        - tag: "R$ 399"
+          label: "Válvula Muc-Off Big Bore Hybrid"
+          desc: "Alto fluxo sem núcleo tradicional para reduzir entupimento"
+          image: "/assets/img/posts/pneu-verao-chuva-tubeless/valvula-tubeless-muc-off-big-bore.webp"
+    - type: "list"
+      eyebrow: "PÓS-CHUVA EM 5 MINUTOS"
+      title: "CHECKLIST QUE SALVA SEU PNEU"
+      footer: "CALCULAR AGORA →"
+      items:
+        - tag: "01"
+          label: "Inspecione a banda de rodagem"
+          desc: "Retire cacos de vidro e pedrinhas antes do próximo pedal."
+        - tag: "02"
+          label: "Enxágue aro e discos com água doce"
+          desc: "Evite jato forte direto nos cubos e rolamentos."
+        - tag: "03"
+          label: "Recalibre só com o pneu frio"
+          desc: "Confira a pressão ideal antes da saída seguinte."
+        - tag: "04"
+          label: "Leve câmara reserva e plugue"
+          desc: "Plano B indispensável para cortes laterais maiores."
+    - type: "cta"
+      eyebrow: "CALCULE SUA PRESSÃO EXATA"
+      title: "TESTE A CALCULADORA DE PRESSÃO DE PNEUS"
+      body: "Marque a opção Piso molhado e descubra o ponto de partida para o seu peso e aro."
+      cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
+      sub: "Salve este post e mande no grupo do pedal."
+
+revisao-bike-viagens-fim-de-ano:
+  theme: "carbon"
+  footer_label: "Checklist de Revisão • TheBiker"
+  backdrop: "/assets/img/brand/story-costa-verde-1200x675.jpg"
+  badge: "CHECKLIST TÉCNICO • VIAGEM"
+  meta: "5 ETAPAS • FAÇA 3 A 7 DIAS ANTES DA SAÍDA"
+  caption: |
+    Desgaste ignorado em casa vira dor de cabeça longe de oficina na viagem. 🔧🚴
+
+    Faça este checklist de revisão entre 3 e 7 dias antes de sair:
+    1. Pneus, pressão e nível do selante tubeless
+    2. Corrente: trocar em 0,5% (11/12v) ou 0,75% (até 10v)
+    3. Freios: espessura das pastilhas (próximo de 0,5 mm = trocar) e rotores
+    4. Torque calibrado em Nm em mesa, guidão, canote e eixos
+    5. Transporte: espaçador nas pinças e capa nos rotores
+
+    Preços conferidos na TheBiker Shop em 26/12/2026 (sujeitos a alteração).
+
+    💾 Salve para conferir antes da próxima viagem
+    🔗 Checklist completo no blog → blog.thebiker.com.br
+
+    #thebiker #manutencaodebike #ciclismo #revisao #mucoff #shimano #syncros #mtb #bikedestrada
+  slides:
+    - type: "cover"
+      eyebrow: "CHECKLIST TÉCNICO • VIAGEM"
+      title: "REVISÃO DA BIKE ANTES DE VIAJAR"
+      meta: "5 ETAPAS • FAÇA 3 A 7 DIAS ANTES DA SAÍDA"
+      footer: "DESLIZE →"
+      image: "/assets/img/brand/story-costa-verde-1200x675.jpg"
+      focus_x: 0.45
+    - type: "list"
+      eyebrow: "RESUMO EM 5 ETAPAS"
+      title: "O QUE INSPECIONAR ANTES DE EMBARCAR"
+      footer: "MANUTENÇÃO →"
+      items:
+        - tag: "01"
+          label: "Pneus, pressão e selante tubeless"
+          desc: "Procure cortes, reponha selante e leve câmara reserva + plugue."
+        - tag: "02"
+          label: "Corrente e transmissão"
+          desc: "Troque em 0,5% (11/12v) ou 0,75% (≤10v) segundo a Park Tool."
+        - tag: "03"
+          label: "Pastilhas, rotores e manete"
+          desc: "Perto de 0,5 mm de composto, substitua antes de encarar descidas."
+        - tag: "04"
+          label: "Torque em Nm e transporte"
+          desc: "Aperte com torquímetro e use espaçador nas pinças ao tirar as rodas."
+    - type: "list"
+      eyebrow: "PNEUS, CORRENTE E FREIOS"
+      title: "ITENS DE MANUTENÇÃO PREVENTIVA"
+      item_bg: "light"
+      footer: "TORQUE E DISCOS →"
+      items:
+        - tag: "R$ 179"
+          label: "Kit Reparo Tubeless Muc-Off"
+          desc: "Plugues e aplicador para resolver furos longe de oficina"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/kit-reparo-tubeless-muc-off.webp"
+        - tag: "R$ 349"
+          label: "Limpa Corrente Muc-Off X3 Dirty"
+          desc: "Limpeza completa da relação antes de relubrificar"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/maquina-limpa-corrente-muc-off-x3.webp"
+        - tag: "R$ 119"
+          label: "Pastilha Shimano G05S Resina"
+          desc: "Troque perto de 0,5 mm e confirme o código da pinça"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/pastilha-shimano-g05s.webp"
+    - type: "list"
+      eyebrow: "TORQUE E TRANSPORTE"
+      title: "PROTEÇÃO PARA CARBONO E ROTORES"
+      item_bg: "light"
+      footer: "VER CHECKLIST →"
+      items:
+        - tag: "R$ 999"
+          label: "Torquímetro Syncros 2.0"
+          desc: "Aperto calibrado em Nm para mesa, guidão e canote"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/hero-1600.webp"
+        - tag: "R$ 539"
+          label: "Capa de Disco de Freio Muc-Off (Par)"
+          desc: "Protege rotores contra graxa e impactos no transporte"
+          image: "/assets/img/posts/revisao-bike-viagens-fim-de-ano/capa-disco-freio-muc-off.webp"
+    - type: "cta"
+      eyebrow: "CHECKLIST COMPLETO NO BLOG"
+      title: "VIAJE SEM IMPREVISTO MECÂNICO"
+      body: "Confira o passo a passo completo, limites de desgaste e links oficiais antes de pegar a estrada."
+      cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
+      sub: "Salve para revisar antes da próxima viagem."

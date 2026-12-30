@@ -22,6 +22,13 @@
 - [ ] Alt text preenchido e descritivo
 - [ ] Crédito e licença registrados
 
+## Carrossel Instagram & Story
+
+- [ ] Entrada curada criada em `_data/carousels.yml` (`npm run carousel:scaffold -- <slug> --write`)
+- [ ] Capa editorial sem packshot branco estourado e primeiro/último slide sendo `cover` / `cta`
+- [ ] Fotos reais dos produtos incluídas com preços conferidos (`R$`) quando o post cita 2+ produtos
+- [ ] Zero slide de texto corrido longo; `npm run test:carousels` passando sem erros
+
 ## Fontes
 
 - [ ] Ficha de pesquisa completa
