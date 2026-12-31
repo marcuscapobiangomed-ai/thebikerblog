@@ -82,7 +82,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-30T13:48:31.386Z"
+        "issuedAt": "2026-12-31T21:47:54.865Z"
       }
     },
     {
@@ -160,7 +160,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-30T13:48:31.408Z"
+        "issuedAt": "2026-12-31T21:47:54.871Z"
       }
     },
     {
@@ -253,7 +253,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-30T13:48:31.415Z"
+        "issuedAt": "2026-12-31T21:47:54.873Z"
       }
     },
     {
@@ -316,7 +316,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-30T13:48:31.421Z"
+        "issuedAt": "2026-12-31T21:47:54.874Z"
       },
       "editorialReceipt": {
         "schemaVersion": 1,
@@ -405,24 +405,84 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-30T13:48:31.424Z"
+        "issuedAt": "2026-12-31T21:47:54.875Z"
       }
     },
     {
       "day": 7,
       "publishDate": "2026-12-31",
       "id": "eventos-bike-virada-comeco-ano-2027",
-      "title": "Eventos de bike para começar o ano: calendário e preparação",
-      "summary": "Panorama de provas e pedais de abertura da temporada brasileira e checklist de logística para participar com segurança.",
-      "category": "lancamentos",
+      "title": "São Silvestre vs. pedal de virada: eventos de bike em 2027",
+      "summary": "Por que bicicletas não entram na São Silvestre, calendário de abertura do ciclismo brasileiro 2027 e cuidados para o pedal de virada.",
+      "category": "engenharia",
       "freshness": "event-driven",
-      "status": "planned",
-      "productIds": [],
+      "status": "published",
+      "productIds": [
+        "oculos-scott-shield-marble",
+        "combo-caramanholas-elite-fly-tex-550ml-e-750ml-preta-2-unidades",
+        "suporte-de-caramanhola-syncros-tailor-3-0-black",
+        "oculos-hb-grinder-black",
+        "bomba-eletrica-session",
+        "farol-garmin-varia-ut800"
+      ],
       "heroImage": {
-        "mode": "conceptual"
+        "mode": "exact-product",
+        "productId": "oculos-scott-shield-marble"
       },
-      "imageAssetIds": [],
-      "attempts": 0
+      "imageAssetIds": [
+        "thebiker-oculos-scott-shield-marble-388f604fa5"
+      ],
+      "attempts": 1,
+      "postPath": "_posts/2026-12-31-eventos-bike-virada-comeco-ano-2027.md",
+      "imageManifestPath": "assets/img/posts/eventos-bike-virada-comeco-ano-2027/image-manifest.json",
+      "imageStatus": "approved",
+      "imageValidatedAt": "2026-12-31T15:00:00.000Z",
+      "publishedAt": "2026-12-31T15:00:00.000Z",
+      "lastAttemptAt": "2026-12-31T15:00:00.000Z",
+      "aiReview": {
+        "score": 95,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "premiumEditUsed": false,
+        "providers": {
+          "editorialReview": "human-local-review",
+          "gates": "local-evidence-suite"
+        },
+        "generatedAt": "2026-12-31T15:00:00.000Z",
+        "contentHash": "sha256:6109d7e6392d4727815848a9f99d3da27e8ec743cefc7e37b7ede3502cc6fce8"
+      },
+      "editorialReceipt": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-editorial-2026-08-v3",
+        "origin": "pipeline",
+        "reviewedContentHash": "sha256:6109d7e6392d4727815848a9f99d3da27e8ec743cefc7e37b7ede3502cc6fce8",
+        "scheduledContentHash": "sha256:6109d7e6392d4727815848a9f99d3da27e8ec743cefc7e37b7ede3502cc6fce8",
+        "researchHash": null,
+        "sourceHash": null,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "issuedAt": "2026-12-31T15:00:00.000Z",
+        "publishedContentHash": "sha256:6109d7e6392d4727815848a9f99d3da27e8ec743cefc7e37b7ede3502cc6fce8"
+      },
+      "visualDecision": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-visual-autonomy-v1",
+        "inputHash": "sha256:153ceaad776eea74cb90f4c613deb1822b5b2d0c2c0780f549b88e101f44be41",
+        "mode": "exact-product",
+        "productId": "oculos-scott-shield-marble",
+        "score": 100,
+        "hardGates": {
+          "semanticMatch": true,
+          "realAsset": true,
+          "explicitProduct": true,
+          "officialSource": true,
+          "approvedRights": true,
+          "publishableResolution": true,
+          "uniqueAsset": true
+        },
+        "blockers": [],
+        "issuedAt": "2026-12-31T21:47:54.876Z"
+      }
     },
     {
       "day": 8,

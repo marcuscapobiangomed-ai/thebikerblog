@@ -25,7 +25,7 @@
     "@type": "QuantitativeValue",
     "value": {{ p.declaredWeight.valueKg }},
     "unitCode": "KGM",
-    "description": "Peso declarado para tamanho {{ p.declaredWeight.size }}"
+    "description": {{ p.declaredWeight.size | prepend: "Peso declarado para tamanho " | jsonify }}
   },
   {% endif %}
   "additionalProperty": [

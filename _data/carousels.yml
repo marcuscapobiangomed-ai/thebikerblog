@@ -694,3 +694,95 @@ revisao-bike-viagens-fim-de-ano:
       body: "Confira o passo a passo completo, limites de desgaste e links oficiais antes de pegar a estrada."
       cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
       sub: "Salve para revisar antes da próxima viagem."
+
+eventos-bike-virada-comeco-ano-2027:
+  theme: "carbon"
+  footer_label: "Guia Técnico • TheBiker"
+  backdrop: "/assets/img/brand/story-costa-verde-1200x675.jpg"
+  badge: "GUIA TÉCNICO • CALENDÁRIO 2027"
+  meta: "FONTES OFICIAIS • 31/12/2026"
+  caption: >
+    São Silvestre vs. pedal de virada: o que muda para quem pedala? 🚴
+
+
+    A Corrida Internacional de São Silvestre (31/12, 15 km na Av. Paulista) proíbe bicicletas e handbikes no percurso
+    oficial. Enquanto isso, o calendário brasileiro de ciclismo 2027 já aquece em janeiro com Torneio de Verão (SP),
+    provas de XCO/XCP e a abertura da Internacional MTB Series em fevereiro.
+
+
+    💾 Salve este guia para planejar seu janeiro e seu pedal de virada com segurança.
+
+    🔗 Leia completo com datas e checklist → blog.thebiker.com.br
+
+
+    #thebiker #ciclismo #ciclismodeestrada #mtb #calendario2027 #segurancanotransito
+  slides:
+    - type: "cover"
+      eyebrow: "CALENDÁRIO & SEGURANÇA • 2027"
+      title: "SÃO SILVESTRE VS. PEDAL DE VIRADA"
+      meta: "DATAS OFICIAIS • DICAS DE VERÃO"
+      footer: "DESLIZE →"
+      image: "/assets/img/brand/story-costa-verde-1200x675.jpg"
+      focus_x: 0.55
+    - type: "list"
+      eyebrow: "O QUE MUDA NA PRÁTICA"
+      title: "3 REGRAS PARA 31/12 E 01/01"
+      footer: "CALENDÁRIO 2027 →"
+      items:
+        - tag: "BLOQUEIO"
+          label: "São Silvestre é só para corrida"
+          desc: "Regulamento oficial proíbe bicicletas comuns e handbikes nos 15 km da Av. Paulista."
+        - tag: "TRÂNSITO"
+          label: "Regra dos 1,5 m (CTB art. 201)"
+          desc: "Motoristas devem manter distância lateral; prefira sair após o clarear inicial."
+        - tag: "VERÃO"
+          label: "Hidratação e visibilidade"
+          desc: "Duas caramanholas, farol dianteiro carregado e sinalizador traseiro em modo visível."
+    - type: "list"
+      eyebrow: "TEMPORADA BRASILEIRA"
+      title: "ABERTURA DO CALENDÁRIO 2027"
+      footer: "ITENS DE VERÃO →"
+      items:
+        - tag: "24/01"
+          label: "MTB XCP (MG) e Meeting XCO (SC)"
+          desc: "Onça de Pitangui (C1) e Joinville abrem as provas estaduais de verão."
+        - tag: "29–31/01"
+          label: "40º Torneio de Verão (SP)"
+          desc: "Tradicional prova de estrada em Iguape, Cananéia e Ilha Comprida."
+        - tag: "26–28/02"
+          label: "Internacional MTB Series"
+          desc: "1ª etapa em Lavras (MG) com XCO, XCC e XCM antes da CIMTB em abril."
+    - type: "list"
+      eyebrow: "EQUIPAMENTOS • 1/2"
+      title: "HIDRATAÇÃO E SOL DE VERÃO"
+      item_bg: "light"
+      footer: "MAIS ITENS →"
+      items:
+        - tag: "R$ 224"
+          label: "Combo Elite FLY TEX 550+750ml"
+          desc: "Duas garrafas para levar água e isotônico no calor"
+          image: "/assets/img/posts/eventos-bike-virada-comeco-ano-2027/combo-caramanholas-elite-fly-tex.webp"
+        - tag: "R$ 59"
+          label: "Suporte Syncros Tailor 3.0"
+          desc: "Fixação firme para a segunda caramanhola no quadro"
+          image: "/assets/img/posts/eventos-bike-virada-comeco-ano-2027/suporte-caramanhola-syncros-tailor-3-0.webp"
+    - type: "list"
+      eyebrow: "EQUIPAMENTOS • 2/2"
+      title: "PROTEÇÃO E CALIBRAGEM"
+      item_bg: "light"
+      footer: "LEIA NO BLOG →"
+      items:
+        - tag: "R$ 419"
+          label: "Óculos HB Grinder Black"
+          desc: "Proteção ocular contra sol baixo, insetos e respingos"
+          image: "/assets/img/posts/eventos-bike-virada-comeco-ano-2027/oculos-hb-grinder-black.webp"
+        - tag: "R$ 599"
+          label: "Bomba Elétrica Session"
+          desc: "Calibragem rápida de PSI antes de sair para o pedal"
+          image: "/assets/img/posts/eventos-bike-virada-comeco-ano-2027/bomba-eletrica-session.webp"
+    - type: "cta"
+      eyebrow: "GUIA COMPLETO NO BLOG"
+      title: "COMECE 2027 PEDALANDO SEGURO"
+      body: "Confira datas oficiais, checklist de saída e equipamentos verificados em 31/12/2026."
+      cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
+      sub: "Salve este post e mande no grupo do pedal."

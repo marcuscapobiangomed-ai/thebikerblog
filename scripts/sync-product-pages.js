@@ -48,7 +48,7 @@ for (const pagePath of walk(path.join(ROOT, 'bikes'))) {
   const model = String(product.model || '').trim()
   const modelYear = String(product.modelYear || '').trim()
   const productName = `${product.brand} ${model}${model.includes(modelYear) ? '' : ` ${modelYear}`}`.trim()
-  const productDescription = `${productName}: ficha técnica, componentes e dados documentais disponíveis no catálogo da TheBiker.`
+  const productDescription = `${productName}: ficha técnica completa, componentes, geometria e dados documentais verificados no catálogo oficial da TheBiker no Brasil.`
   updated = setFrontmatterField(updated, 'title', productName)
   updated = setFrontmatterField(updated, 'description', productDescription)
   updated = setFrontmatterField(updated, 'image', product.image)

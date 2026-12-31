@@ -309,7 +309,7 @@ function renderDuelPage(duel, a, b, allDuels, verifiedAt) {
   const nameA = `${a.brand} ${displayModel(a)}`
   const nameB = `${b.brand} ${displayModel(b)}`
   const titleRaw = `${duel.headline}: Comparativo`
-  const title = titleRaw.length <= 65 ? titleRaw : `${displayModel(a)} vs ${displayModel(b)}`
+  const title = titleRaw.length <= 54 ? titleRaw : `${displayModel(a)} vs ${displayModel(b)}`
   const description = `Compare ${nameA} e ${nameB} em 14 critérios: grupo, quadro, garfo, rodas, pneus, freios e preço observado no Brasil (${formatDateBr(verifiedAt)}).`.slice(0, 158)
   const permalink = `/comparar/${duel.slug}/`
   const answer = buildAnswerBlock(a, b, diffCount)
