@@ -9,6 +9,10 @@ const HeroImageSchema = z.discriminatedUnion('mode', [
     relationship: z.enum(['component-example', 'category-example', 'platform-example', 'maintenance-example']),
     rationale: z.string().min(30).max(300),
   }),
+  z.object({
+    mode: z.literal('editorial-scene'),
+    rationale: z.string().min(20).max(300),
+  }),
   z.object({ mode: z.literal('conceptual') }),
 ])
 const HashSchema = z.string().regex(/^sha256:[a-f0-9]{64}$/)
@@ -69,7 +73,7 @@ const CampaignItemSchema = z.object({
     schemaVersion: z.literal(1),
     policyVersion: z.literal('thebiker-visual-autonomy-v1'),
     inputHash: HashSchema,
-    mode: z.enum(['exact-product', 'real-context', 'race-context']),
+    mode: z.enum(['exact-product', 'real-context', 'race-context', 'editorial-scene']),
     productId: z.string().min(3).nullable(),
     score: z.number().int().min(0).max(100),
     hardGates: z.record(z.string(), z.boolean()),

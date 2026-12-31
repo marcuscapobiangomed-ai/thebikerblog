@@ -82,7 +82,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-31T21:47:54.865Z"
+        "issuedAt": "2026-12-31T22:20:01.484Z"
       }
     },
     {
@@ -160,7 +160,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-31T21:47:54.871Z"
+        "issuedAt": "2026-12-31T22:20:01.489Z"
       }
     },
     {
@@ -253,7 +253,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-31T21:47:54.873Z"
+        "issuedAt": "2026-12-31T22:20:01.491Z"
       }
     },
     {
@@ -316,7 +316,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-31T21:47:54.874Z"
+        "issuedAt": "2026-12-31T22:20:01.492Z"
       },
       "editorialReceipt": {
         "schemaVersion": 1,
@@ -405,7 +405,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-31T21:47:54.875Z"
+        "issuedAt": "2026-12-31T22:20:01.493Z"
       }
     },
     {
@@ -426,17 +426,17 @@
         "farol-garmin-varia-ut800"
       ],
       "heroImage": {
-        "mode": "exact-product",
-        "productId": "oculos-scott-shield-marble"
+        "mode": "editorial-scene",
+        "rationale": "Pauta de calendário e segurança de virada de ano: cena editorial de ciclistas ao amanhecer comunica o tema melhor que packshot isolado."
       },
       "imageAssetIds": [
-        "thebiker-oculos-scott-shield-marble-388f604fa5"
+        "thebiker-editorial-pedal-virada-2027-28fa5a1f2a"
       ],
       "attempts": 1,
       "postPath": "_posts/2026-12-31-eventos-bike-virada-comeco-ano-2027.md",
       "imageManifestPath": "assets/img/posts/eventos-bike-virada-comeco-ano-2027/image-manifest.json",
       "imageStatus": "approved",
-      "imageValidatedAt": "2026-12-31T15:00:00.000Z",
+      "imageValidatedAt": "2026-12-31T22:19:00.000Z",
       "publishedAt": "2026-12-31T15:00:00.000Z",
       "lastAttemptAt": "2026-12-31T15:00:00.000Z",
       "aiReview": {
@@ -449,27 +449,27 @@
           "gates": "local-evidence-suite"
         },
         "generatedAt": "2026-12-31T15:00:00.000Z",
-        "contentHash": "sha256:6109d7e6392d4727815848a9f99d3da27e8ec743cefc7e37b7ede3502cc6fce8"
+        "contentHash": "sha256:ef559ae5b862de5d23db925d4b7010da6ba219f5cfea551a14199b297f153c45"
       },
       "editorialReceipt": {
         "schemaVersion": 1,
         "policyVersion": "thebiker-editorial-2026-08-v3",
         "origin": "pipeline",
-        "reviewedContentHash": "sha256:6109d7e6392d4727815848a9f99d3da27e8ec743cefc7e37b7ede3502cc6fce8",
-        "scheduledContentHash": "sha256:6109d7e6392d4727815848a9f99d3da27e8ec743cefc7e37b7ede3502cc6fce8",
+        "reviewedContentHash": "sha256:ef559ae5b862de5d23db925d4b7010da6ba219f5cfea551a14199b297f153c45",
+        "scheduledContentHash": "sha256:ef559ae5b862de5d23db925d4b7010da6ba219f5cfea551a14199b297f153c45",
         "researchHash": null,
         "sourceHash": null,
         "finalScore": 95,
         "finalBlockers": 0,
-        "issuedAt": "2026-12-31T15:00:00.000Z",
-        "publishedContentHash": "sha256:6109d7e6392d4727815848a9f99d3da27e8ec743cefc7e37b7ede3502cc6fce8"
+        "issuedAt": "2026-12-31T22:19:00.000Z",
+        "publishedContentHash": "sha256:ef559ae5b862de5d23db925d4b7010da6ba219f5cfea551a14199b297f153c45"
       },
       "visualDecision": {
         "schemaVersion": 1,
         "policyVersion": "thebiker-visual-autonomy-v1",
-        "inputHash": "sha256:153ceaad776eea74cb90f4c613deb1822b5b2d0c2c0780f549b88e101f44be41",
-        "mode": "exact-product",
-        "productId": "oculos-scott-shield-marble",
+        "inputHash": "sha256:2a313efe56bad030770435de0d9600fa7bff9aa93c3dd20e0ee4fcb34e5b988a",
+        "mode": "editorial-scene",
+        "productId": null,
         "score": 100,
         "hardGates": {
           "semanticMatch": true,
@@ -481,7 +481,7 @@
           "uniqueAsset": true
         },
         "blockers": [],
-        "issuedAt": "2026-12-31T21:47:54.876Z"
+        "issuedAt": "2026-12-31T22:20:01.493Z"
       }
     },
     {

@@ -1,5 +1,4 @@
 ---
-image_subject_id: "oculos-scott-shield-marble"
 layout: post
 published: true
 title: "São Silvestre vs. pedal de virada: eventos de bike em 2027"
@@ -41,11 +40,11 @@ image: "/assets/img/posts/eventos-bike-virada-comeco-ano-2027/hero-1600.webp"
 image_mobile: "/assets/img/posts/eventos-bike-virada-comeco-ano-2027/hero-800.webp"
 thumbnail: "/assets/img/posts/eventos-bike-virada-comeco-ano-2027/card-640.webp"
 image_manifest_version: 2
-image_asset_type: "official-product-photo"
+image_asset_type: "ai-editorial-concept"
 image_status: "approved"
-image_alt: "Óculos Scott Shield em fotografia oficial de TheBiker Shop"
-image_caption: "Óculos Scott Shield em fotografia oficial de TheBiker Shop, proteção ocular para pedais matinais de verão e abertura da temporada 2027."
-image_credit: "TheBiker Shop"
+image_alt: "Pelotão de ciclistas de estrada pedalando ao amanhecer em avenida brasileira arborizada com prédios modernos ao fundo"
+image_caption: "Cena editorial ilustrativa de pedal de virada ao amanhecer em avenida urbana brasileira para a abertura da temporada 2027 (imagem conceitual, sem marca ou evento oficial específico)."
+image_credit: "TheBiker Blog"
 image_license: "Uso editorial no blog oficial TheBiker"
 affiliate_links: false
 editorial_scope: "portfolio"

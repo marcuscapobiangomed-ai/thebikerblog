@@ -2,46 +2,35 @@
   "schemaVersion": 2,
   "status": "approved",
   "editorialUse": "publishable",
-  "assetType": "official-product-photo",
-  "factualSubject": "exact-product",
+  "assetType": "ai-editorial-concept",
+  "factualSubject": "conceptual",
   "editorialScope": "portfolio",
-  "purpose": "Ilustrar o guia sobre São Silvestre vs. pedal de virada e calendário de eventos de ciclismo 2027 com óculos de proteção solar para pedais matinais de verão.",
-  "alt": "Óculos Scott Shield em fotografia oficial de TheBiker Shop",
-  "caption": "Óculos Scott Shield em fotografia oficial de TheBiker Shop, proteção ocular para pedais matinais de verão e abertura da temporada 2027.",
-  "credit": "TheBiker Shop",
+  "purpose": "Ilustrar editorialmente a pauta sobre São Silvestre vs. pedal de virada e eventos de bike em 2027 com cena de pelotão ao amanhecer em avenida brasileira arborizada.",
+  "alt": "Pelotão de ciclistas de estrada pedalando ao amanhecer em avenida brasileira arborizada com prédios modernos ao fundo",
+  "caption": "Cena editorial ilustrativa de pedal de virada ao amanhecer em avenida urbana brasileira para a abertura da temporada 2027 (imagem conceitual, sem marca ou evento oficial específico).",
+  "credit": "TheBiker Blog",
   "containsText": false,
-  "aiGenerated": false,
-  "assetId": "thebiker-oculos-scott-shield-marble-388f604fa5",
-  "sha256": "388f604fa5a827c2beb5734a943d8a0c380bb06233c88e5096ebaf4a4819d547",
-  "perceptualHash": "1111111111111111000111110000000000000001101000011111111111111111",
-  "preserveFullProduct": true,
+  "aiGenerated": true,
+  "assetId": "thebiker-editorial-pedal-virada-2027-28fa5a1f2a",
+  "sha256": "28fa5a1f2af9bc032dee87f4285feeef4bbcce176cf0f0af0e16ee306542a06a",
+  "perceptualHash": "0000111100011111000001110000000110010111100101111000111100001100",
+  "preserveFullProduct": false,
   "outputFormat": "webp",
   "qualityTier": "standard",
-  "matchedProduct": {
-    "id": "oculos-scott-shield-marble",
-    "name": "Óculos Scott Shield",
-    "sku": null,
-    "matchLevel": "exact-id"
-  },
-  "depictedBrands": [
-    "Scott"
-  ],
-  "depictedProducts": [
-    "Óculos Scott Shield"
-  ],
+  "depictedBrands": [],
+  "depictedProducts": [],
   "focalPoint": {
-    "x": 0.5,
-    "y": 0.5
+    "x": 0.45,
+    "y": 0.45
   },
   "source": {
-    "type": "thebiker",
-    "name": "TheBiker Shop",
-    "url": "https://thebikershop.com.br/produtos/oculos-scott-shield-marble/",
-    "fileUrl": "https://acdn-us.mitiendanube.com/stores/001/062/247/products/2753806523009_1575626_png_zoom_131-5d3c1506a8aee7e0e716250531271209-1024-1024.webp",
+    "type": "own-production",
+    "name": "TheBiker Blog",
+    "url": "https://blog.thebiker.com.br/2026/12/eventos-bike-virada-comeco-ano-2027/",
     "localFile": "source.webp",
     "obtainedAt": "2026-12-31",
     "license": "Uso editorial no blog oficial TheBiker",
-    "licenseEvidence": "Diretriz editorial registrada pelo responsável do blog oficial TheBiker.",
+    "licenseEvidence": "Ilustração editorial conceitual produzida pela equipe TheBiker para pauta de calendário sem representação de produto exato.",
     "rightsPolicyId": "thebiker-official-editorial-v1"
   },
   "approval": {
@@ -49,24 +38,14 @@
     "approvedAt": "2026-12-31",
     "method": "automated-editorial-gate",
     "checks": [
-      "fonte-oficial",
-      "resolucao-padrao-declarada",
+      "arte-editorial",
       "webp-otimizado",
       "direitos",
-      "produto-relacionado",
       "sha256",
       "hash-perceptual",
+      "sem-texto",
       "sem-concorrente"
     ]
-  },
-  "composition": {
-    "strategy": "trim-contain-safe-area",
-    "safeArea": 0.88,
-    "trimThreshold": 16,
-    "sourceWidth": 1024,
-    "sourceHeight": 1024,
-    "subjectWidth": 932,
-    "subjectHeight": 430
   },
   "files": {
     "hero": {

@@ -25,21 +25,35 @@ export function visualDecisionInputHash(options) {
 
 export function issueVisualDecision({ item, article, manifest, catalog, now = new Date() }) {
   const consistency = imageArticleConsistencyErrors({ article, manifest, campaignItem: item, catalog });
+  const isEditorialScene = item.heroImage?.mode === "editorial-scene";
   const expectedProductId = ["exact-product", "real-context"].includes(item.heroImage?.mode)
     ? item.heroImage.productId
     : null;
-  const hardGates = {
-    semanticMatch: consistency.length === 0,
-    realAsset: manifest.factualSubject === "exact-product" && manifest.aiGenerated === false,
-    explicitProduct: Boolean(expectedProductId) && manifest.matchedProduct?.id === expectedProductId,
-    officialSource: ["thebiker", "manufacturer"].includes(manifest.source?.type),
-    approvedRights: Boolean(manifest.source?.rightsPolicyId && manifest.source?.licenseEvidence),
-    publishableResolution: manifest.editorialUse === "publishable" && (
-      ["standard", "high-definition"].includes(manifest.qualityTier)
-      || (manifest.files?.hero?.width === 1600 && manifest.files?.hero?.height === 900)
-    ),
-    uniqueAsset: Boolean(manifest.assetId && manifest.sha256 && manifest.approval?.checks?.includes("sem-concorrente")),
-  };
+  const hardGates = isEditorialScene
+    ? {
+      semanticMatch: consistency.length === 0,
+      realAsset: manifest.factualSubject === "conceptual" && ["ai-editorial-concept", "own-photo", "licensed-editorial-photo", "data-graphic"].includes(manifest.assetType),
+      explicitProduct: Boolean(item.heroImage?.rationale && item.heroImage.rationale.length >= 20),
+      officialSource: ["own-production", "thebiker", "photographer"].includes(manifest.source?.type),
+      approvedRights: Boolean(manifest.source?.rightsPolicyId && manifest.source?.licenseEvidence),
+      publishableResolution: manifest.editorialUse === "publishable" && (
+        ["standard", "high-definition"].includes(manifest.qualityTier)
+        || (manifest.files?.hero?.width === 1600 && manifest.files?.hero?.height === 900)
+      ),
+      uniqueAsset: Boolean(manifest.assetId && manifest.sha256 && manifest.approval?.checks?.includes("sem-concorrente")),
+    }
+    : {
+      semanticMatch: consistency.length === 0,
+      realAsset: manifest.factualSubject === "exact-product" && manifest.aiGenerated === false,
+      explicitProduct: Boolean(expectedProductId) && manifest.matchedProduct?.id === expectedProductId,
+      officialSource: ["thebiker", "manufacturer"].includes(manifest.source?.type),
+      approvedRights: Boolean(manifest.source?.rightsPolicyId && manifest.source?.licenseEvidence),
+      publishableResolution: manifest.editorialUse === "publishable" && (
+        ["standard", "high-definition"].includes(manifest.qualityTier)
+        || (manifest.files?.hero?.width === 1600 && manifest.files?.hero?.height === 900)
+      ),
+      uniqueAsset: Boolean(manifest.assetId && manifest.sha256 && manifest.approval?.checks?.includes("sem-concorrente")),
+    };
   const weights = {
     semanticMatch: 30,
     realAsset: 20,

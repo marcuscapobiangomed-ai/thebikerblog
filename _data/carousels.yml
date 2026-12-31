@@ -698,7 +698,7 @@ revisao-bike-viagens-fim-de-ano:
 eventos-bike-virada-comeco-ano-2027:
   theme: "carbon"
   footer_label: "Guia Técnico • TheBiker"
-  backdrop: "/assets/img/brand/story-costa-verde-1200x675.jpg"
+  backdrop: "/assets/img/posts/eventos-bike-virada-comeco-ano-2027/hero-1600.webp"
   badge: "GUIA TÉCNICO • CALENDÁRIO 2027"
   meta: "FONTES OFICIAIS • 31/12/2026"
   caption: >
@@ -722,8 +722,8 @@ eventos-bike-virada-comeco-ano-2027:
       title: "SÃO SILVESTRE VS. PEDAL DE VIRADA"
       meta: "DATAS OFICIAIS • DICAS DE VERÃO"
       footer: "DESLIZE →"
-      image: "/assets/img/brand/story-costa-verde-1200x675.jpg"
-      focus_x: 0.55
+      image: "/assets/img/posts/eventos-bike-virada-comeco-ano-2027/hero-1600.webp"
+      focus_x: 0.45
     - type: "list"
       eyebrow: "O QUE MUDA NA PRÁTICA"
       title: "3 REGRAS PARA 31/12 E 01/01"
