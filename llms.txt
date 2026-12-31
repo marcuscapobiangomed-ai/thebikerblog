@@ -33,6 +33,12 @@ Sobre a equipe: {{ site.url }}{{ site.baseurl }}/sobre/
 - [Catálogo de Produtos Verificados]({{ site.url }}{{ site.baseurl }}/bikes/): Fichas técnicas documentais de bikes de estrada e MTB no Brasil.
 - [Artigos por Categoria]({{ site.url }}{{ site.baseurl }}/categorias/): Índice completo de guias técnicos, reviews e comparativos.
 
+## Duelos técnicos comparativos
+
+{% assign llms_duels = site.data["comparison-duels"].duels %}{% for duel in llms_duels %}
+- [{{ duel.headline }}]({{ site.url }}{{ site.baseurl }}/comparar/{{ duel.slug }}/): {{ duel.category }} — {{ duel.intent }}.
+{% endfor %}
+
 ## Artigos recentes prioritários
 
 O índice editorial estruturado acima contém o acervo público completo.

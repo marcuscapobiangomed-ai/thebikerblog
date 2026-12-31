@@ -59,6 +59,30 @@ image_alt: "Catálogo de bicicletas de estrada, gravel e MTB verificadas pelo Th
     <div id="catalog-status" class="comparator-empty" role="status" aria-live="polite" style="display:none;">
       <p>Nenhuma bicicleta encontrada com os filtros selecionados.</p>
     </div>
+
+    {% assign catalog_duels = site.data["comparison-duels"].duels %}
+    {% if catalog_duels and catalog_duels.size > 0 %}
+    <section class="comparator-duels-hub" aria-labelledby="bikes-duels-title" style="margin-top:42px;">
+      <div class="duels-hub-heading">
+        <div>
+          <p class="eyebrow">Comparativos estáticos verificados</p>
+          <h2 id="bikes-duels-title">Duelos técnicos prontos</h2>
+        </div>
+        <div class="duels-hub-tools">
+          <a class="cell-calc-link" href="{{ site.baseurl }}/comparar/">Abrir comparador completo →</a>
+        </div>
+      </div>
+      <div class="duel-related-grid duel-hub-grid">
+        {% for duel in catalog_duels %}
+        <a class="duel-card" href="{{ site.baseurl }}/comparar/{{ duel.slug }}/">
+          <span class="duel-card-cat">{{ duel.category }}</span>
+          <strong>{{ duel.headline }}</strong>
+          <span>{{ duel.intent }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
   </div>
 </section>
 

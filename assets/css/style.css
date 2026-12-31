@@ -5503,11 +5503,37 @@ html.page-inner .site-header { position: static; }
   font-size: 0.75rem;
 }
 
-/* ── Glossário Técnico (Native Popover) ──────────────────── */
+/* ── Glossário Técnico (Native Popover + Fallback) ───────── */
+.comparator-studio .spec-tip-term {
+  appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--cmp-line-strong);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.comparator-studio .spec-tip-term:hover,
+.comparator-studio .spec-tip-term.is-open {
+  border-bottom-color: var(--cmp-brand);
+  color: var(--cmp-brand-ink);
+}
+.comparator-studio .spec-tip-term:focus-visible {
+  outline: 2px solid var(--cmp-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 .comparator-studio .spec-tip-btn {
   display: inline-grid;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
   margin-left: 6px;
   padding: 0;
   place-items: center;
@@ -5516,17 +5542,96 @@ html.page-inner .site-header { position: static; }
   background: var(--cmp-plinth);
   color: var(--cmp-ink-soft);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   line-height: 1;
   vertical-align: middle;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
-.comparator-studio .spec-tip-btn:hover {
+.comparator-studio .spec-tip-btn:hover,
+.comparator-studio .spec-tip-btn.is-open,
+.comparator-studio .spec-tip-btn.is-active-click {
   border-color: var(--cmp-brand);
   background: var(--cmp-brand);
   color: #ffffff;
+}
+.comparator-studio .spec-tip-popover.is-fallback-open {
+  display: block;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1000;
+  transform: translate(-50%, -50%);
+}
+
+/* ── Estado Vazio Acionável da Busca ─────────────────────── */
+.comparator-studio .catalog-empty-state {
+  grid-column: 1 / -1;
+  padding: 28px 20px;
+  border: 1px dashed var(--cmp-line-strong);
+  border-radius: 10px;
+  background: var(--cmp-surface);
+  text-align: center;
+}
+.comparator-studio .catalog-empty-state .catalog-no-results {
+  margin: 0 0 14px;
+  color: var(--cmp-ink);
+  font-size: 0.96rem;
+}
+.comparator-studio .empty-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.comparator-studio .empty-reset-btn {
+  padding: 10px 18px;
+  border: 1px solid var(--cmp-brand-ink);
+  border-radius: 6px;
+  background: var(--cmp-brand-ink);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.comparator-studio .empty-reset-btn:hover {
+  background: var(--cmp-ink);
+  border-color: var(--cmp-ink);
+}
+.comparator-studio .empty-duels-link {
+  color: var(--cmp-brand-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.comparator-studio .empty-quick-cats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--cmp-ink-soft);
+}
+.comparator-studio .empty-cat-pill {
+  padding: 6px 12px;
+  border: 1px solid var(--cmp-line-strong);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--cmp-ink);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.comparator-studio .empty-cat-pill:hover {
+  border-color: var(--cmp-brand-ink);
+  color: var(--cmp-brand-ink);
 }
 .comparator-studio .spec-tip-popover {
   max-width: 310px;

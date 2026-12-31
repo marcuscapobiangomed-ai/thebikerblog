@@ -644,7 +644,19 @@
       showMoreEl.hidden = visible.length <= rendered.length
       showMoreEl.textContent = `Mostrar mais modelos (${visible.length - rendered.length})`
       if (!visible.length) {
-        catalogEl.innerHTML = '<p class="catalog-no-results">Nenhum modelo corresponde aos filtros escolhidos.</p>'
+        const searchLabel = searchEl.value.trim()
+        const quickCats = [...new Set(bikes.map(bike => bike.category))].slice(0, 4)
+        catalogEl.innerHTML = `<div class="catalog-empty-state" role="status" aria-live="polite">
+          <p class="catalog-no-results">Nenhum modelo encontrado${searchLabel ? ` para <strong>"${escapeHtml(searchLabel)}"</strong>` : ' com os filtros escolhidos'}.</p>
+          <div class="empty-state-actions">
+            <button type="button" class="empty-reset-btn" data-clear-filters>Limpar busca e filtros</button>
+            <a class="empty-duels-link" href="#duels-hub-title">Ver duelos prontos ↓</a>
+          </div>
+          <div class="empty-quick-cats" aria-label="Atalhos por categoria">
+            <span>Explorar por categoria:</span>
+            ${quickCats.map(cat => `<button type="button" class="empty-cat-pill" data-empty-category="${escapeHtml(cat)}">${escapeHtml(categoryLabel(cat))}</button>`).join('')}
+          </div>
+        </div>`
         return
       }
       catalogEl.innerHTML = rendered.map(bike => {
@@ -1787,12 +1799,14 @@
 
       const glossary = findGlossary(value)
       let tipMarkup = ''
+      let valueMarkup = escapeHtml(value)
       if (glossary) {
         tipCounter += 1
         const tipId = `spec-tip-${tipCounter}`
-        tipMarkup = ` <button type="button" class="spec-tip-btn" popovertarget="${tipId}" aria-label="Entender ${escapeHtml(glossary.title)}">?</button><div id="${tipId}" popover class="spec-tip-popover"><strong>${escapeHtml(glossary.title)}</strong><p>${escapeHtml(glossary.text)}</p><a href="${BASE}${escapeHtml(glossary.href)}">${escapeHtml(glossary.linkLabel)} →</a></div>`
+        valueMarkup = `<button type="button" class="spec-tip-term" popovertarget="${tipId}" data-tip-trigger="${tipId}" aria-expanded="false" aria-controls="${tipId}" aria-label="Entender ${escapeHtml(glossary.title)}: ${escapeHtml(value)}">${escapeHtml(value)}</button>`
+        tipMarkup = ` <button type="button" class="spec-tip-btn" popovertarget="${tipId}" data-tip-trigger="${tipId}" aria-expanded="false" aria-controls="${tipId}" aria-label="Entender ${escapeHtml(glossary.title)}">?</button><div id="${tipId}" popover class="spec-tip-popover"><strong>${escapeHtml(glossary.title)}</strong><p>${escapeHtml(glossary.text)}</p><a href="${BASE}${escapeHtml(glossary.href)}">${escapeHtml(glossary.linkLabel)} →</a></div>`
       }
-      return `<td data-bike-index="${index}"${classes ? ` class="${classes}"` : ''}><span class="cell-value${missing ? ' is-missing' : ''}">${escapeHtml(value)}${tipMarkup}</span>${deltaMarkup}${extraMarkup}</td>`
+      return `<td data-bike-index="${index}"${classes ? ` class="${classes}"` : ''}><span class="cell-value${missing ? ' is-missing' : ''}">${valueMarkup}${tipMarkup}</span>${deltaMarkup}${extraMarkup}</td>`
     }
 
     function renderMobileCard(selected, row) {
@@ -2187,7 +2201,64 @@
         if (event.target === tireDialogEl) tireDialogEl.close()
       })
     }
+    function clearCatalogFilters(nextCategory) {
+      searchEl.value = ''
+      brandEl.value = ''
+      yearEl.value = ''
+      categoryEl.value = nextCategory || ''
+      refreshFilters()
+      searchEl.focus()
+    }
+
+    function syncTipTriggers(tipId, isOpen) {
+      if (!tipId) return
+      container.querySelectorAll(`[data-tip-trigger="${tipId}"]`).forEach(btn => {
+        btn.setAttribute('aria-expanded', String(Boolean(isOpen)))
+        btn.classList.toggle('is-open', Boolean(isOpen))
+      })
+    }
+
+    catalogEl.addEventListener('click', event => {
+      const clearBtn = event.target.closest && event.target.closest('[data-clear-filters]')
+      if (clearBtn) {
+        clearCatalogFilters('')
+        return
+      }
+      const catBtn = event.target.closest && event.target.closest('[data-empty-category]')
+      if (catBtn) {
+        clearCatalogFilters(catBtn.getAttribute('data-empty-category') || '')
+      }
+    })
+
+    container.addEventListener('toggle', event => {
+      const pop = event.target
+      if (!pop || !pop.classList || !pop.classList.contains('spec-tip-popover')) return
+      const isOpen = event.newState ? event.newState === 'open' : pop.matches(':popover-open')
+      syncTipTriggers(pop.id, isOpen)
+    }, true)
+
     container.addEventListener('click', event => {
+      const tipBtn = event.target.closest && event.target.closest('[data-tip-trigger]')
+      if (tipBtn) {
+        const tipId = tipBtn.getAttribute('data-tip-trigger')
+        const pop = tipId ? document.getElementById(tipId) : null
+        if (pop && typeof pop.showPopover !== 'function') {
+          event.preventDefault()
+          const nextOpen = !pop.classList.contains('is-fallback-open')
+          container.querySelectorAll('.spec-tip-popover.is-fallback-open').forEach(el => {
+            if (el !== pop) {
+              el.classList.remove('is-fallback-open')
+              syncTipTriggers(el.id, false)
+            }
+          })
+          pop.classList.toggle('is-fallback-open', nextOpen)
+          syncTipTriggers(tipId, nextOpen)
+        } else if (tipId) {
+          tipBtn.classList.add('is-active-click')
+          window.setTimeout(() => tipBtn.classList.remove('is-active-click'), 180)
+        }
+        return
+      }
       const tireBtn = event.target.closest && event.target.closest('[data-tire-calc-bike]')
       if (tireBtn) {
         const bike = bikeById(tireBtn.getAttribute('data-tire-calc-bike'))

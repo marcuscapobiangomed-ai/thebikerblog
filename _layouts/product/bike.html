@@ -8,6 +8,7 @@ layout: default
 {% assign product_record = site.data.products.bikes[product_id] | default: page %}
 {% assign geometry = site.data.geometries[product_id] %}
 {% assign catalog = site.data["catalog-public"].bikes %}
+{% assign duels = site.data["comparison-duels"].duels %}
 
 {% include schema-product.html product=product_record show_breadcrumb=true %}
 {% include schema-faq.html %}
@@ -72,6 +73,26 @@ layout: default
           </div>
         </div>
         {% endif %}
+        {% assign related_duels = "" | split: "" %}
+        {% for duel in duels %}
+          {% if duel.bikeIds contains product_id %}
+            {% assign related_duels = related_duels | push: duel %}
+          {% endif %}
+        {% endfor %}
+        {% if related_duels.size > 0 %}
+        <div class="product-section product-duels-box" style="margin:20px 0;padding:16px 18px;border:1px solid var(--border-card,#e2e2dc);border-radius:var(--radius-lg,10px);background:var(--bg-card,#f7f7f5);">
+          <h2 style="font-size:1.05rem;margin:0 0 10px;">Comparativos prontos com esta bike</h2>
+          <ul class="product-alternatives" style="margin:0;">
+            {% for duel in related_duels %}
+            <li class="product-alt-item">
+              <a href="{{ site.baseurl }}/comparar/{{ duel.slug }}/"><strong>{{ duel.headline }}</strong></a>
+              <span style="font-size:0.82rem;color:var(--text-muted,#555);">{{ duel.intent }}</span>
+              <a class="product-alt-compare" href="{{ site.baseurl }}/comparar/{{ duel.slug }}/">Abrir duelo →</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
         {% include affiliate-links.html product_id=product_id %}
         {% include product-prices.html product_id=product_id %}
 
@@ -122,9 +143,19 @@ layout: default
           <ul class="product-alternatives">
             {% for bike in catalog %}
               {% if bike.id != product_id and bike.category == page.category and shown_alternatives < 5 %}
+              {% assign alt_duel_slug = "" %}
+              {% for duel in duels %}
+                {% if duel.bikeIds contains product_id and duel.bikeIds contains bike.id %}
+                  {% assign alt_duel_slug = duel.slug %}
+                {% endif %}
+              {% endfor %}
               <li class="product-alt-item">
                 <a href="{{ site.baseurl }}/bikes/{{ bike.slug }}/">{{ bike.brand }} {{ bike.model }}</a>
+                {% if alt_duel_slug != "" %}
+                <a class="product-alt-compare" href="{{ site.baseurl }}/comparar/{{ alt_duel_slug }}/" aria-label="Ver comparativo {{ page.brand }} {{ page.model }} vs {{ bike.brand }} {{ bike.model }}">Comparar →</a>
+                {% else %}
                 <a class="product-alt-compare" href="{{ site.baseurl }}/comparar/?bikes={{ product_id }},{{ bike.id }}" aria-label="Comparar {{ page.brand }} {{ page.model }} com {{ bike.brand }} {{ bike.model }}">Comparar →</a>
+                {% endif %}
               </li>
               {% assign shown_alternatives = shown_alternatives | plus: 1 %}
               {% endif %}

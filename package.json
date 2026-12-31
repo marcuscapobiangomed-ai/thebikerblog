@@ -22,7 +22,7 @@
     "hold:published-quality": "node scripts/enforce-published-editorial-quality.mjs --write",
     "check:published-quality": "node scripts/enforce-published-editorial-quality.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
-    "test": "npm --prefix bot test && node scripts/test-calculators.mjs && node scripts/test-homepage-recent.mjs && node scripts/test-editorial-intelligence.mjs && node scripts/test-monthly-campaign.mjs && node scripts/test-campaign-recovery.mjs && node scripts/test-campaign-replenishment.mjs && node scripts/test-editorial-governance.mjs && node scripts/test-audience-strategy.mjs && node scripts/test-primary-navigation.mjs && node scripts/test-public-catalog.mjs && node scripts/test-workflow-resilience.mjs && node scripts/test-carousels.mjs",
+    "test": "npm --prefix bot test && node scripts/test-calculators.mjs && node scripts/test-homepage-recent.mjs && node scripts/test-editorial-intelligence.mjs && node scripts/test-monthly-campaign.mjs && node scripts/test-campaign-recovery.mjs && node scripts/test-campaign-replenishment.mjs && node scripts/test-editorial-governance.mjs && node scripts/test-audience-strategy.mjs && node scripts/test-primary-navigation.mjs && node scripts/test-public-catalog.mjs && node scripts/test-workflow-resilience.mjs && node scripts/test-carousels.mjs && node scripts/test-ux-seo-guardrails.mjs",
     "test:analytics": "node scripts/test-analytics-tracking.mjs",
     "test:carousels": "node scripts/test-carousels.mjs",
     "carousel:scaffold": "node scripts/scaffold-carousel.mjs",
