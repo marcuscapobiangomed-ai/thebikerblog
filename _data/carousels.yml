@@ -786,3 +786,102 @@ eventos-bike-virada-comeco-ano-2027:
       body: "Confira datas oficiais, checklist de saída e equipamentos verificados em 31/12/2026."
       cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
       sub: "Salve este post e mande no grupo do pedal."
+
+primeiro-pedal-do-ano-roteiro-seguro:
+  theme: "carbon"
+  footer_label: "Guia Técnico • TheBiker"
+  backdrop: "/assets/img/posts/primeiro-pedal-do-ano-roteiro-seguro/hero-1600.webp"
+  badge: "GUIA PARA INICIANTES • 2027"
+  meta: "CTB • SEGURANÇA • 01/01/2027"
+  caption: >
+    Vai fazer seu primeiro pedal de 2027? Comece seguro e sem exageros 🚴
+
+
+    Um primeiro pedal leve combina rota plana (20–40 min em ritmo de conversa), revisão de 5 minutos
+    (pneus, freios e aperto das rodas), luzes visíveis mesmo de dia e as regras básicas do CTB
+    (art. 58 e art. 201 — distância lateral de 1,5 m).
+
+
+    💾 Salve este checklist para conferir antes de sair.
+
+    🔗 Guia completo com regras do CTB e equipamentos → blog.thebiker.com.br
+
+
+    #thebiker #primeiropedal #ciclismoiniciante #ciclismo #segurancanotransito #ctb
+  slides:
+    - type: "cover"
+      eyebrow: "GUIA PARA INICIANTES • 2027"
+      title: "PRIMEIRO PEDAL DO ANO: ROTEIRO SEGURO"
+      meta: "ROTA • CTB • VISIBILIDADE"
+      footer: "DESLIZE →"
+      image: "/assets/img/posts/primeiro-pedal-do-ano-roteiro-seguro/hero-1600.webp"
+      focus_x: 0.55
+    - type: "list"
+      eyebrow: "ANTES DE GIRAR O PEDAL"
+      title: "CHECAGEM RÁPIDA DE 5 MINUTOS"
+      footer: "REGRAS DO CTB →"
+      items:
+        - tag: "AR"
+          label: "Calibre os pneus na faixa certa"
+          desc: "Baixo demais fura; alto demais tira aderência em asfalto irregular."
+        - tag: "FREIOS"
+          label: "Teste dianteiro e traseiro"
+          desc: "Nenhuma alavanca deve encostar na manopla nem raspar no disco."
+        - tag: "AJUSTE"
+          label: "Confira rodas, selim e corrente"
+          desc: "Eixos firmes, giro suave e alcance confortável até o guidão."
+    - type: "list"
+      eyebrow: "LEI 9.503/1997"
+      title: "4 REGRAS DO CTB PARA INICIANTES"
+      footer: "EQUIPAMENTOS 1/2 →"
+      items:
+        - tag: "ART. 58"
+          label: "Mesmo sentido do trânsito"
+          desc: "Ciclovia primeiro; sem ela, bordo da pista no fluxo dos carros."
+        - tag: "ART. 201"
+          label: "1,5 m de distância lateral"
+          desc: "Carros devem guardar folga ao ultrapassar bicicletas."
+        - tag: "ART. 105"
+          label: "Sinalização, campainha e espelho"
+          desc: "Itens previstos para circular com segurança em vias públicas."
+        - tag: "ART. 214"
+          label: "Preferência na travessia"
+          desc: "Infração gravíssima para motoristas que desrespeitam a passagem."
+    - type: "list"
+      eyebrow: "EQUIPAMENTOS • 1/2"
+      title: "VISIBILIDADE MESMO DE DIA"
+      item_bg: "light"
+      footer: "MAIS ITENS →"
+      items:
+        - tag: "R$ 329"
+          label: "Magicshine Seemee 150 TL V2.0"
+          desc: "Luz traseira compacta e resistente com 150 lúmens"
+          image: "/assets/img/posts/primeiro-pedal-do-ano-roteiro-seguro/luz-magicshine-seemee-150-tl-v2.webp"
+        - tag: "R$ 549"
+          label: "Farol iGPSPORT VS800"
+          desc: "Até 800 lúmens com modos ajustáveis para amanhecer"
+          image: "/assets/img/posts/primeiro-pedal-do-ano-roteiro-seguro/farol-igpsport-vs800.webp"
+        - tag: "R$ 559"
+          label: "Knog Blinder R150"
+          desc: "150 lúmens, 9 modos de operação e recarga USB"
+          image: "/assets/img/posts/primeiro-pedal-do-ano-roteiro-seguro/luz-knog-blinder-r150.webp"
+    - type: "list"
+      eyebrow: "EQUIPAMENTOS • 2/2"
+      title: "CONFORTO E HIDRATAÇÃO"
+      item_bg: "light"
+      footer: "LEIA NO BLOG →"
+      items:
+        - tag: "R$ 219,90"
+          label: "Luva Scott RC Endurance Short"
+          desc: "Acolchoamento e firmeza nos freios e no guidão"
+          image: "/assets/img/posts/primeiro-pedal-do-ano-roteiro-seguro/luva-scott-rc-endurance-short-preta.webp"
+        - tag: "R$ 174"
+          label: "Combo Elite FLY TEX 550 ml"
+          desc: "Duas garrafas para água e isotônico no verão"
+          image: "/assets/img/posts/primeiro-pedal-do-ano-roteiro-seguro/combo-caramanholas-elite-fly-tex-550ml.webp"
+    - type: "cta"
+      eyebrow: "GUIA COMPLETO NO BLOG"
+      title: "SAIA PARA O PRIMEIRO PEDAL SEGURO"
+      body: "Veja o roteiro de 20–40 min, checagem ABC e equipamentos conferidos em 01/01/2027."
+      cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
+      sub: "Salve este checklist e compartilhe com quem vai começar."

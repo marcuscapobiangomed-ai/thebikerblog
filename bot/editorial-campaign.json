@@ -299,6 +299,19 @@
         "generatedAt": "2026-12-29T15:00:00.000Z",
         "contentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328"
       },
+      "editorialReceipt": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-editorial-2026-08-v3",
+        "origin": "pipeline",
+        "reviewedContentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328",
+        "scheduledContentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328",
+        "publishedContentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328",
+        "researchHash": null,
+        "sourceHash": null,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "issuedAt": "2026-12-29T21:19:04.590Z"
+      },
       "visualDecision": {
         "schemaVersion": 1,
         "policyVersion": "thebiker-visual-autonomy-v1",
@@ -317,19 +330,6 @@
         },
         "blockers": [],
         "issuedAt": "2026-12-31T22:20:01.492Z"
-      },
-      "editorialReceipt": {
-        "schemaVersion": 1,
-        "policyVersion": "thebiker-editorial-2026-08-v3",
-        "origin": "pipeline",
-        "reviewedContentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328",
-        "scheduledContentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328",
-        "researchHash": null,
-        "sourceHash": null,
-        "finalScore": 95,
-        "finalBlockers": 0,
-        "issuedAt": "2026-12-29T21:19:04.590Z",
-        "publishedContentHash": "sha256:1c6a5e5a0ddaca3fbe5bb9c4e2319486fc994e4bfe588843af6e79edad0cd328"
       }
     },
     {
@@ -353,15 +353,15 @@
         "mode": "exact-product",
         "productId": "ciclocomputador-gps-garmin-edge-mtb"
       },
-      "imageAssetIds": [
-        "thebiker-ciclocomputador-gps-garmin-edge-mtb-adf052eda5"
-      ],
-      "attempts": 1,
       "postPath": "_posts/2026-12-30-metas-de-pedal-2027-planejamento.md",
       "imageManifestPath": "assets/img/posts/metas-de-pedal-2027-planejamento/image-manifest.json",
       "imageStatus": "approved",
+      "imageAssetIds": [
+        "thebiker-ciclocomputador-gps-garmin-edge-mtb-adf052eda5"
+      ],
       "imageValidatedAt": "2026-12-30T15:00:00.000Z",
       "publishedAt": "2026-12-30T15:00:00.000Z",
+      "attempts": 1,
       "lastAttemptAt": "2026-12-30T15:00:00.000Z",
       "aiReview": {
         "score": 95,
@@ -429,15 +429,15 @@
         "mode": "editorial-scene",
         "rationale": "Pauta de calendário e segurança de virada de ano: cena editorial de ciclistas ao amanhecer comunica o tema melhor que packshot isolado."
       },
-      "imageAssetIds": [
-        "thebiker-editorial-pedal-virada-2027-28fa5a1f2a"
-      ],
-      "attempts": 1,
       "postPath": "_posts/2026-12-31-eventos-bike-virada-comeco-ano-2027.md",
       "imageManifestPath": "assets/img/posts/eventos-bike-virada-comeco-ano-2027/image-manifest.json",
       "imageStatus": "approved",
+      "imageAssetIds": [
+        "thebiker-editorial-pedal-virada-2027-28fa5a1f2a"
+      ],
       "imageValidatedAt": "2026-12-31T22:19:00.000Z",
       "publishedAt": "2026-12-31T15:00:00.000Z",
+      "attempts": 1,
       "lastAttemptAt": "2026-12-31T15:00:00.000Z",
       "aiReview": {
         "score": 95,
@@ -457,12 +457,12 @@
         "origin": "pipeline",
         "reviewedContentHash": "sha256:ef559ae5b862de5d23db925d4b7010da6ba219f5cfea551a14199b297f153c45",
         "scheduledContentHash": "sha256:ef559ae5b862de5d23db925d4b7010da6ba219f5cfea551a14199b297f153c45",
+        "publishedContentHash": "sha256:ef559ae5b862de5d23db925d4b7010da6ba219f5cfea551a14199b297f153c45",
         "researchHash": null,
         "sourceHash": null,
         "finalScore": 95,
         "finalBlockers": 0,
-        "issuedAt": "2026-12-31T22:19:00.000Z",
-        "publishedContentHash": "sha256:ef559ae5b862de5d23db925d4b7010da6ba219f5cfea551a14199b297f153c45"
+        "issuedAt": "2026-12-31T22:19:00.000Z"
       },
       "visualDecision": {
         "schemaVersion": 1,
@@ -492,13 +492,73 @@
       "summary": "Recomendações práticas de trajeto, visibilidade, equipamentos básicos e regras de trânsito para sair pedalando com segurança.",
       "category": "engenharia",
       "freshness": "evergreen",
-      "status": "planned",
-      "productIds": [],
+      "status": "published",
+      "productIds": [
+        "luz-traseira-magicshine-seemee-150-tl-v2-0",
+        "farol-inteligente-igpsports-vs800",
+        "luz-traseira-knog-blinder-r150",
+        "luva-scott-rc-endurance-short-preta",
+        "2-caramanholas-elite-fly-tex-550ml-preto",
+        "capacete-scott-centric"
+      ],
       "heroImage": {
-        "mode": "conceptual"
+        "mode": "editorial-scene",
+        "rationale": "Pauta de guia de segurança para iniciantes: cena editorial de dois ciclistas em ciclovia ao amanhecer comunica o tema melhor que packshot isolado."
       },
-      "imageAssetIds": [],
-      "attempts": 0
+      "postPath": "_posts/2027-01-01-primeiro-pedal-do-ano-roteiro-seguro.md",
+      "imageManifestPath": "assets/img/posts/primeiro-pedal-do-ano-roteiro-seguro/image-manifest.json",
+      "imageStatus": "approved",
+      "imageAssetIds": [
+        "thebiker-editorial-primeiro-pedal-2027-e3b467cf72"
+      ],
+      "imageValidatedAt": "2027-01-01T12:15:00.000Z",
+      "publishedAt": "2027-01-01T15:00:00.000Z",
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-01T15:00:00.000Z",
+      "aiReview": {
+        "score": 95,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "premiumEditUsed": false,
+        "providers": {
+          "editorialReview": "human-local-review",
+          "gates": "local-evidence-suite"
+        },
+        "generatedAt": "2027-01-01T12:15:00.000Z",
+        "contentHash": "sha256:712d232d6dd7fbe51acfde07b42a2afd46c0b48e732bfbbc19aab326c2b36fca"
+      },
+      "editorialReceipt": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-editorial-2026-08-v3",
+        "origin": "pipeline",
+        "reviewedContentHash": "sha256:712d232d6dd7fbe51acfde07b42a2afd46c0b48e732bfbbc19aab326c2b36fca",
+        "scheduledContentHash": "sha256:712d232d6dd7fbe51acfde07b42a2afd46c0b48e732bfbbc19aab326c2b36fca",
+        "publishedContentHash": "sha256:712d232d6dd7fbe51acfde07b42a2afd46c0b48e732bfbbc19aab326c2b36fca",
+        "researchHash": null,
+        "sourceHash": null,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "issuedAt": "2027-01-01T12:15:00.000Z"
+      },
+      "visualDecision": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-visual-autonomy-v1",
+        "inputHash": "sha256:139450cff9e2b0b575dc57e1a3685d0149764fc5ee4f0380ecc50a1421a5edbb",
+        "mode": "editorial-scene",
+        "productId": null,
+        "score": 100,
+        "hardGates": {
+          "semanticMatch": true,
+          "realAsset": true,
+          "explicitProduct": true,
+          "officialSource": true,
+          "approvedRights": true,
+          "publishableResolution": true,
+          "uniqueAsset": true
+        },
+        "blockers": [],
+        "issuedAt": "2027-01-01T12:15:00.000Z"
+      }
     },
     {
       "day": 9,
