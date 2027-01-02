@@ -885,3 +885,98 @@ primeiro-pedal-do-ano-roteiro-seguro:
       body: "Veja o roteiro de 20–40 min, checagem ABC e equipamentos conferidos em 01/01/2027."
       cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
       sub: "Salve este checklist e compartilhe com quem vai começar."
+
+tabela-de-tamanhos-quadro-certo-calculadora:
+  theme: "carbon"
+  footer_label: "Guia Técnico • TheBiker"
+  backdrop: "/assets/img/posts/tabela-de-tamanhos-quadro-certo-calculadora/hero-1600.webp"
+  badge: "BIKE FIT & GEOMETRIA • 2027"
+  meta: "ALTURA • CAVALO • STACK/REACH"
+  caption: >
+    Escolher o quadro olhando só para a altura é o erro mais caro na compra da bike 📏
+
+
+    Meça o cavalo descalço, rode a calculadora do site (cavalo × 0,665) e confirme a posição real
+    pelas medidas de Stack e Reach da fabricante — especialmente em quadros com cockpit integrado.
+
+
+    💾 Salve este guia para conferir antes de escolher o próximo tamanho.
+
+    🔗 Use a calculadora e veja as grades Scott → blog.thebiker.com.br
+
+
+    #thebiker #bikefit #tamanhodequadro #geometria #scott #ciclismo #mtb
+  slides:
+    - type: "cover"
+      eyebrow: "BIKE FIT & GEOMETRIA • 2027"
+      title: "TABELA DE TAMANHOS: O QUADRO CERTO"
+      meta: "ALTURA • CAVALO • STACK & REACH"
+      footer: "DESLIZE →"
+      image: "/assets/img/posts/tabela-de-tamanhos-quadro-certo-calculadora/hero-1600.webp"
+      focus_x: 0.5
+    - type: "list"
+      eyebrow: "PASSO 01 • MEDIDAS"
+      title: "COMO ACERTAR NA MEDIÇÃO EM CASA"
+      footer: "STACK E REACH →"
+      items:
+        - tag: "CAVALO"
+          label: "Descalço com livro firme na parede"
+          desc: "Repita duas vezes para evitar desvios antes de aplicar fórmulas."
+        - tag: "QUADRO"
+          label: "Cavalo × 0,665 na calculadora"
+          desc: "Referência inicial em centímetros combinada com flexibilidade e objetivo."
+        - tag: "SELIM"
+          label: "Cavalo × 0,883 (LeMond)"
+          desc: "Ponto de partida visando 25°–35° de flexão no joelho."
+    - type: "list"
+      eyebrow: "PASSO 02 • GEOMETRIA"
+      title: "STACK, REACH E ENTRE DOIS TAMANHOS"
+      footer: "GRADES SCOTT 1/2 →"
+      items:
+        - tag: "STACK"
+          label: "Altura vertical da frente"
+          desc: "Do movimento central ao topo da caixa de direção."
+        - tag: "REACH"
+          label: "Alcance horizontal até o cockpit"
+          desc: "Mais confiável que etiquetas 52, 54, M ou L entre marcas."
+        - tag: "DÚVIDA"
+          label: "Menor = ágil • Maior = conforto"
+          desc: "Em cockpits integrados Syncros, valide antes de comprar."
+    - type: "list"
+      eyebrow: "EM ESTOQUE • 1/2"
+      title: "ROAD & GRAVEL SCOTT (02/01)"
+      item_bg: "light"
+      footer: "MTB SCOTT →"
+      items:
+        - tag: "R$ 63.999"
+          label: "Scott Foil RC 10 2027"
+          desc: "Em estoque: 49, 52 e 54 • Geometria aero"
+          image: "/assets/img/posts/tabela-de-tamanhos-quadro-certo-calculadora/scott-foil-rc-10-2027.webp"
+        - tag: "R$ 53.999"
+          label: "Scott Foil RC 20 2027"
+          desc: "Em estoque: 49 e 54 • Cockpit integrado"
+          image: "/assets/img/posts/tabela-de-tamanhos-quadro-certo-calculadora/scott-foil-rc-20-2027.webp"
+        - tag: "R$ 15.999"
+          label: "Scott Speedster Gravel 30"
+          desc: "Em estoque: M (54) • Postura endurance"
+          image: "/assets/img/posts/tabela-de-tamanhos-quadro-certo-calculadora/scott-speedster-gravel-30.webp"
+    - type: "list"
+      eyebrow: "EM ESTOQUE • 2/2"
+      title: "MTB SCOTT SCALE (02/01)"
+      item_bg: "light"
+      footer: "LEIA NO BLOG →"
+      items:
+        - tag: "R$ 19.999"
+          label: "Scott Scale 20 2027"
+          desc: "Em estoque: M e L • Grade em letras"
+          image: "/assets/img/posts/tabela-de-tamanhos-quadro-certo-calculadora/scott-scale-20-2027.webp"
+        - tag: "R$ 9.999"
+          label: "Scott Scale 60 2027"
+          desc: "Em estoque: S, M, L e XL"
+          image: "/assets/img/posts/tabela-de-tamanhos-quadro-certo-calculadora/scott-scale-60-2027.webp"
+    - type: "cta"
+      eyebrow: "FERRAMENTA GRATUITA NO BLOG"
+      title: "DESCUBRA SEU TAMANHO INICIAL"
+      body: "Use a calculadora de tamanho com altura, cavalo, flexibilidade e objetivo antes de comprar."
+      cta: "BLOG.THEBIKER.COM.BR • LINK NA BIO"
+      sub: "Salve este post e compare quadros no nosso Comparador."

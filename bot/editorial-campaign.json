@@ -568,13 +568,73 @@
       "summary": "Como usar altura, cavalo, reach e stack junto à calculadora do site para definir o tamanho de quadro mais adequado.",
       "category": "engenharia",
       "freshness": "evergreen",
-      "status": "planned",
-      "productIds": [],
+      "status": "published",
+      "productIds": [
+        "bike-scott-foil-rc-10-ultegra-di2",
+        "bicicleta-scott-foil-rc-20-2027-pre-venda",
+        "bicicleta-scott-speedster-gravel-30",
+        "bicicleta-scott-scale-20-2027-black",
+        "bicicleta-scott-scale-60-2027-green",
+        "bicicleta-scott-addict-30-2026-pre-venda"
+      ],
       "heroImage": {
-        "mode": "conceptual"
+        "mode": "editorial-scene",
+        "rationale": "Pauta de guia prático de tabela de tamanhos e geometria: cena editorial de bike fit e medição de quadro comunica o tema melhor que packshot isolado."
       },
-      "imageAssetIds": [],
-      "attempts": 0
+      "postPath": "_posts/2027-01-02-tabela-de-tamanhos-quadro-certo-calculadora.md",
+      "imageManifestPath": "assets/img/posts/tabela-de-tamanhos-quadro-certo-calculadora/image-manifest.json",
+      "imageStatus": "approved",
+      "imageAssetIds": [
+        "thebiker-editorial-tabela-tamanhos-2027-58869b239c"
+      ],
+      "imageValidatedAt": "2027-01-02T11:50:00.000Z",
+      "publishedAt": "2027-01-02T15:00:00.000Z",
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T15:00:00.000Z",
+      "aiReview": {
+        "score": 95,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "premiumEditUsed": false,
+        "providers": {
+          "editorialReview": "human-local-review",
+          "gates": "local-evidence-suite"
+        },
+        "generatedAt": "2027-01-02T11:50:00.000Z",
+        "contentHash": "sha256:da46b27adf7ec1c466464403b12f6aa30478c114bf43ad348678e7c44d457f19"
+      },
+      "editorialReceipt": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-editorial-2026-08-v3",
+        "origin": "pipeline",
+        "reviewedContentHash": "sha256:da46b27adf7ec1c466464403b12f6aa30478c114bf43ad348678e7c44d457f19",
+        "scheduledContentHash": "sha256:da46b27adf7ec1c466464403b12f6aa30478c114bf43ad348678e7c44d457f19",
+        "publishedContentHash": "sha256:da46b27adf7ec1c466464403b12f6aa30478c114bf43ad348678e7c44d457f19",
+        "researchHash": null,
+        "sourceHash": null,
+        "finalScore": 95,
+        "finalBlockers": 0,
+        "issuedAt": "2027-01-02T11:50:00.000Z"
+      },
+      "visualDecision": {
+        "schemaVersion": 1,
+        "policyVersion": "thebiker-visual-autonomy-v1",
+        "inputHash": "sha256:bb2ad0320b967fdff00ed69e450a9e298fdbbec62ed74d5404f143016ad422ef",
+        "mode": "editorial-scene",
+        "productId": null,
+        "score": 100,
+        "hardGates": {
+          "semanticMatch": true,
+          "realAsset": true,
+          "explicitProduct": true,
+          "officialSource": true,
+          "approvedRights": true,
+          "publishableResolution": true,
+          "uniqueAsset": true
+        },
+        "blockers": [],
+        "issuedAt": "2027-01-02T11:50:00.000Z"
+      }
     },
     {
       "day": 10,
